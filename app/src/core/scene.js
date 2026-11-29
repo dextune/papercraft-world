@@ -5,6 +5,7 @@ import { createHarness } from './harness.js';
 import { createLife } from 'papercraft/lib/paper-life.js';
 import { polarCameraPos, checkContinuity } from 'papercraft/lib/paper-motion.js';
 import { printWorldMap, ZONES, PAGE, MC } from '../world/map.js';
+import { buildLivingWorld } from '../world/living-world.js';
 import { makeFolk } from '../systems/population/folk.js';
 import { buildWhalesZone } from '../world/regions/whale-sea.js';
 import { buildArcticZone } from '../world/regions/arctic.js';
@@ -66,7 +67,7 @@ const H = createHarness({
 const { flags } = H;
 
 // ---- the world: printed page, zones, people, life
-printWorldMap(H);
+const groundSheet = printWorldMap(H);
 const folk = makeFolk(H);
 let life = null;
 if (!flags.TEST) {
@@ -78,7 +79,13 @@ if (!flags.TEST) {
 }
 const ctx = { life, THREE, MC };
 // a zone that throws at build time must not kill the whole world: it is reported and skipped
-const safe = (name, fn) => { try { return fn(H, ZONES[name], folk, ctx) || {}; } catch (e) { console.error(`zone ${name} failed to build:`, e); return {}; } };
+const ignored = new Set();
+const safe = (name, fn) => {
+  const before=new Set(H.scene.children);
+  try { return fn(H,ZONES[name],folk,ctx)||{}; }
+  catch(e){ console.error(`zone ${name} failed to build:`,e); return {}; }
+  finally{ if(['sky2','sea2','surf5','opensea4','meadow5','fishingfleet3','icesea3'].includes(name))for(const o of H.scene.children)if(!before.has(o))ignored.add(o); }
+};
 const zones = [
   safe('whales', buildWhalesZone),
   safe('arctic', buildArcticZone),
@@ -119,6 +126,8 @@ const zones = [
   safe('landing', buildLandingZone),
   safe('village', buildVillageZone),
 ];
+const living = new URLSearchParams(location.search).has('legacy') ? null : buildLivingWorld(H,folk,groundSheet,{ignored});
+ctx.livingOccupancy=living?.occupied;
 folk.finish();
 
 // perf: small loose meshes never cast readable shadows at tour distance but cost a full extra draw each —
@@ -242,4 +251,4 @@ H.onRestart(() => {
 });
 if (!flags.TEST) H.cue(0.1, () => H.setOpen(true));
 H.start();
-window.__world = { ZONES, camAt, DURATION };
+window.__world = { ZONES, camAt, DURATION, living: living?.stats, livingPlan: living?.plan };

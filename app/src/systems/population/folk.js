@@ -62,10 +62,11 @@ export function makeFolk(H) {
   const items = [];
   let mesh = null;
   const walkers = [];
+  const scheduled = [];
   const H_H = 1.55, H_W = 0.6;
 
-  function add(x, z, { y = 0, yaw = null, kind = 'town', path = null } = {}) {
-    const it = { x, z, y, yaw: yaw ?? Math.random() * 0.6 - 0.3, kind, path, phase: (items.length * 0.37) % 1 };
+  function add(x, z, { y = 0, yaw = null, kind = 'town', path = null, schedule = null } = {}) {
+    const it = { x, z, y, yaw: yaw ?? Math.random() * 0.6 - 0.3, kind, path, schedule, phase: (items.length * 0.37) % 1 };
     if (path && path.pts.length >= 2) {
       it.path = { pts: path.pts, speed: path.speed ?? 1.1, pause: path.pause ?? 0.8, seg: 0, u: it.phase, dir: 1, wait: 0 };
       it.x = path.pts[0][0]; it.z = path.pts[0][1];
@@ -113,6 +114,7 @@ export function makeFolk(H) {
         m.setColorAt(gi, col);
         writeMat(it, gi, 0);
         if (it.path) walkers.push(it);
+        if (it.schedule) scheduled.push(it);
       });
       if (m.instanceColor) m.instanceColor.needsUpdate = true;
       meshes.push(m);
@@ -122,8 +124,8 @@ export function makeFolk(H) {
 
   const _m = new THREE.Matrix4(), _p = new THREE.Vector3(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _e = new THREE.Euler();
   function writeMat(it, i, t) {
-    const bob = it.path ? Math.abs(Math.sin(t * 7 + it.phase * 20)) * 0.05 : Math.sin(t * 1.7 + it.phase * 20) * 0.015;
-    const rock = it.path ? Math.sin(t * 7 + it.phase * 20) * 0.06 : Math.sin(t * 1.7 + it.phase * 20) * 0.03;
+    const bob = (it.path || it.moving) ? Math.abs(Math.sin(t * 7 + it.phase * 20)) * 0.05 : Math.sin(t * 1.7 + it.phase * 20) * 0.015;
+    const rock = (it.path || it.moving) ? Math.sin(t * 7 + it.phase * 20) * 0.06 : Math.sin(t * 1.7 + it.phase * 20) * 0.03;
     const sc = (KINDS[it.kind]?.scale || 1);
     _p.set(it.x, it.y + bob * sc, it.z);
     _e.set(0, it.yaw, rock);
@@ -152,6 +154,7 @@ export function makeFolk(H) {
         it.yaw = Math.atan2(b2[0] - a2[0], b2[1] - a2[1]);
       }
     }
+    for (const it of scheduled) Object.assign(it,it.schedule(t));
     for (const it of items) writeMat(it, it.slot, t);
     for (const m of meshes) m.instanceMatrix.needsUpdate = true;
   }

@@ -9,7 +9,7 @@ export { PAGE, ZONES, MC, COAST, coastAt, ROADS, ROADS_EXT, PILGRIM_PATH, FIELD_
 
 export function printWorldMap(H) {
 
-  H.printGround(({ g, ppu, X, Z, rnd, washes, torn, ribbon, line, drifts }) => {
+  return H.printGround(({ g, ppu, X, Z, rnd, washes, torn, ribbon, line, drifts }) => {
     const blob = (cx, cz, rx, rz, wob = 2.5, n = 26) => {
       const pts = [];
       for (let i = 0; i < n; i++) {

@@ -52,6 +52,7 @@ Any static server works. No build step, no install — three.js loads from a CDN
 | `?size=1080x1920` | render exactly that frame, scaled to fit |
 | `?aspect=9:16` | a vertical frame in the window |
 | `?capture` | hide the UI hint |
+| `?legacy` | disable new Living World settlements for comparison |
 
 ## Project layout
 

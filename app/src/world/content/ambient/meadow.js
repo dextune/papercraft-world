@@ -172,9 +172,15 @@ export function buildMeadowZone(H, rect, folk, ctx) {
   flMesh.instanceMatrix.needsUpdate = true;
 
   function update(dt, t) {
+    if(ctx.livingOccupancy && !flMesh.userData.livingMasked){
+      for(let i=0;i<flowers.length;i++){const f=flowers[i];if(ctx.livingOccupancy(f.x,f.z)){
+        _m.makeScale(0,0,0);flMesh.setMatrixAt(i,_m);
+      }}flMesh.instanceMatrix.needsUpdate=true;flMesh.userData.livingMasked=true;
+    }
     // grass sway: cheap wind — a lean rotation rippling across the map in bands
     for (let i = 0; i < tufts.length; i++) {
       const tu = tufts[i];
+      if(ctx.livingOccupancy?.(tu.x,tu.z)){_m.makeScale(0,0,0);tuftMesh.setMatrixAt(i,_m);continue;}
       const wind = Math.sin(t * 1.1 + tu.x * 0.09 + tu.z * 0.05 + tu.ph) * 0.16;
       _p.set(tu.x, 0.02, tu.z);
       _e.set(0, tu.yaw, wind);

@@ -1,0 +1,22 @@
+{
+  "pieces": 675,
+  "meshes": 3236,
+  "instances": 2859,
+  "casters": 1271,
+  "printStats": {
+    "buildMs": 9770,
+    "prints": 1486,
+    "printMs": 3949,
+    "mpx": 8.8,
+    "top": []
+  },
+  "living": null,
+  "errors": [],
+  "warnings": [
+    "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently",
+    "papercraft fromDrawing (2.9 x 2.42): 2 separate parts; 7 % of the filled area was dropped, the largest part kept (overlap the parts, or cut them as separate cards)",
+    "papercraft fromDrawing (2.9 x 2.42): 2 separate parts; 7 % of the filled area was dropped, the largest part kept (overlap the parts, or cut them as separate cards)",
+    "papercraft: the build took 9.8 s, 1486 prints 3.9 s (8.8 Mpx). Slowest: cardM card-cache.js:9 464x 824 ms; buildDesertZone desert.js:72 48x 363 ms; buildArcticZone arctic.js:202 32x 224 ms; buildVolcanoZone volcano.js:109 8x 174 ms. __papercraft.printStats(); trims: references/three-js.md section 9"
+  ],
+  "failed": []
+}
