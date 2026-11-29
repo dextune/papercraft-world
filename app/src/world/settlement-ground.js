@@ -19,11 +19,26 @@ export function printSettlements(sheet,plan){
  const cropColors={wheat:['#b7a66a','#d0bd7c'],barley:['#a99d66','#c1b47e'],vegetables:['#68834c','#92a65e'],cabbage:['#75955b','#a5b576'],potatoes:['#967e52','#ab955c'],olive:['#889463','#a7af78'],vineyard:['#758a58','#9aa36b']};
  for(const f of plan.farms||[]){
    const [base,row]=cropColors[f.crop]||cropColors.wheat;
+   if(f.cells){
+     // Fill the true connected footprint, with continuous row alignment and only exterior boundary strokes.
+     const occupied=new Set(f.cells.map(([x,z])=>x+':'+z));
+     g.fillStyle=base;for(const [x,z] of f.cells)g.fillRect(x-.5,z-.5,1,1);
+     g.strokeStyle=row;g.lineWidth=.18;g.beginPath();
+     for(const [x,z] of f.cells)for(const dz of [-.24,.24]){g.moveTo(x-.46,z+dz);g.lineTo(x+.46,z+dz);}
+     g.stroke();g.strokeStyle='#776d49';g.lineWidth=.11;g.beginPath();
+     for(const [x,z] of f.cells){
+       for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]])if(!occupied.has((x+dx)+':'+(z+dz))){
+         const a=x+dx*.5,b=z+dz*.5;g.moveTo(a-dz*.5,b-dx*.5);g.lineTo(a+dz*.5,b+dx*.5);
+       }
+     }
+     g.stroke();
+   }else{
    g.save();g.translate(f.x,f.z);g.fillStyle=base;g.fillRect(-f.w/2,-f.d/2,f.w,f.d);
    g.strokeStyle='#776d49';g.lineWidth=.12;g.strokeRect(-f.w/2,-f.d/2,f.w,f.d);
    g.strokeStyle=row;g.lineWidth=.22;
    for(let z=-f.d/2+.38;z<f.d/2-.15;z+=.48){g.beginPath();g.moveTo(-f.w/2+.25,z);g.lineTo(f.w/2-.25,z);g.stroke();}
    g.fillStyle='rgba(244,225,177,.32)';g.fillRect(-f.w/2+.08,-f.d/2+.08,f.w-.16,.14);g.restore();
+   }
    path(f.road,.8,'rgba(140,118,81,.7)');path(f.road,.55,'rgba(219,197,153,.9)');if(f.workPoint)path([f.gate,f.workPoint],.42,'#c5ad78');
  }
  g.restore();tex.needsUpdate=true;

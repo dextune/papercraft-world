@@ -119,7 +119,7 @@ export function assignFarmWorkers(grid,plan){
    const r=adults.get(found.target.id)?.shift();
    if(!r)continue;
    const home=found.target,dx=farm.x-farm.gate[0],dz=farm.z-farm.gate[1],L=Math.hypot(dx,dz)||1;
-   farm.workPoint=[farm.gate[0]+dx/L*.55,farm.gate[1]+dz/L*.55];farm.workerId=r.id;
+   farm.workPoint=farm.workPoint??[farm.gate[0]+dx/L*.55,farm.gate[1]+dz/L*.55];farm.workerId=r.id;
    r.jobId=farm.id;r.kind='herder';r.route=[home.entrance,home.road,...found.route.slice().reverse(),farm.gate,farm.workPoint];
    workers++;if(!adults.get(home.id).length){homes=homes.filter(h=>h.id!==home.id);field=destinationField(grid,homes);}
  }

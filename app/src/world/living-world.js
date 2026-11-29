@@ -4,6 +4,7 @@ import { vacancyReport } from './vacancy-report.js';
 import { inventoryLegacy } from './legacy-inventory.js';
 import { planRoadsideInfill, assignFarmWorkers } from './roadside-infill.js';
 import { planCompactParcels } from './compact-parcels.js';
+import { planIrregularFields } from './irregular-fields.js';
 import { planMarketGardens } from './market-gardens.js';
 import { planAgriculture } from './agriculture-planner.js';
 import { planSettlements } from './settlement-planner.js';
@@ -28,6 +29,7 @@ export function buildLivingWorld(H,folk,sheet,{ignored=new Set()}={}){
  // Preserve actual crop sites before spending the remaining small plots on houses.
  const finalGardens=planMarketGardens(grid,plan,{maxFields:44,perRegion:8,margin:20,maxDistance:50,maxRadius:60,record:false,shapes:[[8,5],[5,4],[4,3],[3,3],[3,2],[2,3]]});stage('connectorGardens');
  const finalParcels=planCompactParcels(grid,plan,{limit:48,perRegion:12,margin:20,maxDistance:60,maxRadius:60,shapes:[[3,3],[2,3],[2,2]],label:'connector'});stage('connectorParcels');
+ const irregularFields=planIrregularFields(grid,plan);stage('irregularFields');
  connectivity.final=roadComponents(grid,plan).summary;
  const farmWorkers=assignFarmWorkers(grid,plan);stage('farmWorkers');
  const vacancy=vacancyReport(grid);stage('vacancyReport');
@@ -38,7 +40,7 @@ export function buildLivingWorld(H,folk,sheet,{ignored=new Set()}={}){
  }
  stage('population');
  const stats={districts:plan.districts.filter(d=>!d.outpost).length,buildings:plan.buildings.length,houses:plan.buildings.filter(b=>b.type==='house').length,
-   facilities:plan.buildings.filter(b=>b.type!=='house').length,residents:plan.residents.length,farms:plan.farms.length,farmWorkers,infill:plan.infill,compactParcels:plan.compactParcels,marketGardens:plan.marketGardens,frontierParcels:plan.frontierParcels,frontierGardens:plan.frontierGardens,connectivity,finalParcels,finalGardens,vacancy,legacy,render,stageMs,
+   facilities:plan.buildings.filter(b=>b.type!=='house').length,residents:plan.residents.length,farms:plan.farms.length,farmWorkers,infill:plan.infill,compactParcels:plan.compactParcels,marketGardens:plan.marketGardens,frontierParcels:plan.frontierParcels,frontierGardens:plan.frontierGardens,connectivity,finalParcels,finalGardens,irregularFields,vacancy,legacy,render,stageMs,
    regionCounts:Object.fromEntries([...new Set(plan.districts.map(d=>d.region))].map(r=>[r,plan.districts.filter(d=>d.region===r).length])),
    before:plan.before,after:plan.after,failed:plan.failed};
  return {grid,plan,stats,occupied:(x,z)=>[CELL.BUILDING,CELL.GARDEN,CELL.PLAZA,CELL.FIELD].includes(grid.at(x,z)) || (grid.at(x,z)===CELL.ROAD&&grid.eligible?.[grid.index(x,z)])};
