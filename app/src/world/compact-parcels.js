@@ -6,28 +6,30 @@ import {PROFILES} from './data/settlement-profiles.js';
 const DIR=[[0,1],[1,0],[0,-1],[-1,0]];
 // A two-cell-wide, three-cell-deep parcel. It fits genuinely narrow sites that
 // the earlier square parcel planner cannot use, without relaxing legacy/water clearance.
-export function findCompactSite(grid,profile,districts,field,maxDistance=18){
+export function findCompactSite(grid,profile,districts,field,maxDistance=18,{shapes=[[2,3]],maxRadius=32,allowUnassigned=false}={}){
  const [x0,x1,z0,z1]=profile.bounds;let best=null;
- for(const [dx,dz] of DIR){
-   const w=dx?3:2,d=dx?2:3;
+ for(const [width,depth] of shapes)for(const [dx,dz] of DIR){
+   const w=dx?depth:width,d=dx?width:depth;
    const firstX=Math.ceil(x0-w/2)+w/2,firstZ=Math.ceil(z0-d/2)+d/2;
    for(let z=firstZ;z+d/2<=z1;z++)for(let x=firstX;x+w/2<=x1;x++){
      const parcel={x,z,w,d};if(!grid.canPlace(parcel))continue;
      let district=null,d2=Infinity;
      for(const a of districts){const dd=(a.x-x)**2+(a.z-z)**2;if(dd<d2){district=a;d2=dd;}}
-     if(!district||d2>32*32)continue;
-     const gate=[x+2*dx,z+2*dz],distance=field.distance(...gate);
+     if((!district&&!allowUnassigned)||(district&&d2>maxRadius*maxRadius))continue;
+     const gate=[x+(depth/2+.5)*dx,z+(depth/2+.5)*dz],distance=field.distance(...gate);
      if(!Number.isFinite(distance)||distance>maxDistance)continue;
-     const score=30-distance*.9-Math.sqrt(d2)*.18;
+     const score=30+(width*depth-6)*1.4-distance*.9-(district?Math.sqrt(d2)*.18:0);
      if(best&&score<=best.score)continue;
      const route=field.route(...gate);
      if(!route||route.some(([a,b])=>Math.abs(a-x)<w/2+.34&&Math.abs(b-z)<d/2+.34))continue;
-     best={parcel,gate,route,district,yaw:Math.atan2(dx,dz),score};
+     best={parcel,gate,route,district,yaw:Math.atan2(dx,dz),score,width,depth};
    }
  }
  return best;
 }
-export function planCompactParcels(grid,plan,{limit=64,perRegion=12}={}){
+export function planCompactParcels(grid,plan,{limit=64,perRegion=12,margin=0,maxDistance=18,maxRadius=32,shapes=[[2,3]],allowNewDistrict=false,label='compact'}={}){
+ const newDistricts=[];
+
  const added=[],pending=[],regionCounts={};
  // Prioritize underserved land. Round robin avoids spending the entire budget in one region.
  const order=['north','south','pilgrim','port','southeast','central','west','desert-gate'];
@@ -37,16 +39,23 @@ export function planCompactParcels(grid,plan,{limit=64,perRegion=12}={}){
    for(const name of order){
      if(added.length>=limit)break;
      if(blocked.has(name)||(regionCounts[name]||0)>=perRegion)continue;
-     const profile=PROFILES.find(p=>p.id===name),districts=plan.districts.filter(d=>d.region===name);
-     if(!districts.length){blocked.add(name);continue;}
-     const field=roadDistanceField(grid,18),site=findCompactSite(grid,profile,districts,field);
+     const base=PROFILES.find(p=>p.id===name),profile={...base,bounds:base.bounds.map((v,i)=>v+(i%2?margin:-margin))};
+     const districts=plan.districts.filter(d=>d.region===name);
+     if(!districts.length&&!allowNewDistrict){blocked.add(name);continue;}
+     const field=roadDistanceField(grid,maxDistance),site=findCompactSite(grid,profile,districts,field,maxDistance,{shapes,maxRadius,allowUnassigned:allowNewDistrict});
      if(!site){blocked.add(name);continue;}
-     const {parcel:p,district,yaw,gate,route}=site,idx=district.buildings.length;
+     const {parcel:p,yaw,gate,route,width,depth}=site;
+     let district=site.district;
+     if(!district){
+       district={id:name+'-frontier',region:name,style:profile.style,x:p.x,z:p.z,compact:true,outpost:true,roads:[],buildings:[],residents:[]};
+       plan.districts.push(district);newDistricts.push(district);
+     }
+     const idx=district.buildings.length;
      const facility=idx%4===0||!district.buildings.some(b=>b.type!=='house');
      const type=facility?profile.facilities[idx%profile.facilities.length]:'house';
-     const w=1.7,d=facility?2.05:2.3;
+     const w=Math.min(width-.3,facility?3.25:2.9),d=Math.min(depth-(facility?.95:.7),facility?3.0:2.8);
      const entrance=[p.x+Math.sin(yaw)*(d/2+.15),p.z+Math.cos(yaw)*(d/2+.15)];
-     const b={id:district.id+'-compact-'+(idx+1),districtId:district.id,type,style:profile.style,x:p.x,z:p.z,w,d,yaw,entrance,road:gate,variant:idx%3,parcel:p,compactParcel:true};
+     const b={id:district.id+'-'+label+'-'+(idx+1),districtId:district.id,type,style:profile.style,x:p.x,z:p.z,w,d,yaw,entrance,road:gate,variant:idx%3,parcel:p,compactParcel:true};
      grid.reserve(p,CELL.GARDEN,{id:b.id+'-parcel'});
      const swap=Math.abs(Math.sin(yaw))>.5;
      grid.reserve({x:p.x,z:p.z,w:swap?d:w,d:swap?w:d},CELL.BUILDING,{id:b.id,overwrite:true});
@@ -72,6 +81,8 @@ export function planCompactParcels(grid,plan,{limit=64,perRegion=12}={}){
      plan.residents.push(r);district.residents.push(r);residents++;
    }
  }
- plan.compactParcels={buildings:added.length,houses:added.filter(b=>b.type==='house').length,facilities:added.filter(b=>b.type!=='house').length,residents,workshops,regionCounts};
- plan.after=grid.report();return plan.compactParcels;
+ for(const d of newDistricts)if(d.buildings.length>=3)d.outpost=false;
+ const stats={buildings:added.length,houses:added.filter(b=>b.type==='house').length,facilities:added.filter(b=>b.type!=='house').length,residents,workshops,regionCounts,newDistricts:newDistricts.filter(d=>!d.outpost).length,outposts:newDistricts.filter(d=>d.outpost).length};
+ if(label==='compact')plan.compactParcels=stats;else plan.frontierParcels=stats;
+ plan.after=grid.report();return stats;
 }

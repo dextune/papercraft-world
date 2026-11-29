@@ -111,16 +111,17 @@ export function planRoadsideInfill(grid,plan,{maxAdditional=125}={}){
 // Allocate a real household member to the nearest reachable crop plot.
 // Residents keep their home IDs; fields become actual workplaces, not decorative extras.
 export function assignFarmWorkers(grid,plan){
- const homes=plan.buildings.filter(b=>b.type==='house'),field=destinationField(grid,homes),used=new Set();
- let workers=0;
+ const adults=new Map();
+ for(const r of plan.residents)if(r.kind!=='child'){if(!adults.has(r.homeId))adults.set(r.homeId,[]);adults.get(r.homeId).push(r);}
+ let homes=plan.buildings.filter(b=>b.type==='house'&&adults.has(b.id)),field=destinationField(grid,homes),workers=0;
  for(const farm of plan.farms||[]){
    const found=field.find(farm.gate);if(!found)continue;
-   const r=plan.residents.find(r=>r.homeId===found.target.id&&r.kind!=='child'&&!used.has(r.id));
+   const r=adults.get(found.target.id)?.shift();
    if(!r)continue;
    const home=found.target,dx=farm.x-farm.gate[0],dz=farm.z-farm.gate[1],L=Math.hypot(dx,dz)||1;
    farm.workPoint=[farm.gate[0]+dx/L*.55,farm.gate[1]+dz/L*.55];farm.workerId=r.id;
    r.jobId=farm.id;r.kind='herder';r.route=[home.entrance,home.road,...found.route.slice().reverse(),farm.gate,farm.workPoint];
-   used.add(r.id);workers++;
+   workers++;if(!adults.get(home.id).length){homes=homes.filter(h=>h.id!==home.id);field=destinationField(grid,homes);}
  }
  return workers;
 }
