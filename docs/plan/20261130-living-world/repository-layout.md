@@ -5,7 +5,10 @@
 
 실행: `python -m http.server 8642 --directory app`. 기존 명령으로 루트 전체를 서빙한 경우 /app/로 접근 가능하지만 공개 서비스의 정적 publish directory는 app으로 설정해야 한다. 저장소 API에서 기존 GitHub Pages가 활성화되지 않은 것으로 확인했으나 외부 호스팅은 검증되지 않았다. 루트 LICENSE 제거로 GitHub 자동 라이선스 탐지가 달라질 수 있으므로 README에서 원문을 명시적으로 링크한다. 기존 MIT 문구는 삭제하지 않는다.
 
-## R1 최종 목표 구조 (후속 작업)
+## R1 구조 개편 진행 상황
+현재 app/src 최상위 JS 파일 0개. core, world/regions, world/content/{land,sea,ambient}, assets/{buildings,fauna,vehicles}, systems/{population,transport}, shared/{geometry,materials,rendering,spatial,animation}, app/vendor/papercraft로 재분류 완료. 기존 fill_shared와 fill_traffic의 공용 기능을 직접 import하는 모듈로 분해했다. 아래 최종 목표 구조의 미구현 모듈은 후속 작업이다.
+
+## R1 최종 목표 구조 (일부 적용, 일부 후속 작업)
 ```text
 /
   AGENTS.md

@@ -1,6 +1,6 @@
 # 존 빌더와 공통 시스템 계약 (활성)
 
-기존 [존 계약](../archive/20261129-zone-contract.md)을 대체한다. 현재 런타임 위치는 app/src/이며 계획 R1의 파일 분해 완료 전까지 기존 함수 시그니처를 유지한다.
+기존 [존 계약](../archive/20261129-zone-contract.md)을 대체한다. 현재 런타임은 app/src/core, world, assets, systems, shared로 분리되어 있으며 app/vendor/에 외부 키트를 둔다. 기존 존 빌더 함수 시그니처는 유지한다.
 
 - export function buildXxxZone(H, rect, folk, ctx) → { update(dt,t), reset(), stats? }. rect가 없는 레이어도 있어 명시적인 레이어 종류와 점유 범위를 등록한다. 신규 구현의 context는 기존 ctx와 호환되는 어댑터로 시작한다.
 - 세계 좌표 X/Z, Y 위쪽. PAGE x=-140..140, z=-95..75; 해안선 기준 남쪽은 수면이지만 운하·항구·비단조 해안·해변 예외를 통합 마스크에서 관리한다. 일반 육지 건물은 해안 여유 1.5u 이상; 선박 등 의도적 수상 구조물 별도 레이어.

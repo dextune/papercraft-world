@@ -1,6 +1,6 @@
 # Living World — 마스터 개발 계획
 
-상태: 계획 승인 대기 없이 실행 가능한 설계 / 폴더 정리 R0 일부 적용 / 기능 구현 미착수
+상태: R0 저장소 정리 및 R1 소스 재분류·핵심 공통화 적용. 생활권/인구 확장 미착수. 세부 결과는 [QA 기록](../../qa/20261130-source-refactor/readme.md) 참조.
 기준 커밋: ba99375e2414858b34fadb781ba0c78a41e74b7a (2026-11-29 KST, 이동 전 원본).
 대상: https://github.com/dextune/papercraft-world (main).
 작성일: 2026-11-30 KST.

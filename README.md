@@ -59,7 +59,14 @@ Any static server works. No build step, no install — three.js loads from a CDN
 AGENTS.md         development and repository rules
 README.md         this page
 app/index.html    static application entry point
-app/src/          existing runtime modules and papercraft kit (relative layout preserved)
+app/src/core/    scene orchestration and rendering harness
+app/src/world/   map, terrain, regions, and land/sea/ambient content
+app/src/assets/  shared building, fauna, and vehicle factories
+app/src/systems/ population and transport
+app/src/shared/  reusable geometry, materials, batching, spatial and animation helpers
+app/vendor/      upstream papercraft kit
+tools/qa/        static and browser QA tools
+tests/unit/      unit tests
 docs/             architecture, plans, QA, screenshots, and license
 ```
 
@@ -69,7 +76,7 @@ docs/             architecture, plans, QA, screenshots, and license
 - [Target source structure and migration](docs/plan/20261130-living-world/repository-layout.md)
 - [Active zone contract](docs/architecture/zone-contract.md)
 
-The static publishing directory is `app/`. No build step is required. The runtime layout will be further modularized and shared factories consolidated according to the Living World plan.
+The static publishing directory is `app/`. No build step is required. Runtime modules are organized by responsibility, with shared folded-box, material-cache, geometry, batching, terrain and motion helpers. Further consolidation and density improvements are tracked in the Living World plan. See the [refactor QA record](docs/qa/20261130-source-refactor/readme.md).
 
 ## Performance notes
 

@@ -3,6 +3,7 @@
 - [활성 계획: Living World](plan/20261130-living-world/readme.md) — 개발 방향, 지역 확장, 공통화, 실행·검증
 - [현재 태스크 목록](plan/20261130-living-world/tasklist.md) — 진행 상태의 단일 진실 공급원
 - [존 빌더 계약](architecture/zone-contract.md)
+- [소스 공통화 QA](qa/20261130-source-refactor/readme.md)
 - [저장소 구조 및 마이그레이션](plan/20261130-living-world/repository-layout.md)
 - [라이선스](legal/LICENSE)
 - [기존 전체 맵 캡처](assets/screenshots/world-overview.jpg)

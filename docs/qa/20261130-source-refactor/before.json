@@ -1,0 +1,25 @@
+{
+  "pieces": 603,
+  "meshes": 2874,
+  "instances": 2798,
+  "casters": 1065,
+  "printStats": {
+    "buildMs": 9397,
+    "prints": 1221,
+    "printMs": 3454,
+    "mpx": 8.1,
+    "top": []
+  },
+  "duration": 150,
+  "errors": [
+    "zone pasture failed to build: ReferenceError: TREE_MATS2 is not defined\n    at buildPastureZone (http://127.0.0.1:45621/src/fill_pasture.js:464:47)\n    at safe (http://127.0.0.1:45621/src/scene.js:81:43)\n    at http://127.0.0.1:45621/src/scene.js:89:2",
+    "zone port failed to build: ReferenceError: TAU is not defined\n    at buildPortZone (http://127.0.0.1:45621/src/zone_port.js:547:48)\n    at safe (http://127.0.0.1:45621/src/scene.js:81:43)\n    at http://127.0.0.1:45621/src/scene.js:116:3"
+  ],
+  "warnings": [
+    "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently",
+    "papercraft fromDrawing (2.9 x 2.42): 2 separate parts; 7 % of the filled area was dropped, the largest part kept (overlap the parts, or cut them as separate cards)",
+    "papercraft fromDrawing (2.9 x 2.42): 2 separate parts; 7 % of the filled area was dropped, the largest part kept (overlap the parts, or cut them as separate cards)",
+    "papercraft: the build took 9.4 s, 1221 prints 3.5 s (8.1 Mpx). Slowest: buildDesertZone zone_desert.js:72 48x 332 ms; buildArcticZone zone_arctic.js:202 32x 230 ms; buildVolcanoZone zone_volcano.js:109 8x 182 ms; cardM zone_turtle.js:202 62x 154 ms. __papercraft.printStats(); trims: references/three-js.md section 9"
+  ],
+  "failed": []
+}

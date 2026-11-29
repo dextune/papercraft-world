@@ -12,14 +12,21 @@
 
 ## R1 — 구조 정리 및 코드 공통화 (R0-04, R0-05 선행)
 - [ ] R1-01 JS import graph/중복 심볼·material cache 목록 및 테스트 fixture.
-- [ ] R1-02 이동 전용 커밋: core/world/regions/content/assets/systems/shared/vendor로 재분류, lower-kebab 이름 및 import 갱신. 화면 동일성 검증.
-- [ ] R1-03 순수 polyline/geometry/math/seed util 추출, 단위 테스트.
-- [ ] R1-04 print cache·folded box/prism 팩토리 추출. village/port 먼저 전환, 기준선 비교.
-- [ ] R1-05 나머지 중복 cardM/boxShared/merge/alphaMat/ground geometry 호출부 전환 및 legacy 복사 제거.
-- [ ] R1-06 fauna/tree/cart/props/animation 재사용 API 통합. 기존 기능 유지.
-- [ ] R1-07 batch/chunk/shadow/LOD API 도입. 캐시와 GPU 자원 수명 테스트.
+- [x] R1-02a core/world/regions/content/assets/systems/shared/vendor 재분류, lower-kebab 파일명·import 갱신, 초기 브라우저 로드 및 모듈 검사 완료.
+- [ ] R1-02b 전체 150초 투어/모드별 시각 회귀 및 성능 동일성 검증.
+- [x] R1-03a polyline/geometry 유틸 추출, 공간·이동 단위 테스트.
+- [ ] R1-03b 추가 math/seed 유틸, 전체 geometry 계약 테스트.
+- [x] R1-04a 11개 지역의 카드 캐시와 10개 folded-box 구현을 공용 팩토리로 전환(지역별 캐시 namespace 보존).
+- [ ] R1-04b prism 변형·세계 수명 기반 캐시 추가 공통화, 전체 기준선 비교.
+- [x] R1-05a 중복 geometry merge, alphaMat, flatGeoUV, batchCrosses/Flats, shapeUVs, road distance의 동일 구현 추출 및 직접 import 전환.
+- [ ] R1-05b 나머지 variant/region 특화 유틸, 캐시 수명 및 회귀 감사.
+- [x] R1-06a fauna/cart/rider/paper-effects 공용 모듈 분리, fill_shared 제거.
+- [ ] R1-06b tree/props/boat 및 남은 공용 API 통합.
+- [x] R1-07a 기존 batch/shadow 유틸을 교통 모듈에서 독립시킴.
+- [ ] R1-07b chunk/LOD 및 GPU 자원 수명 테스트.
 - [ ] R1-08 zone registry/lifecycle 및 실패 감지 도입, scene의 조립 책임 분리. 순환 import 0.
-- [ ] R1-09 folk/traffic 레이어의 인터페이스 분리 및 호환 검증. R1 전체 visual/perf gate.
+- [x] R1-09a folk/crowds/traffic/follower/terrain 역할 분리, 초기 브라우저 검증.
+- [ ] R1-09b 신규 인구 인터페이스 및 전체 visual/perf gate.
 
 ## R2 — 생활권 생성 기반 (R1-03, R1-07, R1-08)
 - [ ] R2-01 terrain/occupancy 모델 및 전체 기존 점유·보존 영역 등록.

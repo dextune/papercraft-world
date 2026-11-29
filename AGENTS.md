@@ -5,7 +5,7 @@
 - 이 프로젝트는 빌드 없이 브라우저에서 실행하는 Three.js 기반 종이 디오라마다. 기존 지형, 랜드마크, 종이 재질, 카메라 투어 및 URL 플래그의 기능을 보존한다.
 - 루트의 일반 파일은 AGENTS.md와 README.md만 허용한다. HTML/JS는 app/, 문서는 docs/, 실행·검증 도구는 tools/, 테스트는 tests/에 둔다. 생성 캡처와 로그는 docs/qa/의 필요한 검증 자료만 선별 저장하고 임시 출력은 커밋하지 않는다.
 - 새 계획은 docs/plan/YYYYMMDD-lower-kebab-title/에 readme.md, tasklist.md 및 목적별 문서를 둔다. 날짜는 계획 생성일(KST). 기존 계획은 이력으로 보존한다. 제목 변경 시 링크와 색인을 함께 갱신한다.
-- 파일/디렉터리는 lower-kebab-case. AGENTS.md/README.md 및 외부 라이선스·도구 표준 파일명은 예외. 기존 코드는 위치 이동만 된 상태이며 이름과 기능 분해는 계획 R1에서 단계적으로 전환한다.
+- 파일/디렉터리는 lower-kebab-case. AGENTS.md/README.md 및 외부 라이선스·도구 표준 파일명은 예외. app/src/ 바로 아래에는 JS 파일을 두지 않는다. 기능별 core/world/assets/systems/shared 하위 경로를 사용하며 외부 키트는 app/vendor/에 둔다.
 - [활성 존 계약](docs/architecture/zone-contract.md)을 따른다. 기존 archive/legacy 계획의 경로 및 공유 파일 수정 금지 조항보다 이 문서와 활성 계획이 우선한다.
 
 ## 구현 원칙
@@ -19,6 +19,7 @@
 ## 검증·완료
 - 로컬: `python -m http.server 8642 --directory app`; http://127.0.0.1:8642/에서 실행.
 - JS 구문 검사: `find app -name '*.js' -exec sh -c 'node --input-type=module --check < "$1"' _ {} \;`
+- 정적 검사: `python3 tools/qa/check-modules.py`; 단위 테스트: `node --test tests/unit/*.test.mjs`; 선택적 브라우저 검사: `python3 tools/qa/browser-smoke.py --tour` (Playwright/Chromium 필요).
 - 전체 브라우저 스모크, 150초 투어, walk/still/roam/mood, 화면 크기별 확인, 콘솔 오류·NaN·404 검사. 브라우저/성능 테스트가 불가능하면 명시하고 완료로 표시하지 않는다.
 - 성능·시각 비교는 동일 환경, seed, viewport, DPR, 플래그, 카메라, 시간대에서 수행. 수치·캡처·기준 커밋·실패 원인을 기록한다.
 - 기존 지형이나 기능의 회귀, 비의도적 충돌 또는 주요 FPS 악화가 있으면 수정·재측정한다. 최종 목표는 [검증 기준](docs/plan/20261130-living-world/verification.md) 참조.
