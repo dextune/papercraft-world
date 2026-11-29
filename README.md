@@ -5,7 +5,7 @@ sea-and-continent you look *down into*, the way you look into an opened pop-up b
 cardstock: cut edges, layered prints, soft coloured shadows, pieces standing on hinges, a tilt-shift macro lens.
 No image assets, no textures downloaded — every print is generated procedurally at load time.
 
-![Papercraft World — the full page](screenshot.jpg)
+![Papercraft World — the full page](docs/assets/screenshots/world-overview.jpg)
 
 ## The world
 
@@ -32,10 +32,10 @@ formations, smoke, glints on canal water, and paper-textured light throughout.
 
 ## Running it
 
-Serve the folder over HTTP (ES modules don't load from `file://`) and open `index.html`:
+Serve the app directory over HTTP (ES modules don't load from `file://`) and open `index.html`:
 
 ```sh
-python -m http.server 8642
+python -m http.server 8642 --directory app
 # then browse to http://127.0.0.1:8642/
 ```
 
@@ -56,18 +56,20 @@ Any static server works. No build step, no install — three.js loads from a CDN
 ## Project layout
 
 ```
-index.html        entry point (import map for three.js)
-harness.js        the fixed pop-up harness: renderer, hinge choreography, light, lens, walking
-scene.js          the world: zones, camera tour, film wiring
-map.js            the printed base page — coastline, terrain washes, roads (shared coordinates)
-folk.js           walking/cycling folk shared across zones
-zone_*.js         the ten regions (whales, arctic, train, desert, turtle, port, volcano, storm, landing)
-village.js        the settled heartland
-fill*.js          density passes: pasture, orchard, sea, sky, steppe, terraces, crowds, surf, ...
-papercraft/       the papercraft kit — printed cards, hinges, folds, textures, sound
-plan/             design notes per region (Korean)
-ZONES.md          the zone-rect contract every builder honours
+AGENTS.md         development and repository rules
+README.md         this page
+app/index.html    static application entry point
+app/src/          existing runtime modules and papercraft kit (relative layout preserved)
+docs/             architecture, plans, QA, screenshots, and license
 ```
+
+- [Documentation index](docs/readme.md)
+- [Living World development plan](docs/plan/20261130-living-world/readme.md)
+- [Task list](docs/plan/20261130-living-world/tasklist.md)
+- [Target source structure and migration](docs/plan/20261130-living-world/repository-layout.md)
+- [Active zone contract](docs/architecture/zone-contract.md)
+
+The static publishing directory is `app/`. No build step is required. The runtime layout will be further modularized and shared factories consolidated according to the Living World plan.
 
 ## Performance notes
 
@@ -77,4 +79,4 @@ ZONES.md          the zone-rect contract every builder honours
 
 ## License
 
-MIT — see [LICENSE](LICENSE). The papercraft kit in `papercraft/` is MIT by xikhar.
+MIT — see [LICENSE](docs/legal/LICENSE). The papercraft kit in `papercraft/` is MIT by xikhar.
