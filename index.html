@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>종이 세계 항해 - 한눈에 보는 넓은 세계</title>
+<link rel="icon" href="data:,">
+<style>
+ html, body { margin: 0; height: 100%; overflow: hidden; background: #2e5a6e; }
+ canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+ .hint { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); font: italic 14px/1.3 Georgia, 'Times New Roman', serif;
+ color: #eef4f2; opacity: .8; letter-spacing: .03em; pointer-events: none; text-shadow: 0 1px 3px #102832; }
+</style>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js", "papercraft/": "./papercraft/" } }</script>
+</head>
+<body>
+<div class="hint" id="hint">종이 세계 항해 - 하나로 이어진 마을과 바다 · 드래그로 이동, 휠로 확대·축소 · 클릭이나 키 입력으로 소리가 켜집니다</div>
+<!-- The whole voyage in one page: ten chapter regions in one continuous paper sea-and-continent, toured by a slow
+ camera. harness.js is the fixed harness; scene.js orchestrates, map.js prints the world, zone_*.js builds each region.
+ ?capture ?test ?mood=golden|dusk|night ?still ?roam ?diag=key ?ss=2 ?size=1920x1080 ?aspect=16:9 -->
+<script type="module" src="./scene.js"></script>
+</body>
+</html>

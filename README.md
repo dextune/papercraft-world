@@ -1,0 +1,80 @@
+# Papercraft World
+
+A pop-up papercraft world voyage, rendered live in the browser with three.js — one continuous printed
+sea-and-continent you look *down into*, the way you look into an opened pop-up book. Every piece is printed
+cardstock: cut edges, layered prints, soft coloured shadows, pieces standing on hinges, a tilt-shift macro lens.
+No image assets, no textures downloaded — every print is generated procedurally at load time.
+
+![Papercraft World — the full page](screenshot.jpg)
+
+## The world
+
+A single page (~280 × 170 world units) carries ten regions, toured by a slow cinematic camera:
+
+- **Arctic shelf (NW)** — the icebreaker channel, a convoy, bears, the aurora
+- **Train valley (N)** — steam train on a looping line, arched stone viaducts over the river, meadows
+- **Desert (NE)** — dunes, a camel caravan, an oasis, mesas, the far sandstorm wall
+- **Whale sea (W)** — breathing whales, spouts, dorsal fins, waterline slicks, drifting mist
+- **The heartland (centre)** — villages, a crossroads market, pasture with herds, a horse paddock,
+  orchards, hedgerows, fields
+- **Port city (E)** — stepped canal locks with a descending narrowboat, moored and sailing fleets,
+  fireworks over the bay
+- **The steppe (E)** — a nomad camp of felt yurts, stick fences, grazing horses
+- **Volcano island (E)** — a lava cone, uv-scrolling lava rivers, black-sand and basalt shorelines,
+  a fleeing village
+- **Storm coast (SE)** — a lighthouse, a wreck heeled on the rocks, a rowing rescue boat trailing
+  a foam wake, whitecaps, lightning
+- **Landing beach (S)** — dunes, surf rows with fading wave resets, shore birds
+
+Hundreds of printed-card pieces — pop-up crosses, folded boxes, prism extrusions — instanced and merged
+for performance, with fauna (sheep, horses, goats, gulls, seals, camels) wandering mini-paths, birds in
+formations, smoke, glints on canal water, and paper-textured light throughout.
+
+## Running it
+
+Serve the folder over HTTP (ES modules don't load from `file://`) and open `index.html`:
+
+```sh
+python -m http.server 8642
+# then browse to http://127.0.0.1:8642/
+```
+
+Any static server works. No build step, no install — three.js loads from a CDN import map.
+
+### URL switches
+
+| flag | effect |
+|---|---|
+| `?walk` | walk the world (WASD / arrows), a hero on the page |
+| `?mood=golden\|dusk\|night` | relight the world |
+| `?still` | the fixed overview, no walking |
+| `?roam` | full-resolution prints everywhere (heavier) |
+| `?size=1080x1920` | render exactly that frame, scaled to fit |
+| `?aspect=9:16` | a vertical frame in the window |
+| `?capture` | hide the UI hint |
+
+## Project layout
+
+```
+index.html        entry point (import map for three.js)
+harness.js        the fixed pop-up harness: renderer, hinge choreography, light, lens, walking
+scene.js          the world: zones, camera tour, film wiring
+map.js            the printed base page — coastline, terrain washes, roads (shared coordinates)
+folk.js           walking/cycling folk shared across zones
+zone_*.js         the ten regions (whales, arctic, train, desert, turtle, port, volcano, storm, landing)
+village.js        the settled heartland
+fill*.js          density passes: pasture, orchard, sea, sky, steppe, terraces, crowds, surf, ...
+papercraft/       the papercraft kit — printed cards, hinges, folds, textures, sound
+plan/             design notes per region (Korean)
+ZONES.md          the zone-rect contract every builder honours
+```
+
+## Performance notes
+
+- Pieces batch into merged/instanced meshes per print (one draw call per material family).
+- Shadow casting is budgeted (large casters only); prints are resolution-scaled by viewing distance.
+- ~26 fps in a GPU-constrained capture environment; substantially faster on a real GPU.
+
+## License
+
+MIT — see [LICENSE](LICENSE). The papercraft kit in `papercraft/` is MIT by xikhar.
