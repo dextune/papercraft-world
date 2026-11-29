@@ -1,0 +1,172 @@
+{
+  "pieces": 675,
+  "meshes": 3253,
+  "instances": 3222,
+  "casters": 1288,
+  "printStats": {
+    "buildMs": 12356,
+    "prints": 1486,
+    "printMs": 5158,
+    "mpx": 8.8,
+    "top": []
+  },
+  "living": {
+    "districts": 13,
+    "buildings": 169,
+    "houses": 121,
+    "facilities": 48,
+    "residents": 363,
+    "farms": 33,
+    "farmWorkers": 32,
+    "infill": {
+      "buildings": 56,
+      "houses": 41,
+      "facilities": 15,
+      "noJob": 0,
+      "localWorkplaces": 1,
+      "newDistricts": 0
+    },
+    "compactParcels": {
+      "buildings": 39,
+      "houses": 28,
+      "facilities": 11,
+      "residents": 84,
+      "workshops": 0,
+      "regionCounts": {
+        "north": 3,
+        "south": 2,
+        "port": 3,
+        "southeast": 6,
+        "central": 12,
+        "west": 12,
+        "desert-gate": 1
+      }
+    },
+    "marketGardens": {
+      "count": 9,
+      "area": 84,
+      "regionCounts": {
+        "southeast": 1,
+        "central": 3,
+        "west": 5
+      }
+    },
+    "legacy": {
+      "hinges": 675,
+      "meshes": 257,
+      "sampled": 867872,
+      "report": {
+        "counts": {
+          "free": 8103,
+          "water": 17700,
+          "protected": 13824,
+          "legacy": 5596,
+          "road": 2092,
+          "field": 285,
+          "building": 0,
+          "plaza": 0,
+          "garden": 0
+        },
+        "cellArea": 1,
+        "developableArea": 13984,
+        "occupiedArea": 5881,
+        "newRoadArea": 0,
+        "provisionalCoverage": 0.4205520594965675
+      }
+    },
+    "render": {
+      "meshCount": 17,
+      "vertices": 11124,
+      "atlasTiles": 88,
+      "batched": 169
+    },
+    "stageMs": {
+      "grid": 428,
+      "legacyInventory": 158,
+      "settlements": 81,
+      "agriculture": 56,
+      "infill": 90,
+      "compactFields": 29,
+      "compactParcels": 83,
+      "marketGardens": 41,
+      "farmWorkers": 1,
+      "renderAndPrint": 56,
+      "population": 1
+    },
+    "regionCounts": {
+      "central": 3,
+      "port": 1,
+      "west": 3,
+      "desert-gate": 2,
+      "north": 1,
+      "south": 1,
+      "southeast": 2
+    },
+    "before": {
+      "counts": {
+        "free": 8103,
+        "water": 17700,
+        "protected": 13824,
+        "legacy": 5596,
+        "road": 2092,
+        "field": 285,
+        "building": 0,
+        "plaza": 0,
+        "garden": 0
+      },
+      "cellArea": 1,
+      "developableArea": 13984,
+      "occupiedArea": 5881,
+      "newRoadArea": 0,
+      "provisionalCoverage": 0.4205520594965675
+    },
+    "after": {
+      "counts": {
+        "free": 4787,
+        "water": 17700,
+        "protected": 13824,
+        "legacy": 5596,
+        "road": 2642,
+        "field": 1041,
+        "building": 1599,
+        "plaza": 0,
+        "garden": 411
+      },
+      "cellArea": 1,
+      "developableArea": 13984,
+      "occupiedArea": 8647,
+      "newRoadArea": 550,
+      "provisionalCoverage": 0.6183495423340961
+    },
+    "failed": [
+      {
+        "region": "port",
+        "missing": 2,
+        "reason": "no connected vacant large or compact block"
+      },
+      {
+        "region": "north",
+        "missing": 1,
+        "reason": "no connected vacant large or compact block"
+      },
+      {
+        "region": "south",
+        "missing": 2,
+        "reason": "no connected vacant large or compact block"
+      },
+      {
+        "region": "pilgrim",
+        "missing": 2,
+        "reason": "no connected vacant large or compact block"
+      }
+    ]
+  },
+  "errors": [],
+  "warnings": [
+    "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently",
+    "papercraft fromDrawing (2.9 x 2.42): 2 separate parts; 7 % of the filled area was dropped, the largest part kept (overlap the parts, or cut them as separate cards)",
+    "papercraft fromDrawing (2.9 x 2.42): 2 separate parts; 7 % of the filled area was dropped, the largest part kept (overlap the parts, or cut them as separate cards)",
+    "papercraft: the build took 12.4 s, 1486 prints 5.2 s (8.8 Mpx). Slowest: finish folk.js:100 2x 1164 ms; cardM card-cache.js:9 464x 835 ms; buildDesertZone desert.js:72 48x 332 ms; buildArcticZone arctic.js:202 32x 236 ms. __papercraft.printStats(); trims: references/three-js.md section 9"
+  ],
+  "failed": []
+}

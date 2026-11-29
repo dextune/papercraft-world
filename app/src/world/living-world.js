@@ -1,6 +1,8 @@
 import { createDevelopmentGrid, CELL } from './occupancy.js';
 import { inventoryLegacy } from './legacy-inventory.js';
 import { planRoadsideInfill, assignFarmWorkers } from './roadside-infill.js';
+import { planCompactParcels } from './compact-parcels.js';
+import { planMarketGardens } from './market-gardens.js';
 import { planAgriculture } from './agriculture-planner.js';
 import { planSettlements } from './settlement-planner.js';
 import { renderSettlementBuildings } from '../assets/buildings/settlement-buildings.js';
@@ -16,6 +18,8 @@ export function buildLivingWorld(H,folk,sheet,{ignored=new Set()}={}){
  planAgriculture(grid,plan);stage('agriculture');
  planRoadsideInfill(grid,plan);stage('infill');
  planAgriculture(grid,plan,{maxFields:55,stride:1,compact:true});stage('compactFields');
+ planCompactParcels(grid,plan);stage('compactParcels');
+ planMarketGardens(grid,plan);stage('marketGardens');
  const farmWorkers=assignFarmWorkers(grid,plan);stage('farmWorkers');
  const render=renderSettlementBuildings(H,plan);printSettlements(sheet,plan);stage('renderAndPrint');
  for(const r of plan.residents){
@@ -24,7 +28,7 @@ export function buildLivingWorld(H,folk,sheet,{ignored=new Set()}={}){
  }
  stage('population');
  const stats={districts:plan.districts.filter(d=>!d.outpost).length,buildings:plan.buildings.length,houses:plan.buildings.filter(b=>b.type==='house').length,
-   facilities:plan.buildings.filter(b=>b.type!=='house').length,residents:plan.residents.length,farms:plan.farms.length,farmWorkers,infill:plan.infill,legacy,render,stageMs,
+   facilities:plan.buildings.filter(b=>b.type!=='house').length,residents:plan.residents.length,farms:plan.farms.length,farmWorkers,infill:plan.infill,compactParcels:plan.compactParcels,marketGardens:plan.marketGardens,legacy,render,stageMs,
    regionCounts:Object.fromEntries([...new Set(plan.districts.map(d=>d.region))].map(r=>[r,plan.districts.filter(d=>d.region===r).length])),
    before:plan.before,after:plan.after,failed:plan.failed};
  return {grid,plan,stats,occupied:(x,z)=>[CELL.BUILDING,CELL.GARDEN,CELL.PLAZA,CELL.FIELD].includes(grid.at(x,z)) || (grid.at(x,z)===CELL.ROAD&&grid.eligible?.[grid.index(x,z)])};
