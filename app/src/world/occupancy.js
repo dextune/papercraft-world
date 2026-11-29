@@ -8,8 +8,23 @@ export class Occupancy {
     this.cells=new Uint8Array(this.w*this.h);
     this.safe=new Uint8Array(this.cells.length);
     this.records=[];
-    for(let i=0;i<this.cells.length;i++){const [x,z]=this.center(i);const c=classify(x,z);this.cells[i]=c==='developable'?CELL.FREE:c==='water'?CELL.WATER:CELL.PROTECTED;
-      if(c==='developable'){const h=step*.5;let ok=true;for(const dx of [-h,0,h])for(const dz of [-h,0,h])if((dx||dz)&&classify(x+dx,z+dz)!=='developable')ok=false;this.safe[i]=ok?1:0;}
+    // Adjacent cells share corner and edge samples. Cache the half-step lattice
+    // only for exact integer/half-integer spacing and integer origins; preserve
+    // the original floating-point sample coordinates for other custom grids.
+    const exact=Number.isSafeInteger(step*2)&&Number.isSafeInteger(bounds.x0)&&Number.isSafeInteger(bounds.z0);
+    const pitch=2*this.w+1,cache=exact?new Uint8Array(pitch*(2*this.h+1)):null,h=step*.5;
+    for(let i=0;i<this.cells.length;i++){
+      const [x,z]=this.center(i),c=classify(x,z);this.cells[i]=c==='developable'?CELL.FREE:c==='water'?CELL.WATER:CELL.PROTECTED;
+      if(c!=='developable')continue;
+      let ok=true;const cx=2*(i%this.w)+1,cz=2*Math.floor(i/this.w)+1;
+      check:for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++){
+        if(!dx&&!dz)continue;
+        const k=(cz+dz)*pitch+cx+dx;
+        let v=cache?cache[k]:0;
+        if(!v){v=classify(x+dx*h,z+dz*h)==='developable'?1:2;if(cache)cache[k]=v;}
+        if(v!==1){ok=false;break check;}
+      }
+      this.safe[i]=ok?1:0;
     }
   }
   index(x,z){const a=Math.floor((x-this.bounds.x0)/this.step),b=Math.floor((z-this.bounds.z0)/this.step);return a<0||a>=this.w||b<0||b>=this.h?-1:b*this.w+a;}

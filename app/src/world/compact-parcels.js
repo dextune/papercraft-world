@@ -83,6 +83,6 @@ export function planCompactParcels(grid,plan,{limit=64,perRegion=12,margin=0,max
  }
  for(const d of newDistricts)if(d.buildings.length>=3)d.outpost=false;
  const stats={buildings:added.length,houses:added.filter(b=>b.type==='house').length,facilities:added.filter(b=>b.type!=='house').length,residents,workshops,regionCounts,newDistricts:newDistricts.filter(d=>!d.outpost).length,outposts:newDistricts.filter(d=>d.outpost).length};
- if(label==='compact')plan.compactParcels=stats;else plan.frontierParcels=stats;
+ if(label==='compact')plan.compactParcels=stats;else if(label==='frontier')plan.frontierParcels=stats;
  plan.after=grid.report();return stats;
 }

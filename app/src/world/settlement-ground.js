@@ -5,6 +5,7 @@ export function printSettlements(sheet,plan){
  const tex=sheet.material.map,c=tex.image,g=c.getContext('2d'),sx=c.width/(PAGE.x1-PAGE.x0),sz=c.height/(PAGE.z1-PAGE.z0);
  g.save();g.setTransform(sx,0,0,sz,-PAGE.x0*sx,-PAGE.z0*sz);g.globalCompositeOperation='source-over';
  const path=(pts,width,color)=>{if(pts.length<2)return;g.strokeStyle=color;g.lineWidth=width;g.lineJoin='round';g.lineCap='round';g.beginPath();pts.forEach(([x,z],i)=>i?g.lineTo(x,z):g.moveTo(x,z));g.stroke();};
+ for(const link of plan.roadLinks||[]){path(link.points,.90,'rgba(128,109,78,.83)');path(link.points,.68,'rgba(223,207,167,.97)');}
  for(const d of plan.districts){
    for(const b of d.buildings){const p=b.parcel;g.fillStyle=b.type==='house'?'rgba(177,159,115,.56)':'rgba(163,150,125,.72)';g.fillRect(p.x-p.w/2+.12,p.z-p.d/2+.12,p.w-.24,p.d-.24);
      g.strokeStyle='rgba(91,91,60,.43)';g.lineWidth=.09;g.strokeRect(p.x-p.w/2+.12,p.z-p.d/2+.12,p.w-.24,p.d-.24);

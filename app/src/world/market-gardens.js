@@ -3,7 +3,7 @@ import {roadDistanceField,simplifyOrthogonal} from './road-network.js';
 import {PROFILES} from './data/settlement-profiles.js';
 
 const CROPS={central:'vegetables',port:'cabbage',west:'barley',north:'potatoes',south:'vegetables',pilgrim:'olive','desert-gate':'olive',southeast:'vineyard'};
-export function planMarketGardens(grid,plan,{maxFields=48,perRegion=5,margin=0,maxDistance=15,maxRadius=27,shapes=[[4,3],[3,4],[3,2],[2,3]]}={}){
+export function planMarketGardens(grid,plan,{maxFields=48,perRegion=5,margin=0,maxDistance=15,maxRadius=27,shapes=[[4,3],[3,4],[3,2],[2,3]],record=true}={}){
  const added=[],counts={};
  const order=['south','north','pilgrim','southeast','port','central','west','desert-gate'];
  for(const region of order){
@@ -33,5 +33,5 @@ export function planMarketGardens(grid,plan,{maxFields=48,perRegion=5,margin=0,m
    }
    if(plan.farms.length>=maxFields)break;
  }
- const stats={count:added.length,area:added.reduce((sum,f)=>sum+f.w*f.d,0),regionCounts:counts};if(margin)plan.frontierGardens=stats;else plan.marketGardens=stats;plan.after=grid.report();return stats;
+ const stats={count:added.length,area:added.reduce((sum,f)=>sum+f.w*f.d,0),regionCounts:counts};if(record){if(margin)plan.frontierGardens=stats;else plan.marketGardens=stats;}plan.after=grid.report();return stats;
 }
