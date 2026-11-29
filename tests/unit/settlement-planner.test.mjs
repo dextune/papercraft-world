@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Occupancy,CELL} from '../../app/src/world/occupancy.js';
 import {planSettlements} from '../../app/src/world/settlement-planner.js';
+import {planAgriculture} from '../../app/src/world/agriculture-planner.js';
 import {residentSchedule} from '../../app/src/systems/population/resident-schedule.js';
 test('deterministic settlement connects to road, reserves plots, and links residents',()=>{
  const make=()=>{const g=new Occupancy({bounds:{x0:0,x1:50,z0:0,z1:40},classify:()=> 'developable'});g.reserveLine([[2,0.5],[2,39.5]],CELL.ROAD);return g;};
@@ -15,4 +16,10 @@ test('deterministic settlement connects to road, reserves plots, and links resid
 test('resident clock is deterministic and returns to home without jumping through buildings',()=>{
  const s=residentSchedule([[0,0],[4,0],[4,3]],0,1);
  assert.equal(s(0).state,'home');assert.equal(s(7).x,2);assert.equal(s(12).state,'work');assert.equal(s(22).state,'return');assert.deepEqual(s(0),s(27));assert.deepEqual(s(9),s(9));
+});
+
+test('agriculture reserves connected land instead of counting vegetation scatter',()=>{
+ const g=new Occupancy({bounds:{x0:-140,x1:140,z0:-95,z1:75},classify:()=> 'developable'});
+ g.reserveLine([[-120,-20],[120,-20]],CELL.ROAD,1);g.sealBaseline();const plan={};const f=planAgriculture(g,plan,{maxFields:4});
+ assert.equal(f.length,4);assert.ok(f.every(x=>g.at(x.x,x.z)===CELL.FIELD&&x.road.length>0));assert.ok(plan.after.occupiedArea>0);
 });

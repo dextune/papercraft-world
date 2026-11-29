@@ -14,5 +14,16 @@ export function printSettlements(sheet,plan){
    }
    for(const line of d.roads){path(line,1.05,'rgba(128,109,78,.83)');path(line,.78,'rgba(223,207,167,.97)');}
  }
+ // Agricultural patchwork: alternating crop rows, field boundaries and the working access track.
+ const cropColors={wheat:['#b7a66a','#d0bd7c'],barley:['#a99d66','#c1b47e'],vegetables:['#68834c','#92a65e'],cabbage:['#75955b','#a5b576'],potatoes:['#967e52','#ab955c'],olive:['#889463','#a7af78'],vineyard:['#758a58','#9aa36b']};
+ for(const f of plan.farms||[]){
+   const [base,row]=cropColors[f.crop]||cropColors.wheat;
+   g.save();g.translate(f.x,f.z);g.fillStyle=base;g.fillRect(-f.w/2,-f.d/2,f.w,f.d);
+   g.strokeStyle='#776d49';g.lineWidth=.12;g.strokeRect(-f.w/2,-f.d/2,f.w,f.d);
+   g.strokeStyle=row;g.lineWidth=.22;
+   for(let z=-f.d/2+.38;z<f.d/2-.15;z+=.48){g.beginPath();g.moveTo(-f.w/2+.25,z);g.lineTo(f.w/2-.25,z);g.stroke();}
+   g.fillStyle='rgba(244,225,177,.32)';g.fillRect(-f.w/2+.08,-f.d/2+.08,f.w-.16,.14);g.restore();
+   path(f.road,.8,'rgba(140,118,81,.7)');path(f.road,.55,'rgba(219,197,153,.9)');
+ }
  g.restore();tex.needsUpdate=true;
 }

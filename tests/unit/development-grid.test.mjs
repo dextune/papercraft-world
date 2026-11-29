@@ -26,3 +26,9 @@ test('development grid preserves original fields and roads',()=>{
   const g=createDevelopmentGrid();const m=g.report();
   assert.ok(m.counts.road>0);assert.ok(m.counts.field>0);assert.ok(m.counts.free>0);
 });
+
+test('coverage denominator remains fixed as new roads are added',()=>{
+ const g=new Occupancy({bounds:{x0:0,x1:12,z0:0,z1:12},classify:()=> 'developable'});g.reserve({x:2,z:6,w:1,d:12},CELL.ROAD);g.sealBaseline();
+ const before=g.report();g.reserve({x:8,z:6,w:1,d:12},CELL.ROAD);const after=g.report();
+ assert.equal(after.developableArea,before.developableArea);assert.equal(after.provisionalCoverage,before.provisionalCoverage);assert.ok(after.newRoadArea>0);
+});

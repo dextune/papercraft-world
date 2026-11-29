@@ -30,17 +30,25 @@ export class Occupancy {
     for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/(this.step*.4));
       for(let k=0;k<=n;k++){const u=n?k/n:0;this.reservePoint(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,kind,width/2);}}
   }
+  sealBaseline(){this.eligible=Uint8Array.from(this.cells,c=>[CELL.FREE,CELL.LEGACY,CELL.FIELD,CELL.BUILDING,CELL.PLAZA,CELL.GARDEN].includes(c)?1:0);}
   report(){
     const counts=Object.fromEntries(Object.keys(CELL).map(k=>[k.toLowerCase(),0]));
     const keys=Object.keys(CELL).map(k=>k.toLowerCase());for(const c of this.cells)counts[keys[c]]++;
-    const developable=counts.free+counts.legacy+counts.field+counts.building+counts.plaza+counts.garden;
-    return {counts,cellArea:this.step**2,developableArea:developable*this.step**2,occupiedArea:(developable-counts.free)*this.step**2,
-      provisionalCoverage:developable?1-counts.free/developable:0};
+    let developable=0,occupied=0,newRoad=0;
+    for(let i=0;i<this.cells.length;i++){
+      const c=this.cells[i],valid=this.eligible?this.eligible[i]:[CELL.FREE,CELL.LEGACY,CELL.FIELD,CELL.BUILDING,CELL.PLAZA,CELL.GARDEN].includes(c);
+      if(!valid)continue;developable++;
+      if([CELL.LEGACY,CELL.FIELD,CELL.BUILDING,CELL.PLAZA,CELL.GARDEN].includes(c))occupied++;
+      if(c===CELL.ROAD)newRoad++;
+    }
+    return {counts,cellArea:this.step**2,developableArea:developable*this.step**2,occupiedArea:occupied*this.step**2,
+      newRoadArea:newRoad*this.step**2,provisionalCoverage:developable?occupied/developable:0};
   }
 }
 export function createDevelopmentGrid(){
   const grid=new Occupancy();
   for(const line of [...ROADS,...ROADS_EXT])grid.reserveLine(line,CELL.ROAD,2.2);
   for(const [x,z,w,d] of FIELD_PATCHES)grid.reserve({x,z,w,d},CELL.FIELD);
+  grid.sealBaseline();
   return grid;
 }
