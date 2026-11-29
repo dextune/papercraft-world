@@ -29,9 +29,11 @@
 - [ ] R1-09b 신규 인구 인터페이스 및 전체 visual/perf gate.
 
 ## R2 — 생활권 생성 기반 (R1-03, R1-07, R1-08)
-- [ ] R2-01 terrain/occupancy 모델 및 전체 기존 점유·보존 영역 등록.
+- [x] R2-01a 지형 분류, 점유 그리드, 기존 도로/필지 예약 및 단위 테스트.
+- [ ] R2-01b 기존 시설의 전체 점유·보존 영역 감사 및 정밀 footprint 등록.
 - [ ] R2-02 디버그 heatmap, 영역별 밀도/공백 보고서 및 분모 고정.
-- [ ] R2-03 roadGraph, crossings, 지면 인쇄와 경로 데이터 통합.
+- [x] R2-03a 점유 그리드 기반 기존 도로 연결 경로 탐색 및 단위 테스트.
+- [ ] R2-03b 교차로/교량/철도·항로 graph와 신규 지면 인쇄 통합.
 - [ ] R2-04 hub/settlement planner, land-use zoning, parcel generator. 안정 ID/seed, 실패 보고.
 - [ ] R2-05 건축물 및 시설 registry, 기본 6개 계열, 소품 카탈로그/배칭. 핵심 20종 프로토타입.
 - [ ] R2-06 경로·footprint·충돌 자동 테스트. 신규 건물 생성의 시범 검증.

@@ -1,4 +1,4 @@
-import { coastAt } from './map.js';
+import { coastAt } from './map-data.js';
 import { inEllipse } from '../shared/spatial/polyline.js';
 
 export function landBlocked(x, z) {

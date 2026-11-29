@@ -1,0 +1,46 @@
+import { PAGE, ROADS, ROADS_EXT, FIELD_PATCHES } from './map-data.js';
+import { landClass } from './development-mask.js';
+
+export const CELL = Object.freeze({ FREE:0, WATER:1, PROTECTED:2, LEGACY:3, ROAD:4, FIELD:5, BUILDING:6, PLAZA:7, GARDEN:8 });
+export class Occupancy {
+  constructor({bounds=PAGE,step=1,classify=landClass}={}) {
+    this.bounds=bounds;this.step=step;this.w=Math.ceil((bounds.x1-bounds.x0)/step);this.h=Math.ceil((bounds.z1-bounds.z0)/step);
+    this.cells=new Uint8Array(this.w*this.h);
+    this.records=[];
+    for(let i=0;i<this.cells.length;i++){const [x,z]=this.center(i);const c=classify(x,z);this.cells[i]=c==='developable'?CELL.FREE:c==='water'?CELL.WATER:CELL.PROTECTED;}
+  }
+  index(x,z){const a=Math.floor((x-this.bounds.x0)/this.step),b=Math.floor((z-this.bounds.z0)/this.step);return a<0||a>=this.w||b<0||b>=this.h?-1:b*this.w+a;}
+  center(i){return [this.bounds.x0+(i%this.w+.5)*this.step,this.bounds.z0+(Math.floor(i/this.w)+.5)*this.step];}
+  at(x,z){const i=this.index(x,z);return i<0?CELL.PROTECTED:this.cells[i];}
+  indices(rect){
+    const {x,z,w,d}=rect;
+    const a=Math.floor((x-w/2-this.bounds.x0)/this.step),b=Math.floor((x+w/2-1e-8-this.bounds.x0)/this.step);
+    const c=Math.floor((z-d/2-this.bounds.z0)/this.step),e=Math.floor((z+d/2-1e-8-this.bounds.z0)/this.step);
+    if(a<0||c<0||b>=this.w||e>=this.h)return [];
+    const out=[];for(let j=c;j<=e;j++)for(let i=a;i<=b;i++)out.push(j*this.w+i);return out;
+  }
+  canPlace(rect, allowed=[CELL.FREE]){const cells=this.indices(rect);return cells.length>0&&cells.every(i=>allowed.includes(this.cells[i]));}
+  reserve(rect,kind,{id=null,overwrite=false}={}){
+    const indices=this.indices(rect);let n=0;
+    for(const i of indices)if(this.cells[i]===CELL.FREE||(overwrite&&this.cells[i]!==CELL.WATER&&this.cells[i]!==CELL.PROTECTED)){this.cells[i]=kind;n++;}
+    if(id)this.records.push({id,kind,...rect});return n;
+  }
+  reservePoint(x,z,kind,r=.45){return this.reserve({x,z,w:r*2,d:r*2},kind);}
+  reserveLine(pts,kind,width=1.6){
+    for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/(this.step*.4));
+      for(let k=0;k<=n;k++){const u=n?k/n:0;this.reservePoint(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,kind,width/2);}}
+  }
+  report(){
+    const counts=Object.fromEntries(Object.keys(CELL).map(k=>[k.toLowerCase(),0]));
+    const keys=Object.keys(CELL).map(k=>k.toLowerCase());for(const c of this.cells)counts[keys[c]]++;
+    const developable=counts.free+counts.legacy+counts.field+counts.building+counts.plaza+counts.garden;
+    return {counts,cellArea:this.step**2,developableArea:developable*this.step**2,occupiedArea:(developable-counts.free)*this.step**2,
+      provisionalCoverage:developable?1-counts.free/developable:0};
+  }
+}
+export function createDevelopmentGrid(){
+  const grid=new Occupancy();
+  for(const line of [...ROADS,...ROADS_EXT])grid.reserveLine(line,CELL.ROAD,2.2);
+  for(const [x,z,w,d] of FIELD_PATCHES)grid.reserve({x,z,w,d},CELL.FIELD);
+  return grid;
+}

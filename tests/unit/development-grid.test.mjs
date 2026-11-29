@@ -1,0 +1,28 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {landClass,pointInPolygon} from '../../app/src/world/development-mask.js';
+import {Occupancy,CELL,createDevelopmentGrid} from '../../app/src/world/occupancy.js';
+import {routeToRoad,simplifyOrthogonal} from '../../app/src/world/road-network.js';
+
+test('coast polygon and canal are correctly excluded',()=>{
+  assert.equal(landClass(44,-10),'water');assert.equal(landClass(0,70),'water');
+  assert.equal(landClass(-98,-62),'protected');assert.equal(landClass(20,-20),'developable');
+  assert.equal(pointInPolygon(0,0,[[-1,-1],[1,-1],[1,1],[-1,1]]),true);
+});
+test('full footprint reservation rejects overlaps and boundaries',()=>{
+  const g=new Occupancy({bounds:{x0:0,x1:12,z0:0,z1:12},classify:()=> 'developable'});
+  const r={x:4,z:4,w:3,d:3};assert.ok(g.canPlace(r));g.reserve(r,CELL.BUILDING);
+  assert.ok(!g.canPlace({x:6,z:4,w:3,d:3}));assert.ok(!g.canPlace({x:0,z:3,w:2,d:2}));
+  assert.ok(g.canPlace({x:9,z:9,w:2,d:2}));
+});
+test('local route avoids blocked cells and joins an existing road',()=>{
+  const g=new Occupancy({bounds:{x0:0,x1:12,z0:0,z1:12},classify:()=> 'developable'});
+  g.reserve({x:9,z:6,w:1,d:12},CELL.ROAD);g.reserve({x:5,z:5,w:2,d:6},CELL.LEGACY);
+  const path=routeToRoad(g,[2,5],25);assert.ok(path.length>0);
+  assert.equal(g.at(...path.at(-1)),CELL.ROAD);assert.ok(path.every(p=>[CELL.FREE,CELL.ROAD].includes(g.at(...p))));
+  assert.ok(simplifyOrthogonal(path).length<path.length);
+});
+test('development grid preserves original fields and roads',()=>{
+  const g=createDevelopmentGrid();const m=g.report();
+  assert.ok(m.counts.road>0);assert.ok(m.counts.field>0);assert.ok(m.counts.free>0);
+});

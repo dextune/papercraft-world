@@ -1,4 +1,4 @@
-import { ROADS, ROADS_EXT } from './map.js';
+import { ROADS, ROADS_EXT } from './map-data.js';
 import { pathDist } from '../shared/spatial/polyline.js';
 
 const ALL_TRACKS = [...ROADS, ...ROADS_EXT];
