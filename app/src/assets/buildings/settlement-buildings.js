@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { paperMaterial } from 'papercraft/lib/paperkit-3d.js';
+import { facilityFaces } from './facility-shapes.js';
 
 const STYLE={
  timber:{wall:'#c9b38e',trim:'#644c37',roof:'#945a39',edge:'#6f533d',accent:'#456a69'},
@@ -87,6 +88,15 @@ function shapeBuilder(atlas,b){
  function quad(a,e,f,g,t){tri(a,e,f,t,[[0,0],[1,0],[1,1]]);tri(a,f,g,t,[[0,0],[1,1],[0,1]]);}
  const front=atlas.tile(b.style,b.type,'front',b.type==='house'?b.variant:0),side=atlas.tile(b.style,'house','side',b.variant),
    gable=atlas.tile(b.style,'house','gable',b.variant),roof=atlas.tile(b.style,'roof','roof',b.variant%2),edge=atlas.tile(b.style,'edge','edge');
+ const facility=facilityFaces(b);
+ if(facility){
+   const mats={front,side,gable,roof,edge};
+   for(const {part,points} of facility){
+     if(points.length===3)tri(...points,mats[part]);
+     else quad(...points,mats[part]);
+   }
+   return {pos,uv};
+ }
  function cuboid(cx,y,cz,ww,dd,hh,mat=side){
    const l=cx-ww/2,r=cx+ww/2,n=cz-dd/2,f=cz+dd/2,t=y+hh;
    quad([l,y,f],[r,y,f],[r,t,f],[l,t,f],mat);quad([r,y,n],[l,y,n],[l,t,n],[r,t,n],mat);
@@ -125,5 +135,5 @@ export function renderSettlementBuildings(H,plan){
    const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(c.pos,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(c.uv,2));geo.computeVertexNormals();geo.computeBoundingSphere();
    const m=new THREE.Mesh(geo,atlas.material);m.name='living-buildings:'+key;m.castShadow=true;m.receiveShadow=true;H.scene.add(m);meshCount++;vertices+=c.pos.length/3;
  }
- return {meshCount,vertices,atlasTiles:atlas.tiles.size,batched:plan.buildings.length};
+ return {meshCount,vertices,atlasTiles:atlas.tiles.size,batched:plan.buildings.length,facilityArchetypes:new Set(plan.buildings.filter(b=>b.type!=='house').map(b=>b.type)).size};
 }
