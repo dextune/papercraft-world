@@ -1,0 +1,1268 @@
+{
+  "freight": {
+    "vehicles": 30,
+    "eligibleFarms": 44,
+    "unservedFarms": 20,
+    "receivers": 14,
+    "routeDistance": 639,
+    "period": 160,
+    "sampleStep": 0.5,
+    "skipped": [
+      "pilgrim-market-garden-2",
+      "irregular-field-3",
+      "pilgrim-market-garden-1",
+      "south-farm-2",
+      "central-farm-4",
+      "desert-gate-farm-1",
+      "west-farm-3",
+      "irregular-field-11",
+      "irregular-field-12",
+      "west-market-garden-6",
+      "west-market-garden-3",
+      "west-farm-10",
+      "west-market-garden-4",
+      "central-market-garden-4"
+    ]
+  },
+  "problems": [],
+  "coverage": {
+    "counts": {
+      "free": 3749,
+      "water": 17700,
+      "protected": 13824,
+      "legacy": 5596,
+      "road": 2883,
+      "field": 1208,
+      "building": 2262,
+      "plaza": 0,
+      "garden": 378
+    },
+    "cellArea": 1,
+    "developableArea": 13984,
+    "occupiedArea": 9444,
+    "newRoadArea": 791,
+    "provisionalCoverage": 0.6753432494279176
+  },
+  "deliveries": [
+    {
+      "id": "freight-south-farm-1",
+      "originId": "south-farm-1",
+      "destinationId": "south-1-compact-9",
+      "cargo": "wheat",
+      "route": [
+        [
+          -2.5,
+          10.5
+        ],
+        [
+          -0.5,
+          10.5
+        ],
+        [
+          -0.5,
+          12.5
+        ],
+        [
+          0.5,
+          12.5
+        ]
+      ],
+      "distance": 5,
+      "phase": 0
+    },
+    {
+      "id": "freight-central-market-garden-3",
+      "originId": "central-market-garden-3",
+      "destinationId": "central-3-infill-5",
+      "cargo": "vegetables",
+      "route": [
+        [
+          7.5,
+          -33.5
+        ],
+        [
+          7.5,
+          -39.5
+        ],
+        [
+          6.5,
+          -39.5
+        ]
+      ],
+      "distance": 7,
+      "phase": 13
+    },
+    {
+      "id": "freight-irregular-field-2",
+      "originId": "irregular-field-2",
+      "destinationId": "central-3-infill-5",
+      "cargo": "vegetables",
+      "route": [
+        [
+          21.5,
+          -42.5
+        ],
+        [
+          21.5,
+          -37.5
+        ],
+        [
+          15.5,
+          -37.5
+        ],
+        [
+          15.5,
+          -39.5
+        ],
+        [
+          6.5,
+          -39.5
+        ]
+      ],
+      "distance": 22,
+      "phase": 26
+    },
+    {
+      "id": "freight-irregular-field-1",
+      "originId": "irregular-field-1",
+      "destinationId": "central-3-infill-5",
+      "cargo": "vegetables",
+      "route": [
+        [
+          21.5,
+          -30.5
+        ],
+        [
+          21.5,
+          -37.5
+        ],
+        [
+          15.5,
+          -37.5
+        ],
+        [
+          15.5,
+          -39.5
+        ],
+        [
+          6.5,
+          -39.5
+        ]
+      ],
+      "distance": 24,
+      "phase": 67
+    },
+    {
+      "id": "freight-north-farm-1",
+      "originId": "north-farm-1",
+      "destinationId": "central-2-b1",
+      "cargo": "barley",
+      "route": [
+        [
+          -39.5,
+          -46.5
+        ],
+        [
+          -49.5,
+          -46.5
+        ],
+        [
+          -49.5,
+          -39.5
+        ],
+        [
+          -46.5,
+          -39.5
+        ],
+        [
+          -46.5,
+          -38.5
+        ],
+        [
+          -44.5,
+          -38.5
+        ],
+        [
+          -44.5,
+          -37.5
+        ],
+        [
+          -42.5,
+          -37.5
+        ],
+        [
+          -42.5,
+          -36.5
+        ],
+        [
+          -40.5,
+          -36.5
+        ],
+        [
+          -40.5,
+          -35.5
+        ],
+        [
+          -37.5,
+          -35.5
+        ],
+        [
+          -37.5,
+          -36.5
+        ],
+        [
+          -35.5,
+          -36.5
+        ],
+        [
+          -35.5,
+          -37.5
+        ],
+        [
+          -33.5,
+          -37.5
+        ]
+      ],
+      "distance": 39,
+      "phase": 52
+    },
+    {
+      "id": "freight-irregular-field-8",
+      "originId": "irregular-field-8",
+      "destinationId": "west-1-infill-13",
+      "cargo": "barley",
+      "route": [
+        [
+          -132.5,
+          -10.5
+        ],
+        [
+          -132.5,
+          -5.5
+        ],
+        [
+          -128.5,
+          -5.5
+        ]
+      ],
+      "distance": 9,
+      "phase": 65
+    },
+    {
+      "id": "freight-irregular-field-7",
+      "originId": "irregular-field-7",
+      "destinationId": "west-1-b3",
+      "cargo": "barley",
+      "route": [
+        [
+          -132.5,
+          -28.5
+        ],
+        [
+          -132.5,
+          -24.5
+        ]
+      ],
+      "distance": 4,
+      "phase": 78
+    },
+    {
+      "id": "freight-west-market-garden-2",
+      "originId": "west-market-garden-2",
+      "destinationId": "west-1-infill-13",
+      "cargo": "barley",
+      "route": [
+        [
+          -133.5,
+          1.5
+        ],
+        [
+          -133.5,
+          -5.5
+        ],
+        [
+          -128.5,
+          -5.5
+        ]
+      ],
+      "distance": 12,
+      "phase": 91
+    },
+    {
+      "id": "freight-central-farm-6",
+      "originId": "central-farm-6",
+      "destinationId": "central-2-infill-9",
+      "cargo": "barley",
+      "route": [
+        [
+          -21.5,
+          -5.5
+        ],
+        [
+          -20.5,
+          -5.5
+        ],
+        [
+          -20.5,
+          -17.5
+        ]
+      ],
+      "distance": 13,
+      "phase": 104
+    },
+    {
+      "id": "freight-central-farm-3",
+      "originId": "central-farm-3",
+      "destinationId": "central-2-b1",
+      "cargo": "barley",
+      "route": [
+        [
+          -11.5,
+          -36.5
+        ],
+        [
+          -11.5,
+          -37.5
+        ],
+        [
+          -33.5,
+          -37.5
+        ]
+      ],
+      "distance": 23,
+      "phase": 117
+    },
+    {
+      "id": "freight-central-market-garden-1",
+      "originId": "central-market-garden-1",
+      "destinationId": "central-2-infill-9",
+      "cargo": "vegetables",
+      "route": [
+        [
+          -32.5,
+          -37.5
+        ],
+        [
+          -35.5,
+          -37.5
+        ],
+        [
+          -35.5,
+          -36.5
+        ],
+        [
+          -37.5,
+          -36.5
+        ],
+        [
+          -37.5,
+          -34.5
+        ],
+        [
+          -35.5,
+          -34.5
+        ],
+        [
+          -35.5,
+          -33.5
+        ],
+        [
+          -33.5,
+          -33.5
+        ],
+        [
+          -33.5,
+          -32.5
+        ],
+        [
+          -31.5,
+          -32.5
+        ],
+        [
+          -31.5,
+          -31.5
+        ],
+        [
+          -28.5,
+          -31.5
+        ],
+        [
+          -28.5,
+          -30.5
+        ],
+        [
+          -26.5,
+          -30.5
+        ],
+        [
+          -26.5,
+          -29.5
+        ],
+        [
+          -24.5,
+          -29.5
+        ],
+        [
+          -24.5,
+          -28.5
+        ],
+        [
+          -22.5,
+          -28.5
+        ],
+        [
+          -22.5,
+          -27.5
+        ],
+        [
+          -20.5,
+          -27.5
+        ],
+        [
+          -20.5,
+          -17.5
+        ]
+      ],
+      "distance": 42,
+      "phase": 62
+    },
+    {
+      "id": "freight-west-farm-1",
+      "originId": "west-farm-1",
+      "destinationId": "west-2-infill-13",
+      "cargo": "barley",
+      "route": [
+        [
+          -75.5,
+          -27.5
+        ],
+        [
+          -75.5,
+          -23.5
+        ],
+        [
+          -77.5,
+          -23.5
+        ],
+        [
+          -77.5,
+          -22.5
+        ],
+        [
+          -78.5,
+          -22.5
+        ],
+        [
+          -78.5,
+          -18.5
+        ]
+      ],
+      "distance": 12,
+      "phase": 143
+    },
+    {
+      "id": "freight-irregular-field-4",
+      "originId": "irregular-field-4",
+      "destinationId": "desert-gate-1-frontier-13",
+      "cargo": "olive",
+      "route": [
+        [
+          101.5,
+          -23.5
+        ],
+        [
+          111.5,
+          -23.5
+        ],
+        [
+          111.5,
+          -28.5
+        ]
+      ],
+      "distance": 15,
+      "phase": 156
+    },
+    {
+      "id": "freight-irregular-field-6",
+      "originId": "irregular-field-6",
+      "destinationId": "southeast-1-b2",
+      "cargo": "vineyard",
+      "route": [
+        [
+          96.5,
+          -0.5
+        ],
+        [
+          96.5,
+          -4.5
+        ]
+      ],
+      "distance": 4,
+      "phase": 9
+    },
+    {
+      "id": "freight-irregular-field-14",
+      "originId": "irregular-field-14",
+      "destinationId": "desert-gate-1-frontier-9",
+      "cargo": "olive",
+      "route": [
+        [
+          111.5,
+          -24.5
+        ],
+        [
+          111.5,
+          -23.5
+        ],
+        [
+          117.5,
+          -23.5
+        ],
+        [
+          117.5,
+          -30.5
+        ]
+      ],
+      "distance": 14,
+      "phase": 154
+    },
+    {
+      "id": "freight-irregular-field-5",
+      "originId": "irregular-field-5",
+      "destinationId": "port-1-b1",
+      "cargo": "cabbage",
+      "route": [
+        [
+          80.5,
+          -1.5
+        ],
+        [
+          70.5,
+          -1.5
+        ]
+      ],
+      "distance": 10,
+      "phase": 35
+    },
+    {
+      "id": "freight-central-farm-1",
+      "originId": "central-farm-1",
+      "destinationId": "central-2-infill-9",
+      "cargo": "wheat",
+      "route": [
+        [
+          -25.5,
+          -22.5
+        ],
+        [
+          -20.5,
+          -22.5
+        ],
+        [
+          -20.5,
+          -17.5
+        ]
+      ],
+      "distance": 10,
+      "phase": 48
+    },
+    {
+      "id": "freight-west-farm-4",
+      "originId": "west-farm-4",
+      "destinationId": "west-2-infill-13",
+      "cargo": "potatoes",
+      "route": [
+        [
+          -85.5,
+          -23.5
+        ],
+        [
+          -78.5,
+          -23.5
+        ],
+        [
+          -78.5,
+          -18.5
+        ]
+      ],
+      "distance": 12,
+      "phase": 61
+    },
+    {
+      "id": "freight-desert-gate-market-garden-1",
+      "originId": "desert-gate-market-garden-1",
+      "destinationId": "desert-gate-2-compact-5",
+      "cargo": "olive",
+      "route": [
+        [
+          92.5,
+          -13.5
+        ],
+        [
+          103.5,
+          -13.5
+        ],
+        [
+          103.5,
+          -11.5
+        ]
+      ],
+      "distance": 13,
+      "phase": 74
+    },
+    {
+      "id": "freight-west-farm-6",
+      "originId": "west-farm-6",
+      "destinationId": "west-2-infill-13",
+      "cargo": "potatoes",
+      "route": [
+        [
+          -96.5,
+          -8.5
+        ],
+        [
+          -96.5,
+          -13.5
+        ],
+        [
+          -95.5,
+          -13.5
+        ],
+        [
+          -95.5,
+          -14.5
+        ],
+        [
+          -93.5,
+          -14.5
+        ],
+        [
+          -93.5,
+          -15.5
+        ],
+        [
+          -92.5,
+          -15.5
+        ],
+        [
+          -92.5,
+          -16.5
+        ],
+        [
+          -90.5,
+          -16.5
+        ],
+        [
+          -90.5,
+          -17.5
+        ],
+        [
+          -88.5,
+          -17.5
+        ],
+        [
+          -88.5,
+          -18.5
+        ],
+        [
+          -86.5,
+          -18.5
+        ],
+        [
+          -86.5,
+          -19.5
+        ],
+        [
+          -84.5,
+          -19.5
+        ],
+        [
+          -84.5,
+          -20.5
+        ],
+        [
+          -81.5,
+          -20.5
+        ],
+        [
+          -81.5,
+          -21.5
+        ],
+        [
+          -78.5,
+          -21.5
+        ],
+        [
+          -78.5,
+          -18.5
+        ]
+      ],
+      "distance": 34,
+      "phase": 87
+    },
+    {
+      "id": "freight-west-farm-9",
+      "originId": "west-farm-9",
+      "destinationId": "west-2-infill-13",
+      "cargo": "barley",
+      "route": [
+        [
+          -99.5,
+          -23.5
+        ],
+        [
+          -99.5,
+          -16.5
+        ],
+        [
+          -90.5,
+          -16.5
+        ],
+        [
+          -90.5,
+          -17.5
+        ],
+        [
+          -88.5,
+          -17.5
+        ],
+        [
+          -88.5,
+          -18.5
+        ],
+        [
+          -86.5,
+          -18.5
+        ],
+        [
+          -86.5,
+          -19.5
+        ],
+        [
+          -84.5,
+          -19.5
+        ],
+        [
+          -84.5,
+          -20.5
+        ],
+        [
+          -81.5,
+          -20.5
+        ],
+        [
+          -81.5,
+          -21.5
+        ],
+        [
+          -78.5,
+          -21.5
+        ],
+        [
+          -78.5,
+          -18.5
+        ]
+      ],
+      "distance": 36,
+      "phase": 140
+    },
+    {
+      "id": "freight-west-market-garden-1",
+      "originId": "west-market-garden-1",
+      "destinationId": "west-1-infill-13",
+      "cargo": "barley",
+      "route": [
+        [
+          -100.5,
+          -1.5
+        ],
+        [
+          -100.5,
+          -9.5
+        ],
+        [
+          -102.5,
+          -9.5
+        ],
+        [
+          -102.5,
+          -8.5
+        ],
+        [
+          -103.5,
+          -8.5
+        ],
+        [
+          -103.5,
+          -7.5
+        ],
+        [
+          -104.5,
+          -7.5
+        ],
+        [
+          -104.5,
+          -6.5
+        ],
+        [
+          -106.5,
+          -6.5
+        ],
+        [
+          -106.5,
+          -4.5
+        ],
+        [
+          -118.5,
+          -4.5
+        ],
+        [
+          -118.5,
+          -5.5
+        ],
+        [
+          -128.5,
+          -5.5
+        ]
+      ],
+      "distance": 42,
+      "phase": 113
+    },
+    {
+      "id": "freight-west-farm-2",
+      "originId": "west-farm-2",
+      "destinationId": "west-2-infill-13",
+      "cargo": "potatoes",
+      "route": [
+        [
+          -67.5,
+          -29.5
+        ],
+        [
+          -67.5,
+          -25.5
+        ],
+        [
+          -72.5,
+          -25.5
+        ],
+        [
+          -72.5,
+          -24.5
+        ],
+        [
+          -75.5,
+          -24.5
+        ],
+        [
+          -75.5,
+          -23.5
+        ],
+        [
+          -77.5,
+          -23.5
+        ],
+        [
+          -77.5,
+          -22.5
+        ],
+        [
+          -78.5,
+          -22.5
+        ],
+        [
+          -78.5,
+          -18.5
+        ]
+      ],
+      "distance": 22,
+      "phase": 6
+    },
+    {
+      "id": "freight-irregular-field-10",
+      "originId": "irregular-field-10",
+      "destinationId": "port-1-b1",
+      "cargo": "vineyard",
+      "route": [
+        [
+          85.5,
+          9.5
+        ],
+        [
+          72.5,
+          9.5
+        ],
+        [
+          72.5,
+          8.5
+        ],
+        [
+          71.5,
+          8.5
+        ],
+        [
+          71.5,
+          7.5
+        ],
+        [
+          70.5,
+          7.5
+        ],
+        [
+          70.5,
+          -1.5
+        ]
+      ],
+      "distance": 26,
+      "phase": 139
+    },
+    {
+      "id": "freight-west-farm-5",
+      "originId": "west-farm-5",
+      "destinationId": "west-1-infill-13",
+      "cargo": "barley",
+      "route": [
+        [
+          -107.5,
+          -11.5
+        ],
+        [
+          -107.5,
+          -4.5
+        ],
+        [
+          -118.5,
+          -4.5
+        ],
+        [
+          -118.5,
+          -5.5
+        ],
+        [
+          -128.5,
+          -5.5
+        ]
+      ],
+      "distance": 29,
+      "phase": 20
+    },
+    {
+      "id": "freight-central-farm-5",
+      "originId": "central-farm-5",
+      "destinationId": "central-2-infill-9",
+      "cargo": "cabbage",
+      "route": [
+        [
+          -9.5,
+          -26.5
+        ],
+        [
+          -9.5,
+          -25.5
+        ],
+        [
+          -7.5,
+          -25.5
+        ],
+        [
+          -7.5,
+          -20.5
+        ],
+        [
+          -20.5,
+          -20.5
+        ],
+        [
+          -20.5,
+          -17.5
+        ]
+      ],
+      "distance": 24,
+      "phase": 5
+    },
+    {
+      "id": "freight-southeast-farm-1",
+      "originId": "southeast-farm-1",
+      "destinationId": "southeast-1-infill-9",
+      "cargo": "vineyard",
+      "route": [
+        [
+          106.5,
+          19.5
+        ],
+        [
+          106.5,
+          18.5
+        ],
+        [
+          92.5,
+          18.5
+        ],
+        [
+          92.5,
+          17.5
+        ],
+        [
+          91.5,
+          17.5
+        ],
+        [
+          91.5,
+          16.5
+        ],
+        [
+          89.5,
+          16.5
+        ],
+        [
+          89.5,
+          15.5
+        ],
+        [
+          87.5,
+          15.5
+        ],
+        [
+          87.5,
+          14.5
+        ],
+        [
+          84.5,
+          14.5
+        ],
+        [
+          84.5,
+          8.5
+        ]
+      ],
+      "distance": 33,
+      "phase": 110
+    },
+    {
+      "id": "freight-central-market-garden-2",
+      "originId": "central-market-garden-2",
+      "destinationId": "south-1-connector-13",
+      "cargo": "vegetables",
+      "route": [
+        [
+          8.5,
+          -15.5
+        ],
+        [
+          8.5,
+          -13.5
+        ],
+        [
+          10.5,
+          -13.5
+        ],
+        [
+          10.5,
+          -12.5
+        ],
+        [
+          13.5,
+          -12.5
+        ],
+        [
+          13.5,
+          -11.5
+        ],
+        [
+          15.5,
+          -11.5
+        ],
+        [
+          15.5,
+          -10.5
+        ],
+        [
+          18.5,
+          -10.5
+        ],
+        [
+          18.5,
+          -9.5
+        ],
+        [
+          21.5,
+          -9.5
+        ],
+        [
+          21.5,
+          -8.5
+        ],
+        [
+          23.5,
+          -8.5
+        ]
+      ],
+      "distance": 22,
+      "phase": 31
+    },
+    {
+      "id": "freight-central-farm-2",
+      "originId": "central-farm-2",
+      "destinationId": "central-2-infill-9",
+      "cargo": "cabbage",
+      "route": [
+        [
+          6.5,
+          -14.5
+        ],
+        [
+          -3.5,
+          -14.5
+        ],
+        [
+          -3.5,
+          -15.5
+        ],
+        [
+          -5.5,
+          -15.5
+        ],
+        [
+          -5.5,
+          -16.5
+        ],
+        [
+          -7.5,
+          -16.5
+        ],
+        [
+          -7.5,
+          -17.5
+        ],
+        [
+          -10.5,
+          -17.5
+        ],
+        [
+          -10.5,
+          -18.5
+        ],
+        [
+          -13.5,
+          -18.5
+        ],
+        [
+          -13.5,
+          -19.5
+        ],
+        [
+          -16.5,
+          -19.5
+        ],
+        [
+          -16.5,
+          -20.5
+        ],
+        [
+          -20.5,
+          -20.5
+        ],
+        [
+          -20.5,
+          -17.5
+        ]
+      ],
+      "distance": 36,
+      "phase": 44
+    },
+    {
+      "id": "freight-west-market-garden-5",
+      "originId": "west-market-garden-5",
+      "destinationId": "central-2-b1",
+      "cargo": "barley",
+      "route": [
+        [
+          -48.5,
+          -21.5
+        ],
+        [
+          -47.5,
+          -21.5
+        ],
+        [
+          -47.5,
+          -23.5
+        ],
+        [
+          -48.5,
+          -23.5
+        ],
+        [
+          -48.5,
+          -27.5
+        ],
+        [
+          -31.5,
+          -27.5
+        ],
+        [
+          -31.5,
+          -29.5
+        ],
+        [
+          -33.5,
+          -29.5
+        ],
+        [
+          -33.5,
+          -30.5
+        ],
+        [
+          -35.5,
+          -30.5
+        ],
+        [
+          -35.5,
+          -31.5
+        ],
+        [
+          -37.5,
+          -31.5
+        ],
+        [
+          -37.5,
+          -36.5
+        ],
+        [
+          -35.5,
+          -36.5
+        ],
+        [
+          -35.5,
+          -37.5
+        ],
+        [
+          -33.5,
+          -37.5
+        ]
+      ],
+      "distance": 45,
+      "phase": 65
+    }
+  ],
+  "matchesActualBrowserPlan": true,
+  "previousLandAndResidentPlanUnchanged": true,
+  "renderAudit": {
+    "vehicles": 30,
+    "maxPositionError": 0,
+    "maxYawError": 1.6081226496766364e-16,
+    "maxCargoError": 0,
+    "loadedChecks": 27,
+    "emptyChecks": 153,
+    "active": {
+      "i": 9,
+      "x": -27.5,
+      "z": -37.5,
+      "yaw": -1.5707963267948966,
+      "loaded": true,
+      "state": "outbound"
+    },
+    "time": 10,
+    "errors": []
+  }
+}

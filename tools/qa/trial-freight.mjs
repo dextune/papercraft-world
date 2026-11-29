@@ -1,0 +1,12 @@
+import {readFileSync} from 'node:fs';
+import {gunzipSync} from 'node:zlib';
+import {createDevelopmentGrid,CELL} from '../../app/src/world/occupancy.js';
+import {createLivingPlan} from '../../app/src/world/living-plan.js';
+import {auditFreight} from '../../app/src/world/freight-planner.js';
+const f=JSON.parse(gunzipSync(readFileSync(new URL('../../tests/fixtures/living-world/iteration-08-pre-irregular.json.gz',import.meta.url))));
+const g=createDevelopmentGrid();
+for(let i=0;i<g.cells.length;i++)if(f.cells[i]===CELL.LEGACY)g.cells[i]=CELL.LEGACY;
+const {plan,freight}=createLivingPlan(g);
+const problems=auditFreight(g,plan);
+console.log(JSON.stringify({freight,problems,coverage:g.report(),deliveries:plan.freight},null,2));
+if(problems.length)process.exitCode=1;

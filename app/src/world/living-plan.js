@@ -7,6 +7,7 @@ import { planMarketGardens } from './market-gardens.js';
 import { planAgriculture } from './agriculture-planner.js';
 import { planSettlements } from './settlement-planner.js';
 import {reserveFrontierAccess} from './frontier-access.js';
+import {planFreight} from './freight-planner.js';
 import {ACCESS_ANCHORS} from './data/access-anchors.js';
 
 // Shared pure planning pipeline for the browser and repeatable offline QA.
@@ -28,6 +29,7 @@ export function createLivingPlan(grid,{anchors=ACCESS_ANCHORS,stage=()=>{}}={}){
  const irregularFields=planIrregularFields(grid,plan);stage('irregularFields');
  connectivity.final=roadComponents(grid,plan).summary;
  const farmWorkers=assignFarmWorkers(grid,plan);stage('farmWorkers');
+ const freight=planFreight(grid,plan);stage('freight');
  const vacancy=vacancyReport(grid);stage('vacancyReport');
- return {plan,access,connectivity,finalGardens,finalParcels,irregularFields,farmWorkers,vacancy};
+ return {plan,access,connectivity,finalGardens,finalParcels,irregularFields,farmWorkers,freight,vacancy};
 }
