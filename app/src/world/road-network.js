@@ -3,7 +3,7 @@ import { CELL } from './occupancy.js';
 // Grid breadth-first search for local streets, 4-neighbour movement prevents cutting occupied corners.
 // Existing ROAD cells are valid destinations but never WATER/PROTECTED/LEGACY/FIELD.
 export function routeToRoad(grid,start,maxDistance=30){
-  const source=grid.index(...start); if(source<0||![CELL.FREE,CELL.ROAD].includes(grid.cells[source]))return null;
+  const source=grid.index(...start); if(source<0||!grid.safe[source]||![CELL.FREE,CELL.ROAD].includes(grid.cells[source]))return null;
   const queue=[source],parent=new Int32Array(grid.cells.length).fill(-1),depth=new Uint16Array(grid.cells.length);
   parent[source]=source;let found=-1;
   for(let q=0;q<queue.length;q++){
@@ -12,7 +12,7 @@ export function routeToRoad(grid,start,maxDistance=30){
     const x=i%grid.w,z=Math.floor(i/grid.w);
     for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){
       const nx=x+dx,nz=z+dz;if(nx<0||nx>=grid.w||nz<0||nz>=grid.h)continue;
-      const j=nz*grid.w+nx;if(parent[j]!==-1||![CELL.FREE,CELL.ROAD].includes(grid.cells[j]))continue;
+      const j=nz*grid.w+nx;if(parent[j]!==-1||!grid.safe[j]||![CELL.FREE,CELL.ROAD].includes(grid.cells[j]))continue;
       parent[j]=i;depth[j]=depth[i]+1;queue.push(j);
     }
   }
@@ -28,13 +28,13 @@ export function simplifyOrthogonal(points){
 
 export function roadDistanceField(grid,maxDistance=34){
   const n=grid.cells.length,dist=new Int16Array(n).fill(-1),parent=new Int32Array(n).fill(-1),queue=new Int32Array(n);let head=0,tail=0;
-  for(let i=0;i<n;i++)if(grid.cells[i]===CELL.ROAD){dist[i]=0;parent[i]=i;queue[tail++]=i;}
+  for(let i=0;i<n;i++)if(grid.safe[i]&&grid.cells[i]===CELL.ROAD){dist[i]=0;parent[i]=i;queue[tail++]=i;}
   while(head<tail){
     const i=queue[head++];if(dist[i]>=maxDistance/grid.step)continue;
     const x=i%grid.w,z=Math.floor(i/grid.w);
     for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]]){
       const nx=x+dx,nz=z+dz;if(nx<0||nx>=grid.w||nz<0||nz>=grid.h)continue;
-      const j=nz*grid.w+nx;if(dist[j]!==-1||grid.cells[j]!==CELL.FREE)continue;
+      const j=nz*grid.w+nx;if(dist[j]!==-1||!grid.safe[j]||grid.cells[j]!==CELL.FREE)continue;
       dist[j]=dist[i]+1;parent[j]=i;queue[tail++]=j;
     }
   }

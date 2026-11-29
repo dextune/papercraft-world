@@ -11,6 +11,8 @@ parser = argparse.ArgumentParser()
 parser.add_argument('--app', type=Path, default=Path(__file__).resolve().parents[2] / 'app')
 parser.add_argument('--browser-executable')
 parser.add_argument('--capture', type=Path, help='Optional path outside the repository for a PNG.')
+parser.add_argument('--legacy', action='store_true', help='Disable Living World additions for baseline.')
+parser.add_argument('--plan-json', type=Path, help='Export the actual generated Living World plan for audit.')
 parser.add_argument('--tour', action='store_true', help='Sample every existing tour stop.')
 args = parser.parse_args()
 
@@ -31,14 +33,16 @@ try:
         page.on('requestfailed', lambda r: failures.append([r.url, r.failure]))
         page.on('response', lambda r: failures.append([r.url, r.status]) if r.status >= 400 else None)
         try:
-            page.goto(f'http://127.0.0.1:{server.server_port}/?test&capture&size=960x540', timeout=90000)
+            page.goto(f'http://127.0.0.1:{server.server_port}/?test&capture&size=960x540' + ('&legacy' if args.legacy else ''), timeout=90000)
             page.wait_for_function('window.__papercraft?.ready && window.__world', timeout=90000)
             metrics = page.evaluate("""() => {
                 const h=window.__papercraft; h.restart(); h.step(3,10);
                 let meshes=0,instances=0,casters=0;
                 h.scene.traverse(o=>{if(o.isMesh){meshes++;if(o.isInstancedMesh)instances+=o.count;if(o.castShadow)casters++}});
-                return {pieces:h.pieces,meshes,instances,casters,printStats:h.printStats(0),duration:window.__world.DURATION};
+                return {pieces:h.pieces,meshes,instances,casters,printStats:h.printStats(0),duration:window.__world.DURATION,living:window.__world.living||null};
             }""")
+            if args.plan_json:
+                args.plan_json.write_text(json.dumps({'plan':page.evaluate('window.__world.livingPlan||null')}, indent=2))
             if args.capture:
                 page.screenshot(path=str(args.capture), timeout=60000)
             if args.tour:

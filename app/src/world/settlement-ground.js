@@ -9,7 +9,7 @@ export function printSettlements(sheet,plan){
    for(const b of d.buildings){const p=b.parcel;g.fillStyle=b.type==='house'?'rgba(177,159,115,.56)':'rgba(163,150,125,.72)';g.fillRect(p.x-p.w/2+.12,p.z-p.d/2+.12,p.w-.24,p.d-.24);
      g.strokeStyle='rgba(91,91,60,.43)';g.lineWidth=.09;g.strokeRect(p.x-p.w/2+.12,p.z-p.d/2+.12,p.w-.24,p.d-.24);
      // Small vegetable beds in residential yards, aligned with the building's footprint.
-     if(b.type==='house'){g.save();g.translate(b.x,b.z);g.rotate(-b.yaw);g.fillStyle='rgba(91,113,61,.68)';g.fillRect(-1.45,-1.78,2.9,.36);g.strokeStyle='rgba(221,207,150,.7)';g.lineWidth=.065;for(let x=-1.32;x<1.4;x+=.32){g.beginPath();g.moveTo(x,-1.78);g.lineTo(x,-1.42);g.stroke();}g.restore();}
+     if(b.type==='house'){g.save();g.translate(b.x,b.z);g.rotate(-b.yaw);g.fillStyle='rgba(91,113,61,.68)';const half=p.w/2-.18,edge=-p.d/2+.08;g.fillRect(-half,edge,half*2,.28);g.strokeStyle='rgba(221,207,150,.7)';g.lineWidth=.065;for(let x=-half+.12;x<half;x+=.32){g.beginPath();g.moveTo(x,edge);g.lineTo(x,edge+.28);g.stroke();}g.restore();}
      path([b.entrance,b.road],.48,'rgba(220,204,166,.92)');
    }
    for(const line of d.roads){path(line,1.05,'rgba(128,109,78,.83)');path(line,.78,'rgba(223,207,167,.97)');}
@@ -23,7 +23,7 @@ export function printSettlements(sheet,plan){
    g.strokeStyle=row;g.lineWidth=.22;
    for(let z=-f.d/2+.38;z<f.d/2-.15;z+=.48){g.beginPath();g.moveTo(-f.w/2+.25,z);g.lineTo(f.w/2-.25,z);g.stroke();}
    g.fillStyle='rgba(244,225,177,.32)';g.fillRect(-f.w/2+.08,-f.d/2+.08,f.w-.16,.14);g.restore();
-   path(f.road,.8,'rgba(140,118,81,.7)');path(f.road,.55,'rgba(219,197,153,.9)');
+   path(f.road,.8,'rgba(140,118,81,.7)');path(f.road,.55,'rgba(219,197,153,.9)');if(f.workPoint)path([f.gate,f.workPoint],.42,'#c5ad78');
  }
  g.restore();tex.needsUpdate=true;
 }
