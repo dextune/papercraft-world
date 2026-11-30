@@ -292,6 +292,25 @@ function paintRoof(P) {
   P.layer((q) => { q.fillRect(box.x0 - 1, box.y0 - 1, box.w + 2, box.h * 0.1); }, '#c8b8a0', { lip: 0.4, shadow: 0.3, rim: 0, alpha: 0.5 });
   P.innerShade('#1a2024', { alpha: 0.26, blurPx: 5 });
 }
+// Material grammar follows the authored structure; these are not extra archetypes.
+const portRoofPrints = {
+  'quay-cottage': paintRoof,
+  'merchant-tower': residenceRoofPrint('#697d79','#405b57','#293f3d','hatch'),
+  'artisan-house': residenceRoofPrint('#a76a48','#694333','#542f23','scallop'),
+  'canal-terrace': residenceRoofPrint('#8a8880','#5a5e5b','#424946','brick'),
+  'stepped-annex': residenceRoofPrint('#95664f','#5f4035','#442e27','scallop'),
+  'paired-wharf': residenceRoofPrint('#647a83','#3b525d','#293f48','hatch'),
+};
+function residenceRoofPrint(top,bottom,seam,pattern){
+  return P=>{
+    const {box}=P;
+    P.gradient(top,bottom,.25);P.felt(.5);
+    P.marks(pattern,{color:seam,alpha:.46,size:.07,width:1,density:1.1});
+    P.layer(q=>q.fillRect(box.x0-1,box.y0-1,box.w+2,box.h*.10),
+      '#c8b8a0',{lip:.4,shadow:.3,rim:0,alpha:.45});
+    P.innerShade(seam,{alpha:.26,blurPx:5});
+  };
+}
 function paintCottage(P) {
   const { box } = P;
   P.gradient('#93816a', '#6a5c4a', 0.08); P.felt(0.5);
@@ -617,7 +636,7 @@ export function buildPortZone(H, zone, folk, ctx) {
     parts.forEach((p,i)=>{
       const child=boxShared({
         ...p, roofProfile:p.profile, paper:H.paper, seed:houseSeed+i*101,
-        paints:{front:portResidencePaint(p.facade,p.floors,hc.tone),gable:paintGable,roof:paintRoof},
+        paints:{front:portResidencePaint(p.facade,p.floors,hc.tone),gable:paintGable,roof:portRoofPrints[kind]},
         print,cacheKey:hc.ck+':'+kind+':'+i,
       });
       child.position.set(p.x,0,-p.z);group.add(child);

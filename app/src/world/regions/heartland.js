@@ -61,6 +61,23 @@ function paintThatch(P) {
   P.layer((q) => { q.fillRect(box.x0 - 1, box.y0 - 1, box.w + 2, box.h * 0.12); }, '#c8b8a0', { lip: 0.4, shadow: 0.3, rim: 0, alpha: 0.4 });
   P.innerShade('#2e2410', { alpha: 0.26, blurPx: 5 });
 }
+const ruralRoofPrints={
+  'long-thatch':paintThatch,
+  'crooked-croft':ruralRoofPrint('#937e4d','#665331','#483923','hatch'),
+  'loom-house':ruralRoofPrint('#936248','#633c2e','#492b22','scallop'),
+  'low-byre':ruralRoofPrint('#746e58','#4c493e','#34342b','hatch'),
+  'granary-home':ruralRoofPrint('#777e83','#4b535a','#303a43','brick'),
+};
+function ruralRoofPrint(top,bottom,seam,pattern){
+  return P=>{
+    const {box}=P;
+    P.gradient(top,bottom,.25);P.felt(.6);
+    P.marks(pattern,{color:seam,alpha:.42,size:.08,width:1.1,density:1.1});
+    P.layer(q=>q.fillRect(box.x0-1,box.y0-1,box.w+2,box.h*.12),
+      '#c8b8a0',{lip:.4,shadow:.3,rim:0,alpha:.4});
+    P.innerShade(seam,{alpha:.26,blurPx:5});
+  };
+}
 function paintTree(P) {   // the roadside cone tree: layered green scallops over a short trunk strip
   const { box } = P;
   P.gradient('#4e6b3c', '#2e4626', 0.15); P.felt(0.5);
@@ -216,7 +233,7 @@ export function buildVillageZone(H, rect, folk, ctx) {
       const node = boxShared({
         w: cc.w*r.w, d: cc.d*r.d, wallH: cc.wallH*r.wall, roofH: cc.roofH*r.roof,
         roofProfile:r.profile, paper: H.paper, seed: seed(),
-        paints: { front: cotPaint(tone, cc.lit,r.floors), gable: paintCotGable, roof: paintThatch },
+        paints: { front: cotPaint(tone, cc.lit,r.floors), gable: paintCotGable, roof: ruralRoofPrints[type] },
         print: { ...H.cardOpts(x, z), pxPerUnit: 24 }, cacheKey: cc.ck+':'+type,
       });
       node.name='legacy-heartland-home:'+type;
