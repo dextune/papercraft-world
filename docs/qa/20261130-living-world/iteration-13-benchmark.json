@@ -1,0 +1,58 @@
+{
+  "runs": 11,
+  "node": "v24.22.1",
+  "digest": "42f01207e457ba6d5e5bcba06bc58c940c2be1147d8d7411571dcc9c57e0d086",
+  "stats": {
+    "vehicles": 30,
+    "eligibleFarms": 44,
+    "unservedFarms": 20,
+    "receivers": 14,
+    "routeDistance": 639,
+    "period": 160,
+    "sampleStep": 0.5,
+    "skipped": [
+      "pilgrim-market-garden-2",
+      "irregular-field-3",
+      "pilgrim-market-garden-1",
+      "south-farm-2",
+      "central-farm-4",
+      "desert-gate-farm-1",
+      "west-farm-3",
+      "irregular-field-11",
+      "irregular-field-12",
+      "west-market-garden-6",
+      "west-market-garden-3",
+      "west-farm-10",
+      "west-market-garden-4",
+      "central-market-garden-4"
+    ]
+  },
+  "beforeMs": [
+    161.43955500000015,
+    150.0688140000002,
+    152.55684199999996,
+    161.92379900000014,
+    151.30527399999983,
+    140.37202099999968,
+    134.6812399999999,
+    155.0555360000003,
+    146.55765500000007,
+    158.59477100000004,
+    159.23114699999996
+  ],
+  "afterMs": [
+    29.163580999999795,
+    19.662317000000257,
+    21.907047000000148,
+    24.09047099999998,
+    18.819686999999703,
+    25.96724400000039,
+    25.55172900000025,
+    19.28682800000024,
+    27.857441000000108,
+    21.266234000000168,
+    19.773257000000285
+  ],
+  "beforeMedianMs": 152.55684199999996,
+  "afterMedianMs": 21.907047000000148
+}

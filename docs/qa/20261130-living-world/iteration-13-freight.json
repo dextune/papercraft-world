@@ -1,0 +1,18 @@
+{
+  "vehicles": 30,
+  "maxPositionError": 0,
+  "maxYawError": 1.6081226496766364e-16,
+  "maxCargoError": 0,
+  "loadedChecks": 27,
+  "emptyChecks": 153,
+  "active": {
+    "i": 9,
+    "x": -27.5,
+    "z": -37.5,
+    "yaw": -1.5707963267948966,
+    "loaded": true,
+    "state": "outbound"
+  },
+  "time": 10,
+  "errors": []
+}

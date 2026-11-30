@@ -1,6 +1,6 @@
 import {CELL} from './occupancy.js';
 import {destinationField} from './roadside-infill.js';
-import {freightSchedule,freightSamples,freightConflict,FREIGHT_PERIOD,FREIGHT_SAMPLE} from '../systems/transport/freight-schedule.js';
+import {freightSchedule,freightSamples,freightConflict,freightTrack,freightPhaseOffset,freightTracksMayConflict,freightTrackConflict,FREIGHT_PERIOD,FREIGHT_SAMPLE} from '../systems/transport/freight-schedule.js';
 
 const GRAIN=new Set(['wheat','barley']);
 const RECEIVERS=new Set(['market','warehouse','barn','mill','bakery','inn','caravanserai']);
@@ -27,7 +27,7 @@ export function planFreight(grid,plan,{limit=40,maxDistance=64,minDistance=4}={}
  }
  // Serve the constrained farms first, with deterministic ties.
  candidates.sort((a,b)=>a.options.length-b.options.length||a.options[0].score-b.options[0].score||a.farm.id.localeCompare(b.farm.id));
- const deliveries=[],samples=[],reserved=new Set(),skipped=[];
+ const deliveries=[],tracks=[],reserved=new Set(),skipped=[];
  for(const {farm,options} of candidates){
    if(deliveries.length>=limit)break;
    let accepted=false;
@@ -35,13 +35,15 @@ export function planFreight(grid,plan,{limit=40,maxDistance=64,minDistance=4}={}
      const first=o.route[0].join(':');
      // Receivers can be reused if their unloading windows and entire routes do not conflict.
      if(reserved.has(first))continue;
+     const track=freightTrack(o.route);
+     const nearby=tracks.filter(a=>freightTracksMayConflict(a.track,track));
      for(let p=0;p<FREIGHT_PERIOD;p+=4){
        // Sample exact fixed-clock motion, including stationary loading/unloading.
        const phase=(p+deliveries.length*13)%FREIGHT_PERIOD;
-       const series=freightSamples(freightSchedule(o.route,phase));
-       if(samples.some(s=>freightConflict(s,series)))continue;
+       const offset=freightPhaseOffset(track,phase);
+       if(nearby.some(a=>freightTrackConflict(a.track,a.offset,track,offset)))continue;
        deliveries.push({id:'freight-'+farm.id,originId:farm.id,destinationId:o.target.id,cargo:farm.crop,route:o.route,distance:o.distance,phase});
-       samples.push(series);reserved.add(first);accepted=true;break;
+       tracks.push({track,offset});reserved.add(first);accepted=true;break;
      }
      if(accepted)break;
    }

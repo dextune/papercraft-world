@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {Occupancy,CELL} from '../../app/src/world/occupancy.js';
-import {freightSchedule,freightSamples,freightConflict,FREIGHT_PERIOD} from '../../app/src/systems/transport/freight-schedule.js';
+import {freightSchedule,freightSamples,freightConflict,freightTrack,freightPhaseOffset,freightTracksMayConflict,freightTrackConflict,FREIGHT_PERIOD} from '../../app/src/systems/transport/freight-schedule.js';
 import {planFreight,auditFreight} from '../../app/src/world/freight-planner.js';
 
 test('freight clock is periodic, bounded speed, and unloads only at destination',()=>{
@@ -31,4 +31,22 @@ test('freight serves only reachable registered receivers and does not change lan
  assert.deepEqual(g.cells,before);assert.deepEqual(auditFreight(g,p),[]);
  g.cells[g.index(10.5,2.5)]=CELL.LEGACY;
  assert.ok(auditFreight(g,p).some(x=>x.endsWith(':clearance')));
+});
+
+test('periodic sample rotation preserves every float32 sample and phase conflict',()=>{
+ const routes=[[[1.5,2.5],[8.5,2.5],[8.5,5.5]],[[4.5,-2.5],[4.5,7.5]],[[1.5,9.5],[8.5,9.5]],[[1.5,2.5],[8.5,2.5]],[[1.5,3.75],[8.5,3.75]]];
+ const tracks=routes.map(freightTrack);
+ for(let k=0;k<routes.length;k++){
+   const a=tracks[k];
+   for(let phase=-.5;phase<=160;phase+=.5){
+     const offset=freightPhaseOffset(a,phase),expected=freightSamples(freightSchedule(routes[k],phase));
+     for(let i=0;i<expected.length;i++)assert.equal(a.samples[(offset+i)%expected.length],expected[i]);
+   }
+   for(let j=0;j<routes.length;j++)for(const phaseA of [0,1,79.5,159.5])for(const phaseB of [0,4,81,159.5]){
+     const b=tracks[j],expected=freightConflict(freightSamples(freightSchedule(routes[k],phaseA)),freightSamples(freightSchedule(routes[j],phaseB)));
+     const actual=freightTracksMayConflict(a,b)&&freightTrackConflict(a,freightPhaseOffset(a,phaseA),b,freightPhaseOffset(b,phaseB));
+     assert.equal(actual,expected);
+   }
+ }
+ assert.throws(()=>freightPhaseOffset(tracks[0],.1),RangeError);
 });

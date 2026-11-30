@@ -34,3 +34,40 @@ export function freightConflict(a,b,separation=FREIGHT_SEPARATION){
  for(let i=0;i<a.length;i+=2)if((a[i]-b[i])**2+(a[i+1]-b[i+1])**2<separation**2)return true;
  return false;
 }
+
+
+// Each candidate's complete cycle is sampled once, not once per phase.
+// The planner tries phase offsets that are exact multiples of FREIGHT_SAMPLE.
+// Rotating a periodic sample buffer preserves the original float32 samples.
+export function freightTrack(route){
+ const samples=freightSamples(freightSchedule(route)),bounds=[Infinity,Infinity,-Infinity,-Infinity];
+ for(let i=0;i<samples.length;i+=2){
+   const x=samples[i],z=samples[i+1];
+   if(x<bounds[0])bounds[0]=x;if(z<bounds[1])bounds[1]=z;
+   if(x>bounds[2])bounds[2]=x;if(z>bounds[3])bounds[3]=z;
+ }
+ return {samples,bounds};
+}
+export function freightPhaseOffset(track,phase){
+ const step=phase/FREIGHT_SAMPLE;
+ if(!Number.isInteger(step))throw new RangeError('Freight phase must align with sample interval');
+ const n=track.samples.length;return ((2*step%n)+n)%n;
+}
+// The closest possible positions of two entire swept bounding boxes give a
+// lower bound on separation at every phase. No route pair is skipped if its
+// true sampled separation could be smaller than the required distance.
+export function freightTracksMayConflict(a,b,separation=FREIGHT_SEPARATION){
+ const x=a.bounds,z=b.bounds;
+ const dx=Math.max(0,x[0]-z[2],z[0]-x[2]),dz=Math.max(0,x[1]-z[3],z[1]-x[3]);
+ return dx*dx+dz*dz<separation*separation;
+}
+export function freightTrackConflict(a,offsetA,b,offsetB,separation=FREIGHT_SEPARATION){
+ const x=a.samples,z=b.samples,n=x.length,threshold=separation*separation;
+ let i=offsetA,j=offsetB;
+ for(let k=0;k<n;k+=2){
+   const dx=x[i]-z[j],dz=x[i+1]-z[j+1];
+   if(dx*dx+dz*dz<threshold)return true;
+   i+=2;j+=2;if(i===n)i=0;if(j===n)j=0;
+ }
+ return false;
+}
