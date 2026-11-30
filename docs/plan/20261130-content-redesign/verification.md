@@ -1,0 +1,14 @@
+# Quality acceptance and evidence
+
+Four separate 0–10 dimensions, each with five 0/1/2 evidence criteria; 0 = absent/failing, 1 = partial or unresolved, 2 = consistently met across sampled and full-world review. Unmeasured criteria are N/A, not passed. Do not report a composite score or claim 9 without independent review of same-seed overview, close shots of all eight regions, landmarks and silhouette contact sheets. Each score requires links to screenshots, inventory, numerical audits and reviewer rationale. Reviewer must be independent of implementation; if unavailable report pending. Do not normalize away missing criteria.
+
+| Dimension | Five criteria (2 points each) |
+|---|---|
+| Architecture | 80–120 structurally distinct rendered designs with normalized geometry/contact sheet evidence; meaningful silhouette diversity; regional roof/mass grammar; coherent construction/detail and paper edges; no conspicuous neighboring repetition |
+| Regional identity | >=8 independently recognizable regions in unlabeled shots; climate/terrain coherence; cultural/material/roof coherence; functional industry/activities; distinct landmarks, props and transport |
+| Spatial composition | Legible public/industrial/residential spaces; deliberate voids and focal hierarchies; varied street/block geometry; elevation/footprint integration; routes/entrances/overlap validated |
+| Art finish | Clear silhouette and detail hierarchy at overview and close range; consistent paper craft aesthetic; cohesive palette/light; no conspicuous z-fighting, intersections, clipping or floating; all-region/day/night/tour evidence |
+
+Inventory record: id, region, function, structural geometry signature, footprint, rendered instance count, representative screenshot. Normalize translation, rotation, palette and overall scale for duplicate detection; visual review resolves near duplicates. Report nearest-neighbor repeat fraction, dominant local archetype share and grid/run repetition per district; compare not just aggregate. Capture all regional compositions and 15–20 distinct landmark types. Coverage and counts are diagnostic only. Mark intentional plazas, yards, protected landscapes and clearings separately.
+
+Hard gates: deterministic plan, no unintended overlap/water/road/rail/legacy/route violations or errors; preserve protected geometry/features or document explicitly reviewed changes. Run static module/JS checks, unit tests, independent plan/motion audits, browser smoke and full 150s tour. Matched seed/camera/time, resolution and DPR; 720p/1080p, actual GPU when available; report P50/P95, draw calls, triangles, memory, startup. Default visual quality cannot be lowered to pass. Target non-regression; existing transitional max 1.11x median, 1.20x P95, >=90% FPS requires explicit disclosure and further optimization; small/noisy software samples are preliminary only. Reject changes with clear regressions. No unmeasured GPU or full-tour claims.

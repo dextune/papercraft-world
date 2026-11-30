@@ -1,7 +1,7 @@
 # 문서 색인
 
-- [활성 계획: Living World](plan/20261130-living-world/readme.md) — 개발 방향, 지역 확장, 공통화, 실행·검증
-- [현재 태스크 목록](plan/20261130-living-world/tasklist.md) — 진행 상태의 단일 진실 공급원
+- [활성 계획: Content Redesign](plan/20261130-content-redesign/readme.md) — 건축 다양성, 지역 정체성, 공간 구성, 미술 및 성능
+- [현재 태스크 목록](plan/20261130-content-redesign/tasklist.md) — 진행 상태의 단일 진실 공급원
 - [존 빌더 계약](architecture/zone-contract.md)
 - [소스 공통화 QA](qa/20261130-source-refactor/readme.md)
 - [저장소 구조 및 마이그레이션](plan/20261130-living-world/repository-layout.md)
@@ -9,6 +9,8 @@
 - [기존 전체 맵 캡처](assets/screenshots/world-overview.jpg)
 
 ## 이전 계획 (이력, 수정하지 않음)
+- [Living World](plan/20261130-living-world/readme.md) — 이전 양적 확장 목표 및 검증 이력
+- [Living World](plan/20261130-living-world/readme.md) — 이전 양적 확장 목표 및 검증 이력
 - [1차 콘텐츠 채우기](plan/20261129-legacy-world-fill-01/readme.md)
 - [2차 콘텐츠 채우기](plan/20261129-legacy-world-fill-02/readme.md)
 - [3차 콘텐츠 채우기](plan/20261129-legacy-world-fill-03/readme.md)
