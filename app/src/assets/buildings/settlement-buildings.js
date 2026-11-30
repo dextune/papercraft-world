@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { paperMaterial } from 'papercraft/lib/paperkit-3d.js';
 import { facilityFaces } from './facility-shapes.js';
+import { assignResidentialShapes, residentialFaces } from './residential-shapes.js';
 
 const STYLE={
  timber:{wall:'#c9b38e',trim:'#644c37',roof:'#945a39',edge:'#6f533d',accent:'#456a69'},
@@ -77,7 +78,7 @@ function makeAtlas(H){
  return {tile,material,tiles,texture};
 }
 
-function shapeBuilder(atlas,b){
+function shapeBuilder(atlas,b,residentialId){
  const pos=[],uv=[],w=b.w,d=b.d,industrial=INDUSTRY.has(b.type),pub=PUBLIC.has(b.type);
  const h=industrial?2.05:pub?2.75:2.0+.22*b.variant,roofH=industrial?.8:pub?1.05:.95+.12*b.variant;
  const c=Math.cos(b.yaw),s=Math.sin(b.yaw);
@@ -88,7 +89,7 @@ function shapeBuilder(atlas,b){
  function quad(a,e,f,g,t){tri(a,e,f,t,[[0,0],[1,0],[1,1]]);tri(a,f,g,t,[[0,0],[1,1],[0,1]]);}
  const front=atlas.tile(b.style,b.type,'front',b.type==='house'?b.variant:0),side=atlas.tile(b.style,'house','side',b.variant),
    gable=atlas.tile(b.style,'house','gable',b.variant),roof=atlas.tile(b.style,'roof','roof',b.variant%2),edge=atlas.tile(b.style,'edge','edge');
- const facility=facilityFaces(b);
+ const facility=residentialId?residentialFaces(b,residentialId):facilityFaces(b);
  if(facility){
    const mats={front,side,gable,roof,edge};
    for(const {part,points} of facility){
@@ -127,13 +128,13 @@ function shapeBuilder(atlas,b){
 
 export function renderSettlementBuildings(H,plan){
  const atlas=makeAtlas(H);let meshCount=0,vertices=0;
- const chunks=new Map();
+ const chunks=new Map(),residential=assignResidentialShapes(plan);
  for(const b of plan.buildings){const key=Math.floor(b.x/32)+':'+Math.floor(b.z/32);
-   if(!chunks.has(key))chunks.set(key,{pos:[],uv:[]});const chunk=chunks.get(key),g=shapeBuilder(atlas,b);
+   if(!chunks.has(key))chunks.set(key,{pos:[],uv:[]});const chunk=chunks.get(key),g=shapeBuilder(atlas,b,residential.get(b.id));
    chunk.pos.push(...g.pos);chunk.uv.push(...g.uv);}
  for(const [key,c] of chunks){
    const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(c.pos,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(c.uv,2));geo.computeVertexNormals();geo.computeBoundingSphere();
    const m=new THREE.Mesh(geo,atlas.material);m.name='living-buildings:'+key;m.castShadow=true;m.receiveShadow=true;H.scene.add(m);meshCount++;vertices+=c.pos.length/3;
  }
- return {meshCount,vertices,atlasTiles:atlas.tiles.size,batched:plan.buildings.length,facilityArchetypes:new Set(plan.buildings.filter(b=>b.type!=='house').map(b=>b.type)).size};
+ return {meshCount,vertices,atlasTiles:atlas.tiles.size,batched:plan.buildings.length,residentialArchetypes:new Set(residential.values()).size,residentialCounts:Object.fromEntries([...new Set(residential.values())].map(id=>[id,[...residential.values()].filter(v=>v===id).length])),facilityArchetypes:new Set(plan.buildings.filter(b=>b.type!=='house').map(b=>b.type)).size};
 }
