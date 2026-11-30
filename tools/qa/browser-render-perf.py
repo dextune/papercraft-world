@@ -7,6 +7,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Handler,directory=str(root)))
 threading.Thread(target=server.serve_forever,daemon=True).start()
 exe=os.environ.get('CHROMIUM_EXECUTABLE')
+sample_count=int(os.environ.get('PAPERCRAFT_QA_SAMPLES','3'))
+if not 1<=sample_count<=100: raise ValueError('PAPERCRAFT_QA_SAMPLES must be 1..100')
 with sync_playwright() as p:
  browser=p.chromium.launch(executable_path=exe,headless=True,args=['--no-sandbox','--enable-unsafe-swiftshader','--use-angle=swiftshader','--disable-dev-shm-usage'])
  page=browser.new_page(viewport={'width':960,'height':540},ignore_https_errors=True)
@@ -30,7 +32,7 @@ with sync_playwright() as p:
   if shot=='port':page.evaluate("()=>{const h=window.__papercraft;h.look(52,-6,95,1.5);h.step(0,1);h.post.renderer.getContext().finish();}")
   if shot=='west':page.evaluate("()=>{const h=window.__papercraft;h.look(-125,-32,65,1.5);h.step(0,1);h.post.renderer.getContext().finish();}")
   page.screenshot(path=str(out/(shot+'.jpg')),type='jpeg',quality=88,timeout=90000)
-  for i in range(3):
+  for i in range(sample_count):
    v=page.evaluate("""()=>{const h=window.__papercraft,r=h.post.renderer,gl=r.getContext();gl.finish();r.info.autoReset=false;r.info.reset();let calls=0;const fn=r.render; r.render=function(...args){calls++;return fn.apply(this,args)};const start=performance.now();h.step(1/30,30);const submitted=performance.now()-start;gl.finish();const elapsed=performance.now()-start;r.render=fn;const m={ms:elapsed,submitMs:submitted,draws:r.info.render.calls,triangles:r.info.render.triangles,passes:calls};r.info.autoReset=true;return m;}""")
    print('SAMPLE',shot,i,json.dumps(v),flush=True)
    result['samples'].setdefault(shot,[]).append(v)

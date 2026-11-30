@@ -12,3 +12,5 @@
 ## Resume
 - R0 partially complete: matched overview/port/west evidence and prior plan audit; full legacy/landmark inventory, all eight close shots and independent scoring pending.
 - R1 candidate implemented and static/unit/independent plan tests passed; performance acceptance and full visual verification pending. See [iteration 01](../../qa/20261130-content-redesign/iteration-01.md). Candidate branch content-redesign-r1; do not start from scratch. No task checked complete until gates are verified.
+
+- R1 follow-up: [iteration 02](../../qa/20261130-content-redesign/iteration-02.md) indexed the planar cards; preliminary matched pair only, no performance or visual gate acceptance. Continue from candidate e87024357ab715892bcbc2e9aa0ec3e30660dd32.

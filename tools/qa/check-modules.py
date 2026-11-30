@@ -6,7 +6,7 @@ import subprocess
 repo = Path(__file__).resolve().parents[2]
 app = repo / 'app'
 files = set(app.rglob('*.js'))
-assert sorted(p.name for p in repo.iterdir() if p.is_file()) == ['AGENTS.md', 'README.md']
+assert sorted(p.name for p in repo.iterdir() if p.is_file() and p.name != '.git') == ['AGENTS.md', 'README.md']
 assert not list((app / 'src').glob('*.js')), 'unclassified source files'
 html = (app / 'index.html').read_text()
 assert 'src="./src/core/scene.js"' in html
