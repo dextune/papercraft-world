@@ -1,0 +1,152 @@
+{
+  "rows": [
+    [
+      "overview",
+      [
+        92.3,
+        123.9,
+        8529,
+        1651808
+      ],
+      [
+        114.65,
+        156,
+        8501,
+        1658378
+      ]
+    ],
+    [
+      "heartland",
+      [
+        32.75,
+        40.8,
+        2479,
+        676565
+      ],
+      [
+        42.8,
+        66.2,
+        2300,
+        679465
+      ]
+    ],
+    [
+      "west",
+      [
+        22.95,
+        32,
+        850,
+        456627
+      ],
+      [
+        23.6,
+        32.4,
+        856,
+        457495
+      ]
+    ],
+    [
+      "port-homes",
+      [
+        28.85,
+        49.6,
+        2001,
+        535448
+      ],
+      [
+        41.75,
+        50.2,
+        1864,
+        539362
+      ]
+    ],
+    [
+      "volcano",
+      [
+        21.45,
+        25.2,
+        923,
+        323483
+      ],
+      [
+        22.55,
+        41.9,
+        908,
+        325449
+      ]
+    ]
+  ],
+  "legacy": {
+    "legacy-port-home": {
+      "instances": 16,
+      "types": {
+        "quay-cottage": 2,
+        "merchant-tower": 3,
+        "artisan-house": 3,
+        "canal-terrace": 3,
+        "stepped-annex": 3,
+        "paired-wharf": 2
+      },
+      "nearestSame": 0
+    },
+    "legacy-volcano-home": {
+      "instances": 6,
+      "types": {
+        "ash-court": 1,
+        "watch-house": 2,
+        "tiled-cottage": 1,
+        "clipped-stone-home": 1,
+        "beacon-home": 1
+      },
+      "nearestSame": 0
+    },
+    "legacy-heartland-home": {
+      "instances": 14,
+      "types": {
+        "long-thatch": 2,
+        "crooked-croft": 4,
+        "loom-house": 4,
+        "low-byre": 2,
+        "granary-home": 2
+      },
+      "nearestSame": 0
+    }
+  },
+  "planChangedKeys": [
+    "districts",
+    "buildings",
+    "residents",
+    "before",
+    "after",
+    "farms",
+    "frontierParcels",
+    "freight"
+  ],
+  "legacyCells": [
+    5596,
+    5588
+  ],
+  "counts": {
+    "buildings": [
+      255,
+      255
+    ],
+    "residents": [
+      555,
+      555
+    ],
+    "farms": [
+      60,
+      60
+    ],
+    "freight": [
+      33,
+      34
+    ]
+  },
+  "settlementRepeat": [
+    0,
+    185
+  ],
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+}

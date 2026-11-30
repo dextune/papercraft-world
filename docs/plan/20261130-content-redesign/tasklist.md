@@ -28,3 +28,5 @@
 - R1 follow-up: [iteration 08](../../qa/20261130-content-redesign/iteration-08.md), independent candidate 7bc97776f971f2e8e49c2fdef4677fb56494eee0 on content-redesign-r8: central hamlet and volcanic island home diversity. No world-code promotion; full hard gates remain open.
 
 - R1 follow-up: [iteration 09](../../qa/20261130-content-redesign/iteration-09.md), candidate ae62c3b39c4794274e4de11924567fa67a5368b8: 38 settlement recipes and three mass-dependent facade grammars. Full gates remain open; no main world-code promotion.
+
+- R1 integration: [iteration 10](../../qa/20261130-content-redesign/iteration-10.md), rendered candidate 89383a995a7624d766c4b9f02285c8855aeea076, content-redesign-r10. Settlement and legacy variants integrated; occupancy and timing gates fail, no world-code promotion.
