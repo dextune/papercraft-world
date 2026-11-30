@@ -1,0 +1,107 @@
+{
+  "base": "c29b86bc2ff64786f1ca9d0fefb4648edda956a4",
+  "candidate": "59844b65116a0b4fede1fe422b8a71cee75b77d8",
+  "maskCells": 47600,
+  "maskDifferences": 0,
+  "maskEqual": true,
+  "maskSha256": [
+    "4f9304e8364076d5fa2b3c9a73b04b6d29e206f75b8a91f0f824d5be3432bed9",
+    "4f9304e8364076d5fa2b3c9a73b04b6d29e206f75b8a91f0f824d5be3432bed9"
+  ],
+  "planEqual": true,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "samplesPerShot": 12,
+  "warmupPerShot": 3,
+  "order": [
+    "base",
+    "candidate"
+  ],
+  "shots": {
+    "overview": {
+      "base": {
+        "p50": 124.5,
+        "p95": 184.5,
+        "draws": 8529,
+        "triangles": 1651797
+      },
+      "candidate": {
+        "p50": 113.4,
+        "p95": 212.8,
+        "draws": 8199,
+        "triangles": 1659265
+      },
+      "p50Ratio": 0.9108,
+      "p95Ratio": 1.1534
+    },
+    "heartland": {
+      "base": {
+        "p50": 30.75,
+        "p95": 70.2,
+        "draws": 2490,
+        "triangles": 676937
+      },
+      "candidate": {
+        "p50": 27.7,
+        "p95": 43.6,
+        "draws": 2117,
+        "triangles": 679935
+      },
+      "p50Ratio": 0.9008,
+      "p95Ratio": 0.6211
+    },
+    "west": {
+      "base": {
+        "p50": 20.35,
+        "p95": 47.9,
+        "draws": 851,
+        "triangles": 456564
+      },
+      "candidate": {
+        "p50": 22.55,
+        "p95": 30.6,
+        "draws": 823,
+        "triangles": 457632
+      },
+      "p50Ratio": 1.1081,
+      "p95Ratio": 0.6388
+    },
+    "port-homes": {
+      "base": {
+        "p50": 29.75,
+        "p95": 36.3,
+        "draws": 2007,
+        "triangles": 535508
+      },
+      "candidate": {
+        "p50": 33.55,
+        "p95": 62.8,
+        "draws": 1631,
+        "triangles": 539116
+      },
+      "p50Ratio": 1.1277,
+      "p95Ratio": 1.73
+    },
+    "volcano": {
+      "base": {
+        "p50": 26.6,
+        "p95": 37.6,
+        "draws": 923,
+        "triangles": 323483
+      },
+      "candidate": {
+        "p50": 23.75,
+        "p95": 40.6,
+        "draws": 878,
+        "triangles": 325355
+      },
+      "p50Ratio": 0.8929,
+      "p95Ratio": 1.0798
+    }
+  },
+  "settlementActualRecipeIDs": 42,
+  "nearestRepeat": 0,
+  "nearestPairs": 185,
+  "transitionalTimingFailures": [
+    "port-homes"
+  ]
+}

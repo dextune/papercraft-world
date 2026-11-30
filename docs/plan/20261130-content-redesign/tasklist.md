@@ -36,3 +36,5 @@
 - R1 follow-up: [iteration 12](../../qa/20261130-content-redesign/iteration-12.md), candidate 7d5a3e774c42ab741c36e6b0a0db8f05c623903d, content-redesign-r12. Recipe-specific roof material grammar, no structural count increase; hard gates open, no world-code promotion.
 
 - R1 follow-up: [iteration 13](../../qa/20261130-content-redesign/iteration-13.md), candidate d537a4641da4438f8f3e5cdde7cede94a687d744, content-redesign-r13. Fully unfolded cut-edge batching; no new structural IDs; hard gates open, no world-code promotion.
+
+- R1 follow-up: [iteration 14](../../qa/20261130-content-redesign/iteration-14.md), candidate 59844b65116a0b4fede1fe422b8a71cee75b77d8, content-redesign-r14. Four new regional structural recipe IDs and roof print grammars; hard gates open, no main world-code promotion.

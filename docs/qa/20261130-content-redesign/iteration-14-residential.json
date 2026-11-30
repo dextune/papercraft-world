@@ -1,0 +1,124 @@
+{
+  "homes": 185,
+  "regional": {
+    "central": {
+      "homes": 33,
+      "shapes": {
+        "courtyard-ell": 6,
+        "guild-corner-turret": 5,
+        "guild-jettied": 6,
+        "guild-gable": 5,
+        "guild-split-level": 6,
+        "market-mansard": 5
+      },
+      "nearestRepeat": 0,
+      "nearestPairs": 33,
+      "dominantShare": 0.18181818181818182,
+      "repeatRate": 0
+    },
+    "port": {
+      "homes": 18,
+      "shapes": {
+        "merchant-tower": 4,
+        "canal-bell-gable": 4,
+        "canal-stepped": 3,
+        "quayside-arcade": 4,
+        "canal-twin-gable": 3
+      },
+      "nearestRepeat": 0,
+      "nearestPairs": 18,
+      "dominantShare": 0.2222222222222222,
+      "repeatRate": 0
+    },
+    "west": {
+      "homes": 60,
+      "shapes": {
+        "forest-longhouse": 8,
+        "woodland-lookout": 8,
+        "foresters-crosswing": 7,
+        "forest-croft": 8,
+        "woodcutters-saltbox": 7,
+        "forest-a-frame": 7,
+        "forest-step-house": 8,
+        "logging-bunkhouse": 7
+      },
+      "nearestRepeat": 0,
+      "nearestPairs": 60,
+      "dominantShare": 0.13333333333333333,
+      "repeatRate": 0
+    },
+    "desert-gate": {
+      "homes": 15,
+      "shapes": {
+        "windcatcher-house": 3,
+        "desert-court-towers": 3,
+        "oasis-terrace": 3,
+        "oasis-domed": 3,
+        "oasis-vault-annex": 3
+      },
+      "nearestRepeat": 0,
+      "nearestPairs": 15,
+      "dominantShare": 0.2,
+      "repeatRate": 0
+    },
+    "southeast": {
+      "homes": 24,
+      "shapes": {
+        "coastal-watch-house": 6,
+        "fishermans-boathouse": 6,
+        "fisher-shed": 6,
+        "harbor-bay-house": 6
+      },
+      "nearestRepeat": 0,
+      "nearestPairs": 24,
+      "dominantShare": 0.25,
+      "repeatRate": 0
+    },
+    "north": {
+      "homes": 14,
+      "shapes": {
+        "alpine-stone-terrace": 3,
+        "snow-saltbox": 3,
+        "railway-villa": 3,
+        "alpine-chalet": 3,
+        "station-cottage": 2
+      },
+      "nearestRepeat": 0,
+      "nearestPairs": 14,
+      "dominantShare": 0.21428571428571427,
+      "repeatRate": 0
+    },
+    "south": {
+      "homes": 10,
+      "shapes": {
+        "farmstead-lean-to": 2,
+        "thatch-cottage": 2,
+        "farm-courtyard-wing": 2,
+        "farm-lantern": 2,
+        "orchard-dovecote-house": 2
+      },
+      "nearestRepeat": 0,
+      "nearestPairs": 10,
+      "dominantShare": 0.2,
+      "repeatRate": 0
+    },
+    "pilgrim": {
+      "homes": 11,
+      "shapes": {
+        "pilgrim-turret": 3,
+        "cloister-house": 2,
+        "pilgrim-buttress": 3,
+        "hill-vault-house": 3
+      },
+      "nearestRepeat": 0,
+      "nearestPairs": 11,
+      "dominantShare": 0.2727272727272727,
+      "repeatRate": 0
+    }
+  },
+  "nearestRepeat": 0,
+  "nearestPairs": 185,
+  "baselinePrimaryRoof": "gable",
+  "baselinePrimaryRoofRepeat": 1,
+  "repeatRate": 0
+}
