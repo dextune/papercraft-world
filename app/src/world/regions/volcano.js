@@ -1,3 +1,4 @@
+import { legacyIslandReference } from '../../assets/buildings/legacy-home-reservation.js';
 import { ISLAND_TYPES, chooseRuralType, islandFootprint } from '../../assets/buildings/rural-home-types.js';
 // zone_volcano.js — the volcanic island E: the layered cone with a glowing crater, uv-scrolled lava
 // ribbons running down to the sea, ember bursts and a smoke column on a continuous eruption loop,
@@ -282,6 +283,7 @@ export function buildVolcanoZone(H, zone, folk, ctx) {
     });
     node.userData.follow(1);
     const handle = H.popup(null, null, { node, x: hx, z: hz, yaw: (rng() - 0.5) * 0.5, height: hh + 0.7, level: true, sway: 0 });
+    handle.legacyReference=()=>legacyIslandReference(w,d,hh);
     H.glowing(handle.group);
     node.name='legacy-volcano-home:'+type;node.userData.homeAnchor=[hx,hz];
     houses.push({ h: handle, node, x: hx, z: hz });

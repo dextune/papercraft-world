@@ -1,3 +1,4 @@
+import { legacyBoxReference } from '../../assets/buildings/legacy-home-reservation.js';
 import { batchUnfoldedShadows } from '../../shared/rendering/folded-shadow-batch.js';
 import { PORT_HOME_TYPES, portHomeMasses } from '../../assets/buildings/legacy-home-masses.js';
 import { assignLegacyRoofs } from '../../assets/buildings/legacy-roof-profiles.js';
@@ -612,11 +613,12 @@ export function buildPortZone(H, zone, folk, ctx) {
   // Individual mass and storey layouts; materials are cached by class/recipe/part.
   const houseNodes = houseClasses.map(hc => kind => {
     const group = new THREE.Group(), parts = portHomeMasses(kind,hc), houseSeed=seed();
+    const print={...H.cardOpts(52,-6),pxPerUnit:26};
     parts.forEach((p,i)=>{
       const child=boxShared({
         ...p, roofProfile:p.profile, paper:H.paper, seed:houseSeed+i*101,
         paints:{front:portResidencePaint(p.facade,p.floors,hc.tone),gable:paintGable,roof:paintRoof},
-        print:{...H.cardOpts(52,-6),pxPerUnit:26},cacheKey:hc.ck+':'+kind+':'+i,
+        print,cacheKey:hc.ck+':'+kind+':'+i,
       });
       child.position.set(p.x,0,-p.z);group.add(child);
     });
@@ -638,6 +640,7 @@ export function buildPortZone(H, zone, folk, ctx) {
     node.name = 'legacy-port-home:'+roofTypes[i];
     node.userData.homeAnchor=[hx,hz];
     const homeH = H.popup(null, null, { node, x: hx, z: hz, yaw: hyaw, height: 4.2, level: true });
+    homeH.legacyReference=()=>legacyBoxReference(houseClasses[k]);
     H.glowing(node);
     batchUnfoldedShadows(H,node,homeH);
   });

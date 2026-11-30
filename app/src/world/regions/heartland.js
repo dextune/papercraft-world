@@ -1,3 +1,5 @@
+import { legacyBoxReference } from '../../assets/buildings/legacy-home-reservation.js';
+import { batchUnfoldedShadows } from '../../shared/rendering/folded-shadow-batch.js';
 import { RURAL_TYPES, chooseRuralType } from '../../assets/buildings/rural-home-types.js';
 import { createCardFactory } from '../../shared/materials/card-cache.js';
 import { createFoldedBox } from '../../assets/buildings/folded-box.js';
@@ -219,7 +221,9 @@ export function buildVillageZone(H, rect, folk, ctx) {
       });
       node.name='legacy-heartland-home:'+type;
       node.userData.homeAnchor=[x,z];
-      H.popup(null, null, { node, x, z, yaw: rng() * 0.8 - 0.4 + (rng() < 0.5 ? 0 : PI), height: cc.wallH + cc.roofH, level: true });
+      const homeH=H.popup(null, null, { node, x, z, yaw: rng() * 0.8 - 0.4 + (rng() < 0.5 ? 0 : PI), height: cc.wallH + cc.roofH, level: true });
+      homeH.legacyReference=()=>legacyBoxReference(cc);
+      batchUnfoldedShadows(H,node,homeH);
       H.glowing(node);
       pieces++;
     }

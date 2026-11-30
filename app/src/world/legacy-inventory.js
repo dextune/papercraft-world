@@ -14,7 +14,20 @@ export function inventoryLegacy(H, grid, ignored=new Set()){
   }
   for(const h of H.hinges){h.reset(1);h.group.traverse(o=>{if(o.isMesh)hingeMeshes.add(o);});}
   H.scene.updateMatrixWorld(true);
-  for(const h of H.hinges){box.setFromObject(h.group);reserveBox(box);hinges++;}
+  for(const h of H.hinges){
+    // Preserve the historical reservation even when a redesigned house is
+    // smaller. Also reserve its actual geometry: never hide an extension.
+    if(h.legacyReference){
+      const reference=h.legacyReference();
+      h.pivot.add(reference);
+      reference.updateWorldMatrix(true,true);
+      box.setFromObject(reference);reserveBox(box);
+      h.pivot.remove(reference);
+      reference.traverse(o=>{if(o.isMesh)o.geometry.dispose();});
+      delete h.legacyReference;
+    }
+    box.setFromObject(h.group);reserveBox(box);hinges++;
+  }
   H.scene.traverse(o=>{
     if(!o.isMesh||hingeMeshes.has(o)||!o.geometry?.attributes?.position)return;
     for(let q=o;q;q=q.parent)if(ignored.has(q))return;

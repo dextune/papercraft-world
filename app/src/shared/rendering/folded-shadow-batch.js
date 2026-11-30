@@ -3,9 +3,9 @@
 import * as THREE from 'three';
 import {mergeNonIndexed} from '../geometry/merge.js';
 
+const shadowMaterial=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false,side:THREE.FrontSide});
 export function batchUnfoldedShadows(H,root,hinge){
   let proxy=null, originals=null, active=false;
-  const material=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false,side:THREE.FrontSide});
   function prepare(){
     const meshes=[];
     root.traverse(m=>{if(m.isMesh&&m.castShadow)meshes.push(m);});
@@ -16,7 +16,7 @@ export function batchUnfoldedShadows(H,root,hinge){
     const inverse=new THREE.Matrix4().copy(root.matrixWorld).invert();
     const parts=meshes.map(m=>m.geometry.clone().applyMatrix4(new THREE.Matrix4().multiplyMatrices(inverse,m.matrixWorld)));
     const geo=mergeNonIndexed(parts);parts.forEach(g=>g.dispose());geo.computeBoundingSphere();
-    proxy=new THREE.Mesh(geo,material);proxy.name='unfolded-shadow-batch';proxy.castShadow=true;
+    proxy=new THREE.Mesh(geo,shadowMaterial);proxy.name='unfolded-shadow-batch';proxy.castShadow=true;
     originals=meshes;return true;
   }
   H.onRender(()=>{
