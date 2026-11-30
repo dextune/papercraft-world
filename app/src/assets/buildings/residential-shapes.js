@@ -39,14 +39,18 @@ export const RESIDENTIAL_SHAPES=Object.freeze({
  'guild-split-level': [[0,0,.20,.92,.60,1.55,'hip',.46],[0,0,-.30,.84,.40,2.78,'gable',.85]],
  'forest-croft': [[0,0,.18,.9,.64,1.36,'saltbox',1.15],[-.18,0,-.32,.54,.36,1.12,'shed',.4]],
  'forest-step-house': [[0,0,0,.90,1,1.23,'flat',.08],[.09,1.25,-.15,.54,.62,1.05,'gable',1.22]],
+ 'canal-twin-gable': [[-.20,0,0,.60,1,2.72,'gable',.96],[.30,0,-.10,.40,.80,1.83,'gable',.69]],
+ 'alpine-stone-terrace': [[0,0,0,.96,1,.95,'flat',.05],[-.10,.96,-.13,.72,.74,1.48,'saltbox',1.37],[.34,.96,-.22,.28,.44,.73,'shed',.36]],
+ 'orchard-dovecote-house': [[0,0,0,.80,1,1.26,'hip',.66],[-.35,0,-.25,.30,.50,2.83,'pyramid',.66]],
+ 'oasis-vault-annex': [[0,0,0,.90,1,1.44,'round',.66],[.12,1.47,-.24,.55,.52,.94,'flat',.12],[-.35,0,-.10,.30,.54,.96,'shed',.16]],
  'coastal-watch-house': [[0,0,0,.90,1,1.46,'hip',.55],[.21,1.70,-.23,.39,.42,1.40,'pyramid',.68]],
 
 });
 export const REGION_HOUSES=Object.freeze({
- central:['guild-gable','courtyard-ell','guild-jettied','market-mansard','guild-corner-turret','guild-split-level'],port:['canal-stepped','merchant-tower','canal-bell-gable','quayside-arcade'],
- west:['forest-longhouse','woodcutters-saltbox','forest-a-frame','foresters-crosswing','logging-bunkhouse','woodland-lookout','forest-croft','forest-step-house'],north:['alpine-chalet','station-cottage','snow-saltbox','railway-villa'],
- south:['farm-lantern','farmstead-lean-to','thatch-cottage','farm-courtyard-wing'],pilgrim:['pilgrim-turret','cloister-house','pilgrim-buttress','hill-vault-house'],
- 'desert-gate':['oasis-terrace','windcatcher-house','oasis-domed','desert-court-towers'],southeast:['fisher-shed','harbor-bay-house','fishermans-boathouse','coastal-watch-house'],
+ central:['guild-gable','courtyard-ell','guild-jettied','market-mansard','guild-corner-turret','guild-split-level'],port:['canal-stepped','merchant-tower','canal-bell-gable','quayside-arcade','canal-twin-gable'],
+ west:['forest-longhouse','woodcutters-saltbox','forest-a-frame','foresters-crosswing','logging-bunkhouse','woodland-lookout','forest-croft','forest-step-house'],north:['alpine-chalet','station-cottage','snow-saltbox','railway-villa','alpine-stone-terrace'],
+ south:['farm-lantern','farmstead-lean-to','thatch-cottage','farm-courtyard-wing','orchard-dovecote-house'],pilgrim:['pilgrim-turret','cloister-house','pilgrim-buttress','hill-vault-house'],
+ 'desert-gate':['oasis-terrace','windcatcher-house','oasis-domed','desert-court-towers','oasis-vault-annex'],southeast:['fisher-shed','harbor-bay-house','fishermans-boathouse','coastal-watch-house'],
 });
 // Build a local nearest-neighbour graph, then deterministic greedy colouring.
 // Prioritize already constrained houses and balance region-wide frequency.
@@ -131,4 +135,16 @@ export function residentialFacade(id){
  if(primary[5]<1.5)return 3; // low croft: offset entry and wide casement
  if(primary[5]>=2.4)return 4; // tall merchant home: stacked windows
  return 5; // mid-height house: asymmetric door/window rhythm
+}
+
+// Roof finish is a print grammar, not a separate structural archetype.
+// Keep the selection independent of random variation and house orientation.
+export function residentialRoofFinish(id){
+ const primary=RESIDENTIAL_SHAPES[id]?.[0]?.[6];
+ if(primary==='flat')return 'terrace';
+ if(id.startsWith('oasis-')&&primary==='round')return 'terrace';
+ if(primary==='round')return 'thatch';
+ if(primary==='shed'||primary==='clerestory')return 'standing-seam';
+ if(primary==='stepped'||primary==='bell'||primary==='hip'||primary==='pyramid')return 'slate';
+ return 'shingle';
 }

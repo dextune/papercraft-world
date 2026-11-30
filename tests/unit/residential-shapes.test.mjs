@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {RESIDENTIAL_SHAPES,REGION_HOUSES,residentialFaces,assignResidentialShapes,residentialFacade} from '../../app/src/assets/buildings/residential-shapes.js';
-test('38 region-specific residential geometries, all finite, nondegenerate and within registered footprint',()=>{
+import {RESIDENTIAL_SHAPES,REGION_HOUSES,residentialFaces,assignResidentialShapes,residentialFacade,residentialRoofFinish} from '../../app/src/assets/buildings/residential-shapes.js';
+test('42 region-specific residential geometries, all finite, nondegenerate and within registered footprint',()=>{
  const signatures=new Set();
  for(const [id,recipe] of Object.entries(RESIDENTIAL_SHAPES)){
    const faces=residentialFaces({w:2,d:2.7},id);
@@ -18,8 +18,8 @@ test('38 region-specific residential geometries, all finite, nondegenerate and w
    const primary=recipe[0];assert(Math.abs(primary[2]+primary[4]/2-.5)<1e-9,id);
    assert(Math.abs(primary[0])<primary[3]/2,id);
  }
- assert.equal(signatures.size,38);
- assert.equal(new Set(Object.values(REGION_HOUSES).flat()).size,38);
+ assert.equal(signatures.size,42);
+ assert.equal(new Set(Object.values(REGION_HOUSES).flat()).size,42);
 });
 test('regional assignment is deterministic, alternates nearest forms and leaves plan intact',()=>{
  const districts=Object.keys(REGION_HOUSES).map(id=>({id,region:id}));
@@ -39,4 +39,13 @@ test('facade grammar follows primary mass, independent of palette',()=>{
  assert.deepEqual(new Set(values),new Set([3,4,5]));
  assert.equal(residentialFacade('forest-a-frame'),3);
  assert.equal(residentialFacade('canal-stepped'),4);
+});
+
+test('roof print grammar follows structural roof, without changing geometry',()=>{
+ assert.equal(residentialRoofFinish('oasis-terrace'),'terrace');
+ assert.equal(residentialRoofFinish('oasis-vault-annex'),'terrace');
+ assert.equal(residentialRoofFinish('fisher-shed'),'standing-seam');
+ assert.equal(residentialRoofFinish('courtyard-ell'),'slate');
+ assert.equal(residentialRoofFinish('thatch-cottage'),'thatch');
+ assert.equal(residentialRoofFinish('forest-a-frame'),'shingle');
 });

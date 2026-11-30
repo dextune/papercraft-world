@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { paperMaterial } from 'papercraft/lib/paperkit-3d.js';
 import { facilityFaces } from './facility-shapes.js';
-import { assignResidentialShapes, residentialFaces, residentialFacade } from './residential-shapes.js';
+import { assignResidentialShapes, residentialFaces, residentialFacade, residentialRoofFinish } from './residential-shapes.js';
 
 const STYLE={
  timber:{wall:'#c9b38e',trim:'#644c37',roof:'#945a39',edge:'#6f533d',accent:'#456a69'},
@@ -28,13 +28,20 @@ function makeAtlas(H){
    const tx=(n%N)*W,ty=Math.floor(n/N)*W,p=STYLE[style]||STYLE.timber,rng=random(n+847);
    g.save();g.translate(tx,ty);g.beginPath();g.rect(0,0,W,W);g.clip();
    const roof=part==='roof',edge=part==='edge',side=part==='side',front=part==='front';
-   g.fillStyle=roof?p.roof:edge?p.edge:p.wall;g.fillRect(0,0,W,W);
+   const finishColors={terrace:'#c6ad82',thatch:'#b9a06b','standing-seam':'#657b7c',slate:'#626f78',shingle:'#936b4c'};
+   g.fillStyle=roof?(finishColors[variant]||p.roof):edge?p.edge:p.wall;g.fillRect(0,0,W,W);
    const shade=g.createLinearGradient(0,0,0,W);shade.addColorStop(0,'rgba(255,250,228,.20)');shade.addColorStop(1,'rgba(49,32,21,.17)');g.fillStyle=shade;g.fillRect(0,0,W,W);
    // Printed fibre, masonry and roof seams are intentionally not photorealistic.
    for(let k=0;k<850;k++){g.fillStyle=rng()<.5?'rgba(255,246,213,.13)':'rgba(46,34,24,.075)';g.fillRect(rng()*W,rng()*W,.4+rng()*2,.5+rng()*1.1);}
    if(roof){
      g.strokeStyle='rgba(63,36,25,.3)';g.lineWidth=1.1;
-     for(let y=8;y<W;y+=12){g.beginPath();g.moveTo(0,y);g.lineTo(W,y+1);g.stroke();for(let x=(y%24?9:0);x<W;x+=16){g.beginPath();g.moveTo(x,y);g.lineTo(x-2,y+12);g.stroke();}}
+     if(variant==='standing-seam'||variant==='thatch'){
+       const step=variant==='thatch'?5:18;for(let x=step;x<W;x+=step){g.beginPath();g.moveTo(x,0);g.lineTo(x+(variant==='thatch'?2:0),W);g.stroke();}
+     }else if(variant==='terrace'){
+       for(let y=16;y<W;y+=32){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();for(let x=16;x<W;x+=32){g.beginPath();g.moveTo(x,y);g.lineTo(x,y+32);g.stroke();}}
+     }else{
+       for(let y=8;y<W;y+=12){g.beginPath();g.moveTo(0,y);g.lineTo(W,y+1);g.stroke();for(let x=(y%24?9:0);x<W;x+=16){g.beginPath();g.moveTo(x,y);g.lineTo(x-2,y+12);g.stroke();}}
+     }
      g.fillStyle='rgba(232,204,157,.4)';g.fillRect(0,0,W,3);g.fillRect(0,W-4,W,4);
    }else if(!edge){
      if(style==='brick'||style==='stone'||style==='sand'){
@@ -100,7 +107,7 @@ function shapeBuilder(atlas,b,residentialId){
    index.push(i,i+1,i+2,i,i+2,i+3);
  }
  const front=atlas.tile(b.style,b.type,'front',b.type==='house'?(residentialId?residentialFacade(residentialId):b.variant):0),side=atlas.tile(b.style,'house','side',b.variant),
-   gable=atlas.tile(b.style,'house','gable',b.variant),roof=atlas.tile(b.style,'roof','roof',b.variant%2),edge=atlas.tile(b.style,'edge','edge');
+   gable=atlas.tile(b.style,'house','gable',b.variant),roof=atlas.tile(b.style,'roof','roof',residentialId?residentialRoofFinish(residentialId):b.variant%2),edge=atlas.tile(b.style,'edge','edge');
  const facility=residentialId?residentialFaces(b,residentialId):facilityFaces(b);
  if(facility){
    const mats={front,side,gable,roof,edge};
