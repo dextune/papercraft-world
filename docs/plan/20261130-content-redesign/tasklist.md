@@ -20,3 +20,5 @@
 - R1 follow-up: [iteration 04](../../qa/20261130-content-redesign/iteration-04.md) prioritizes housing diversity: 34 recipe candidates across eight regions; nearest assigned same-type pairs 0/185 on prior plan. Continue candidate b9313c9e25c846c9b02d067194b0316b7f087789 (branch content-redesign-r4). Full hard gates and independent visual scoring remain open.
 
 - R1 legacy follow-up: [iteration 05](../../qa/20261130-content-redesign/iteration-05.md), independent port-roof candidate 62c0ed408f154070c5941daba7b26166ac52ff7a. Five actual roof types across 16 legacy homes; facade/mass repetition still visible. No main world-code promotion; preserve r4 candidate separately.
+
+- R1 legacy follow-up: [iteration 06](../../qa/20261130-content-redesign/iteration-06.md), candidate 73030acbd0a45247aca2dd6518b2bba45fa8b774 on content-redesign-r6. Six assigned port residence mass/facade recipes, 0/16 nearest repetition. Hard gates remain pending, no main world-code promotion. Prioritize card draw reduction and wider legacy coverage.

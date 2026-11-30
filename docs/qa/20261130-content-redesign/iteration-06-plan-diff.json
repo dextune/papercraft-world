@@ -1,0 +1,42 @@
+[
+  {
+    "path": "/plan/after/counts/free",
+    "base": 3628,
+    "candidate": 3633
+  },
+  {
+    "path": "/plan/after/counts/legacy",
+    "base": 5596,
+    "candidate": 5591
+  },
+  {
+    "path": "/plan/after/occupiedArea",
+    "base": 9565,
+    "candidate": 9560
+  },
+  {
+    "path": "/plan/after/provisionalCoverage",
+    "base": 0.683995995423341,
+    "candidate": 0.6836384439359268
+  },
+  {
+    "path": "/plan/before/counts/free",
+    "base": 7907,
+    "candidate": 7912
+  },
+  {
+    "path": "/plan/before/counts/legacy",
+    "base": 5596,
+    "candidate": 5591
+  },
+  {
+    "path": "/plan/before/occupiedArea",
+    "base": 5881,
+    "candidate": 5876
+  },
+  {
+    "path": "/plan/before/provisionalCoverage",
+    "base": 0.4205520594965675,
+    "candidate": 0.4201945080091533
+  }
+]
