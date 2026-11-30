@@ -1,0 +1,89 @@
+{
+  "base": "ca13797602a905f93fa28ccd5881843707ac5dc9",
+  "candidate": "12dcf6920ac3b460cd88149b758ddd61abeacd81",
+  "maskCells": 47600,
+  "maskSha256": [
+    "4f9304e8364076d5fa2b3c9a73b04b6d29e206f75b8a91f0f824d5be3432bed9",
+    "4f9304e8364076d5fa2b3c9a73b04b6d29e206f75b8a91f0f824d5be3432bed9"
+  ],
+  "maskEqual": true,
+  "planEqual": true,
+  "planSha256": [
+    "269d5496ef1abe5a1f29697d25092f14c2228e8cb2e6c0bb01a385b5a943f089",
+    "269d5496ef1abe5a1f29697d25092f14c2228e8cb2e6c0bb01a385b5a943f089"
+  ],
+  "samplesPerShot": 12,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "shots": {
+    "overview": {
+      "base": {
+        "p50": 105.2,
+        "p95": 160.7,
+        "draws": 8528,
+        "triangles": 1651795
+      },
+      "candidate": {
+        "p50": 106.7,
+        "p95": 137.9,
+        "draws": 8359,
+        "triangles": 1659169
+      }
+    },
+    "heartland": {
+      "base": {
+        "p50": 29.4,
+        "p95": 87.8,
+        "draws": 2490,
+        "triangles": 676937
+      },
+      "candidate": {
+        "p50": 37.35,
+        "p95": 54.9,
+        "draws": 2142,
+        "triangles": 679899
+      }
+    },
+    "west": {
+      "base": {
+        "p50": 22.35,
+        "p95": 46.4,
+        "draws": 852,
+        "triangles": 456850
+      },
+      "candidate": {
+        "p50": 30.75,
+        "p95": 58.3,
+        "draws": 824,
+        "triangles": 457862
+      }
+    },
+    "port-homes": {
+      "base": {
+        "p50": 25.25,
+        "p95": 31.3,
+        "draws": 1995,
+        "triangles": 535424
+      },
+      "candidate": {
+        "p50": 32.35,
+        "p95": 52.2,
+        "draws": 1686,
+        "triangles": 539030
+      }
+    },
+    "volcano": {
+      "base": {
+        "p50": 22.25,
+        "p95": 38.5,
+        "draws": 923,
+        "triangles": 323505
+      },
+      "candidate": {
+        "p50": 31.0,
+        "p95": 56.7,
+        "draws": 872,
+        "triangles": 325219
+      }
+    }
+  }
+}
