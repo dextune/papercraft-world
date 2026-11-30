@@ -1,0 +1,245 @@
+{
+  "baseline": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "groups": {
+      "meshes": 3263,
+      "opaqueGroupDraws": 11232,
+      "allGroups": 11244,
+      "multiMeshes": 2823,
+      "maxGroups": 1164,
+      "casters": 1296
+    },
+    "build": {
+      "buildMs": 12451,
+      "prints": 1486,
+      "printMs": 4951,
+      "mpx": 8.8,
+      "top": []
+    },
+    "perf": null,
+    "samples": {
+      "overview": [
+        {
+          "ms": 70.7000002861023,
+          "submitMs": 70.7000002861023,
+          "draws": 11667,
+          "triangles": 1666370,
+          "passes": 3
+        },
+        {
+          "ms": 85.90000009536743,
+          "submitMs": 85.90000009536743,
+          "draws": 11663,
+          "triangles": 1666362,
+          "passes": 3
+        },
+        {
+          "ms": 101.09999990463257,
+          "submitMs": 100.2999997138977,
+          "draws": 11663,
+          "triangles": 1666362,
+          "passes": 3
+        }
+      ],
+      "port": [
+        {
+          "ms": 34.10000038146973,
+          "submitMs": 34.10000038146973,
+          "draws": 6298,
+          "triangles": 1038896,
+          "passes": 3
+        },
+        {
+          "ms": 61.799999713897705,
+          "submitMs": 61.69999980926514,
+          "draws": 6561,
+          "triangles": 1040548,
+          "passes": 3
+        },
+        {
+          "ms": 53.59999990463257,
+          "submitMs": 51,
+          "draws": 6561,
+          "triangles": 1040548,
+          "passes": 3
+        }
+      ]
+    },
+    "errors": [],
+    "failed": [],
+    "warnings": [
+      "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently",
+      "papercraft fromDrawing (2.9 x 2.42): 2 separate parts; 7 % of the filled area was dropped, the largest part kept (overlap the parts, or cut them as separate cards)",
+      "papercraft fromDrawing (2.9 x 2.42): 2 separate parts; 7 % of the filled area was dropped, the largest part kept (overlap the parts, or cut them as separate cards)",
+      "papercraft: the build took 12.5 s, 1486 prints 5.0 s (8.8 Mpx). Slowest: finish folk.js:100 2x 991 ms; cardM card-cache.js:9 464x 887 ms; buildDesertZone desert.js:72 48x 347 ms; buildArcticZone arctic.js:202 32x 229 ms. __papercraft.printStats(); trims: references/three-js.md section 9"
+    ],
+    "world": {
+      "houses": 185,
+      "facilities": 70,
+      "residents": 555,
+      "farms": 50,
+      "buildings": 255,
+      "coverage": 0.6753432494279176
+    }
+  },
+  "final": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "groups": {
+      "meshes": 3263,
+      "opaqueGroupDraws": 8454,
+      "allGroups": 8466,
+      "multiMeshes": 2823,
+      "maxGroups": 9,
+      "casters": 1296
+    },
+    "build": {
+      "buildMs": 13504,
+      "prints": 1486,
+      "printMs": 5292,
+      "mpx": 8.8,
+      "top": []
+    },
+    "perf": {
+      "geometries": 30,
+      "groupsBefore": 2781,
+      "groupsAfter": 105,
+      "meshGroupsSaved": 2778,
+      "meadow": {
+        "tuftsBefore": 850,
+        "tuftsDrawn": 514,
+        "flowersBefore": 330,
+        "flowersDrawn": 193,
+        "perFrameMatrixWrites": 0
+      }
+    },
+    "samples": {
+      "overview": [
+        {
+          "ms": 66.80000019073486,
+          "submitMs": 66.80000019073486,
+          "draws": 8495,
+          "triangles": 1652654,
+          "passes": 2
+        },
+        {
+          "ms": 80.89999961853027,
+          "submitMs": 80.89999961853027,
+          "draws": 8491,
+          "triangles": 1652646,
+          "passes": 2
+        },
+        {
+          "ms": 88.5,
+          "submitMs": 88.5,
+          "draws": 8491,
+          "triangles": 1652646,
+          "passes": 2
+        }
+      ],
+      "port": [
+        {
+          "ms": 31.200000286102295,
+          "submitMs": 31.200000286102295,
+          "draws": 3291,
+          "triangles": 1025180,
+          "passes": 2
+        },
+        {
+          "ms": 54.5,
+          "submitMs": 54.5,
+          "draws": 3554,
+          "triangles": 1026832,
+          "passes": 2
+        },
+        {
+          "ms": 43.19999980926514,
+          "submitMs": 43,
+          "draws": 3554,
+          "triangles": 1026832,
+          "passes": 2
+        }
+      ]
+    },
+    "errors": [],
+    "failed": [],
+    "warnings": [
+      "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently",
+      "papercraft fromDrawing (2.9 x 2.42): 2 separate parts; 7 % of the filled area was dropped, the largest part kept (overlap the parts, or cut them as separate cards)",
+      "papercraft fromDrawing (2.9 x 2.42): 2 separate parts; 7 % of the filled area was dropped, the largest part kept (overlap the parts, or cut them as separate cards)",
+      "papercraft: the build took 13.5 s, 1486 prints 5.3 s (8.8 Mpx). Slowest: finish folk.js:100 2x 1355 ms; cardM card-cache.js:9 464x 867 ms; buildDesertZone desert.js:72 48x 344 ms; buildArcticZone arctic.js:202 32x 229 ms. __papercraft.printStats(); trims: references/three-js.md section 9"
+    ],
+    "world": {
+      "houses": 185,
+      "facilities": 70,
+      "residents": 555,
+      "farms": 50,
+      "buildings": 255,
+      "coverage": 0.6753432494279176
+    }
+  },
+  "imageDifference": {
+    "overview": {
+      "meanAbsoluteRGBError": 0.005722093621399177
+    },
+    "port": {
+      "meanAbsoluteRGBError": 0.012948173868312757
+    }
+  },
+  "live": {
+    "auto": {
+      "mode": "auto",
+      "frameScale": 0.84,
+      "pixelRatio": 0.84,
+      "width": 806,
+      "height": 453,
+      "shadowMapAutoUpdate": false,
+      "shadowUpdates": 6,
+      "rafFrames": 12,
+      "rafIntervals": [
+        -551.1999997138992,
+        566.6000000000022,
+        66.59999999999854,
+        33.400000000001455,
+        33.29999999999927,
+        66.70000000000073,
+        50.099999999998545,
+        33.20000000000073,
+        33.400000000001455,
+        49.89999999999782,
+        33.400000000001455,
+        33.39999999999782
+      ],
+      "msaa": 4,
+      "errors": [],
+      "failed": []
+    },
+    "fast": {
+      "mode": "fast",
+      "frameScale": 0.75,
+      "pixelRatio": 0.75,
+      "width": 720,
+      "height": 405,
+      "shadowMapAutoUpdate": false,
+      "shadowUpdates": 6,
+      "rafFrames": 12,
+      "rafIntervals": [
+        -566.0000000953678,
+        599.8999999999996,
+        66.70000000000073,
+        50.099999999998545,
+        33.30000000000291,
+        50,
+        33.29999999999927,
+        33.29999999999927,
+        33.400000000001455,
+        33.29999999999927,
+        33.29999999999927,
+        33.29999999999927
+      ],
+      "msaa": 2,
+      "errors": [],
+      "failed": []
+    }
+  },
+  "livePlanIdentical": true
+}

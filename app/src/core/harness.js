@@ -15,6 +15,7 @@
 import * as THREE from 'three';
 import * as P2 from 'papercraft/lib/paperkit-2d.js';
 import { paperTextures, paperMaterial, makeCard, crossCard, WalkField, fitShadow, hinge, paperLights, enableSoftShadows, PaperPost, PAPER_LIGHT, setPrintScale, cardClips } from 'papercraft/lib/paperkit-3d.js';
+import { createFrameBudget } from '../shared/rendering/frame-budget.js';
 import { PaperSound, FLAP, hashSeed, renderOffline, encodeWav16 } from 'papercraft/lib/paper-sound.js';
 import { windSway } from 'papercraft/lib/paper-motion.js';
 
@@ -111,6 +112,8 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
   });
   const Q = new URLSearchParams(location.search);
   const flags = { TEST: Q.has('test'), MOOD: Q.get('mood') || mood || 'day', WALK: Q.has('walk') || (play && !Q.has('still') && !Q.has('test')), DIAG: Q.get('diag') };
+  flags.FULL_RENDER = flags.TEST || Q.has('capture') || Q.get('quality') === 'full';
+  flags.FAST_RENDER = !flags.FULL_RENDER && Q.get('quality') === 'fast';
   flags.ROAM = flags.WALK || roam || Q.has('roam');    // the camera can go anywhere: every row prints at full quality
   if (Q.has('capture')) document.getElementById('hint')?.remove();
 
@@ -132,6 +135,9 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
   const SS = Math.max(1, Number(Q.get('ss')) || 1);
   const pair = (s, re) => { const m = re.exec(String(s ?? '')); return m ? [Number(m[1]), Number(m[2])] : null; };
   const SIZE = pair(Q.get('size'), /^(\d+)x(\d+)$/i) || size;
+  const autoResolution = !flags.FULL_RENDER && !flags.FAST_RENDER && !SIZE && SS === 1;
+  const frameBudget = createFrameBudget();
+  let renderScale = flags.FAST_RENDER && !SIZE && SS === 1 ? .75 : 1;
   const ASPECT = (() => { const p = pair(Q.get('aspect') ?? aspect, /^([\d.]+)\s*[:x/]\s*([\d.]+)$/i); return p ? p[0] / p[1] : typeof aspect === 'number' ? aspect : null; })();
   function frameBox() {   // drawing size (CSS px; times pr = device px), its size on screen (cw x ch) and pixel ratio
     if (SIZE) { const k = Math.min(1, innerWidth / SIZE[0], innerHeight / SIZE[1]); return { w: SIZE[0], h: SIZE[1], cw: SIZE[0] * k, ch: SIZE[1] * k, pr: SS }; }
@@ -495,11 +501,17 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
       fillDir: [0.45, 0.5, 1.0], sky: '#fff0da', ground: '#b39a78', skyIntensity: 0.42, shadowExtent: 50, distance: 100, mapSize: 4096, leak: '#a0602c', softness: 0.26, maxPenumbra: 1.4, ...light };
     // key from the side, ~55 deg off the camera axis and ~45 deg up: faces stay lit, shadows fall sideways where the
     // camera sees them (a key from behind the camera hides every shadow)
+    if(flags.FAST_RENDER)L.mapSize=Math.min(L.mapSize,2048);
     const lights = paperLights(scene, L);
+    let shadowDirty = true, lastShadowTime = -Infinity;
+    if (!flags.FULL_RENDER) renderer.shadowMap.autoUpdate = false;
+    // Camera/mood changes invalidate the cached shadow map immediately.
+    const fitViewShadow = (ls, at) => { fitShadow(ls, at); shadowDirty = true; };
     PAPER_LIGHT.leak.value.set(L.leak);      // the world's shadow colour (light.leak), more saturated than the ground, never grey (default: a warm ground's day amber; other light: assets/lights.json)
-    enableSoftShadows(lights.key, { softness: L.softness, maxPenumbra: L.maxPenumbra });
+    enableSoftShadows(lights.key, { softness: L.softness, maxPenumbra: L.maxPenumbra, ...(flags.FAST_RENDER?{blockerSamples:8,filterSamples:12}:{}) });
     const post = new PaperPost(renderer, scene, camera, { haze: '#d8bf8e', hazeStart: 34, hazeEnd: 95, hazeAmount: 0.3, focusBand: 0.3, ramp: 0.3, maxBlur: 18,
       tint: [1.03, 0.985, 0.98], saturation: 0.96, greenDesat: 0.3, exposure: 0.82, contrast: 1.18, vignette: 0.03, ...lens });
+    if(flags.FAST_RENDER)post.rtScene.samples=2;
     // Moods, and light that changes over time. H.mixMood(a, b = a, k = 0) applies mood a blended k (0..1) of the way to
     // mood b: names in `moods`, 'day' (the light this world was built with) or mood objects { key, ki, dir, fill, fi,
     // sky, skyG, si, leak, wrap, glow, lamp, post: { ...lens and grade keys } }; a key a mood leaves out takes the day
@@ -519,7 +531,7 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
     };
     let glowSet = null, glowN = -1, glowNow = null, moodMixed = false;
     function mixMood(a, b = a, k = 0) {
-      moodMixed = true;
+      moodMixed = true; shadowDirty = true;
       const A = moodOf(a), B = moodOf(b), lerp = THREE.MathUtils.lerp; k = THREE.MathUtils.clamp(+k || 0, 0, 1);
       mixCol(lights.key.color, A.key, B.key, k); lights.key.intensity = lerp(A.ki, B.ki, k);
       mixCol(lights.fill.color, A.fill, B.fill, k); lights.fill.intensity = lerp(A.fi, B.fi, k);
@@ -585,6 +597,7 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
       h.set(open ? 1 : 0, delay);
     };
     function setOpen(open) {
+      shadowDirty = true;
       up = open;
       const maxOrder = hinges.length ? Math.max(...hinges.map((h) => h.order)) : 0;
       for (const h of hinges) {
@@ -796,12 +809,13 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
       sync(); pose(dt);
       if (!moved || looking) return;                          // the authored overview until he first moves; a look() frame holds
       camFollow(dt); updateAssist(dt);
-      if (target.distanceTo(shadowAt) > 2) { shadowAt.copy(target); fitShadow(lights, shadowAt); } // keep the shadow map on the view
+      if (target.distanceTo(shadowAt) > 2) { shadowAt.copy(target); fitViewShadow(lights, shadowAt); } // keep the shadow map on the view
     }
-    const camCtx = { camera, target, post, lights, fitShadow, view, frame, shadowAt, setFocus: (x, y, z) => post.focus.set(x, y, z) };
+    const camCtx = { camera, target, post, lights, fitShadow: fitViewShadow, view, frame, shadowAt, setFocus: (x, y, z) => post.focus.set(x, y, z) };
     function step(dt) {
       time += dt;
       for (const h of hinges) {
+        if (h.spring.atRest === true && !h.pending && !h.swayAmp && !h.sway) continue;
         h.update(dt);
         h.sway = h.swayAmp ? windSway(time, h.x, h.z, { amp: 1.6 * h.swayAmp, heroHeight }) : 0; // about the fold line
       }
@@ -828,6 +842,11 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
     let focusAt = null;            // look() focuses the lens on a point; otherwise it follows the hero or target
     let focusBlend = 1; const focusFrom = new THREE.Vector3(), _fg = new THREE.Vector3();
     function render() {
+      // During a manual capture always render the current pose. Live mode
+      // reuses the last shadow map between updates; camera cuts force refresh.
+      if (!flags.FULL_RENDER && (shadowDirty || !auto || time < lastShadowTime || time - lastShadowTime >= 1 / 15)) {
+        renderer.shadowMap.needsUpdate = true; shadowDirty = false; lastShadowTime = time;
+      }
       const kd = view.dist / 66;
       if (focusAt) post.focus.copy(focusAt);
       else if (!H.cameraController) {
@@ -857,7 +876,7 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
     // the subject, the follow offset, and the lens's blur band
     function resize() {
       const b = frameBox(), el = renderer.domElement;
-      renderer.setPixelRatio(b.pr);
+      renderer.setPixelRatio(b.pr*renderScale);
       renderer.setSize(b.w, b.h, false);
       Object.assign(el.style, { position: 'absolute', width: b.cw + 'px', height: b.ch + 'px', left: (innerWidth - b.cw) / 2 + 'px', top: (innerHeight - b.ch) / 2 + 'px' });
       const L = lensFor(b.w / b.h), shape = Math.abs(L.aspect - LENS.aspect) > 1e-3;
@@ -865,7 +884,7 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
       [FO[0], FO[1]] = followFor(L);
       if (shape) { TARGET0.copy(aimed(L)); if (!moved && !looking) { target.copy(TARGET0); placeCamera(view.yaw, view.pitch); } }
       post.setSize(b.w, b.h); post.bandScale = 1 / L.tall; post.magnify = L.mag;
-      Object.assign(frame, { w: b.w, h: b.h, aspect: L.aspect, fovY: L.fovY, wide: L.wide, tall: L.tall, lat: L.lat, mag: L.mag });
+      Object.assign(frame, { w: b.w, h: b.h, renderScale, aspect: L.aspect, fovY: L.fovY, wide: L.wide, tall: L.tall, lat: L.lat, mag: L.mag });
       drawSafe(b);
     }
     addEventListener('resize', resize);
@@ -885,8 +904,22 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
       camera.updateMatrixWorld();
     }
     let last = performance.now(), auto = true;
-    renderer.setAnimationLoop((now) => { if (!auto) return; step(Math.min(0.05, Math.max(0, (now - last) / 1000))); last = now; render(); }); // dt clamped to [0, 50 ms]
+    addEventListener('visibilitychange',()=>{last=performance.now();frameBudget.reset();});
+    renderer.setAnimationLoop((now) => {
+      if(!auto||document.hidden)return;
+      const elapsed=Math.max(0,now-last);last=now;
+      if(autoResolution){
+        const next=frameBudget.observe(elapsed);
+        if(next!==null){
+          renderScale=next;const b=frameBox();
+          renderer.setPixelRatio(b.pr*renderScale);renderer.setSize(b.w,b.h,false);
+          post.setSize(b.w,b.h);frame.renderScale=renderScale;
+        }
+      }
+      step(Math.min(.05,elapsed/1000));render();
+    }); // simulation dt remains clamped to the existing 50 ms contract
     function restart() { // a full reset: hinges flat, the hero back at his start, the camera on its first view
+      shadowDirty = true; lastShadowTime = -Infinity;
       time = 0; flapEvents.length = 0; for (const h of hinges) h.reset(0);
       for (const c of H.cues) c.done = false;
       if (moodMixed) { mixMood(MOOD0); moodMixed = false; }   // a film that changed the light starts again in its first light
@@ -895,7 +928,7 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
       }
       moved = false; looking = false; view.dist = DIST0; assistOff();
       for (const fn of H.restartHooks) fn();             // seeded extras (paper-life) replay from t = 0 too
-      target.copy(TARGET0); zoneLive = false; tVel.set(0, 0, 0); keys.clear(); focusAt = null; focusBlend = 1; if (shadowAt.distanceTo(TARGET0) > 0.01) { shadowAt.copy(TARGET0); fitShadow(lights, shadowAt); }
+      target.copy(TARGET0); zoneLive = false; tVel.set(0, 0, 0); keys.clear(); focusAt = null; focusBlend = 1; if (shadowAt.distanceTo(TARGET0) > 0.01) { shadowAt.copy(TARGET0); fitViewShadow(lights, shadowAt); }
       if (autoOpen) setOpen(true);
       if (H.cameraController) { post.focus.copy(target); H.cameraController(0, 0, camCtx); camera.updateMatrixWorld(); }
     }
@@ -917,7 +950,7 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
     function look(x, z, dist = 30, y = null) {
       const s = walk.surface(x, z); y ??= (s && s.y < 10 ? s.y : 0) + 1.5;   // a wall's placeholder height is not a floor
       view.dist = dist; target.set(x, y, z); focusAt = new THREE.Vector3(x, y, z); looking = true; assistOff();
-      placeCamera(view.yaw, view.pitch); camera.updateMatrixWorld(); shadowAt.copy(target); fitShadow(lights, shadowAt);
+      placeCamera(view.yaw, view.pitch); camera.updateMatrixWorld(); shadowAt.copy(target); fitViewShadow(lights, shadowAt);
     }
     /** The walk field as text, far rows (z0) first: '#' blocked (water, a solid), '.' the page, 1-9 the height of a
      *  deck, '^' a wall (a surface set too high to step on), 'H' the hero. Print it to find an invisible blocker. */
@@ -961,7 +994,7 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
     // capture hook: restart() folds everything flat and replays from t = 0, so step(0.8) is a true mid-rise frame;
     // step(sec) advances a fixed clock (stops the real-time loop) and renders
     window.__papercraft = { step(sec, fps = 60) { auto = false; const n = Math.max(1, Math.round(sec * fps)); for (let i = 0; i < n; i++) step(sec / n); render(); return time; }, restart,
-      resume() { last = performance.now(); auto = true; }, toggle: () => setOpen(!up), setOpen, post, scene, camera, pieces: hinges.length, walk, view, target, heroPos,
+      resume() { last = performance.now(); frameBudget.reset(); auto = true; }, toggle: () => setOpen(!up), setOpen, post, scene, camera, pieces: hinges.length, walk, view, target, heroPos,
       get time() { return time; },
       get flapEvents() { return flapEvents; },
       /** Offline audio render for capture.py --audio: synthesises recorded paper flaps + optional H.setMusicRenderer() score into base64 16-bit WAVs. */

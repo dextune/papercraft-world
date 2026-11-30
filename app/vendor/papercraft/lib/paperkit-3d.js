@@ -1300,7 +1300,8 @@ export class PaperPost {
   }
   setSize(w, h) {
     const pr = this.renderer.getPixelRatio(), W = Math.max(2, Math.round(w * pr)), H = Math.max(2, Math.round(h * pr));
-    this.rtScene.setSize(W, H); this.rtDof.setSize(W, H);
+    this.rtScene.setSize(W, H);
+    if (this.o.maxBlur !== 0) this.rtDof.setSize(W, H);
     this.dof.uniforms.uRes.value.set(W, H);
     this.H = H; this.S = Math.min(W, H);   // the short side: a 9:16 frame blurs like a 16:9 one of the same width
     // a big frame blurs over more pixels: more taps keep the blur smooth (recompiles once per size class)
@@ -1331,9 +1332,18 @@ export class PaperPost {
     renderer.setRenderTarget(this.rtScene);
     renderer.render(scene, camera);
     if (this.view === 1) { this.quad.material = this.debug; renderer.setRenderTarget(null); renderer.render(this.quad, this.quadCam); return; }
-    this.quad.material = this.dof;
-    renderer.setRenderTarget(this.rtDof);
-    renderer.render(this.quad, this.quadCam);
+    if (o.maxBlur === 0) {
+      // DoF shader returns the unmodified scene pixel when radius is zero.
+      // Feed the scene texture directly to grading instead of a fullscreen copy.
+      g.tColor.value = this.rtScene.texture;
+    } else {
+      if (this.rtDof.width !== this.rtScene.width || this.rtDof.height !== this.rtScene.height)
+        this.rtDof.setSize(this.rtScene.width, this.rtScene.height);
+      this.quad.material = this.dof;
+      renderer.setRenderTarget(this.rtDof);
+      renderer.render(this.quad, this.quadCam);
+      g.tColor.value = this.rtDof.texture;
+    }
     this.quad.material = this.grade;
     renderer.setRenderTarget(null);
     renderer.render(this.quad, this.quadCam);

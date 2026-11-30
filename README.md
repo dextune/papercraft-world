@@ -51,7 +51,9 @@ Any static server works. No build step, no install — three.js loads from a CDN
 | `?roam` | full-resolution prints everywhere (heavier) |
 | `?size=1080x1920` | render exactly that frame, scaled to fit |
 | `?aspect=9:16` | a vertical frame in the window |
-| `?capture` | hide the UI hint |
+| `?capture` | hide the UI hint, lock full render quality |
+| `?quality=fast` | lower GPU load: 75% preview scale, 2048px shadows, 2× MSAA |
+| `?quality=full` | lock original full-resolution preview and per-frame shadows |
 | `?legacy` | disable new Living World settlements for comparison |
 
 ## Project layout
@@ -81,7 +83,10 @@ The static publishing directory is `app/`. No build step is required. Runtime mo
 
 ## Performance notes
 
-- Pieces batch into merged/instanced meshes per print (one draw call per material family).
+- Opaque indexed material groups are compacted per geometry; zero-radius blur skips its full-screen pass.
+- Live preview automatically scales internal resolution under sustained load (65–100%); fixed-size, supersampled and capture modes are protected. Shadow refresh is capped at 15 simulation Hz during live preview, with immediate invalidation on camera cuts and lighting changes.
+- Meadow instances are compacted once against occupied land, and GPU wind uses a single clock uniform instead of per-frame instance-matrix uploads.
+- [Render optimization measurements](docs/qa/20261130-render-optimization/readme.md).
 - Shadow casting is budgeted (large casters only); prints are resolution-scaled by viewing distance.
 - ~26 fps in a GPU-constrained capture environment; substantially faster on a real GPU.
 

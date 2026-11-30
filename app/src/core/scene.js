@@ -1,6 +1,7 @@
 // scene.js — 종이 세계 항해, the wide world: every chapter of the voyage visible in one continuous paper
 // sea-and-continent. A slow camera tour circles the whole map; folk walk the towns, decks and caravan routes.
 import * as THREE from 'three';
+import { compactDrawGroups } from '../shared/rendering/compact-draw-groups.js';
 import { createHarness } from './harness.js';
 import { createLife } from 'papercraft/lib/paper-life.js';
 import { polarCameraPos, checkContinuity } from 'papercraft/lib/paper-motion.js';
@@ -129,6 +130,8 @@ const zones = [
 const living = new URLSearchParams(location.search).has('legacy') ? null : buildLivingWorld(H,folk,groundSheet,{ignored});
 ctx.livingOccupancy=living?.occupied;
 folk.finish();
+const renderOptimization = compactDrawGroups(H.scene);
+for(const z of zones)if(z.finalize){const stats=z.finalize();if(stats)renderOptimization.meadow=stats;}
 
 // perf: small loose meshes never cast readable shadows at tour distance but cost a full extra draw each —
 // keep shadows on buildings, trees and big pieces (bounding radius >= 1.2) and on instanced batches.
@@ -251,4 +254,4 @@ H.onRestart(() => {
 });
 if (!flags.TEST) H.cue(0.1, () => H.setOpen(true));
 H.start();
-window.__world = { ZONES, camAt, DURATION, living: living?.stats, livingPlan: living?.plan };
+window.__world = { ZONES, camAt, DURATION, living: living?.stats, livingPlan: living?.plan, renderOptimization };

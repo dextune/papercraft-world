@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import * as P2 from 'papercraft/lib/paperkit-2d.js';
 import { ROADS, ROADS_EXT } from '../../map.js';
 import { landBlocked } from '../../terrain.js';
+import { installInstanceWind } from '../../../shared/rendering/instance-wind.js';
 
 const PI = Math.PI, TAU = PI * 2;
 
@@ -81,6 +82,7 @@ export function buildMeadowZone(H, rect, folk, ctx) {
   const tuftPrint = H.printed(TUFT_PTS, paintGrassTuft, { res: 1, cross: true });
   const tuftMat = Array.isArray(tuftPrint) ? tuftPrint[0] : tuftPrint;
   tuftMat.side = THREE.DoubleSide;
+  const windTime = installInstanceWind(tuftMat);
   const tuftGeo = new THREE.ShapeGeometry(new THREE.Shape(TUFT_PTS.map(([x, y]) => new THREE.Vector2(x, y))), 1);
   {
     const pos = tuftGeo.getAttribute('position'), uv = tuftGeo.getAttribute('uv');
@@ -162,35 +164,36 @@ export function buildMeadowZone(H, rect, folk, ctx) {
 
   const _m = new THREE.Matrix4(), _p = new THREE.Vector3(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _e = new THREE.Euler();
 
-  // static flowers written once
-  for (let i = 0; i < flowers.length; i++) {
-    const f = flowers[i];
-    _p.set(f.x, 0.02, f.z); _e.set(0, f.yaw, 0); _q.setFromEuler(_e); _s.set(f.sc, f.sc, f.sc);
-    _m.compose(_p, _q, _s);
-    flMesh.setMatrixAt(i, _m);
+  // World generation may reserve land after this zone is built. Finalize once,
+  // compact the actual draw count, and bake all non-animated instance transforms.
+  let finalized=false,meadowStats=null;
+  function finalize(){
+    if(finalized)return meadowStats;
+    finalized=true;
+    const activeTufts=tufts.filter(t=>!ctx.livingOccupancy?.(t.x,t.z));
+    const activeFlowers=flowers.filter(f=>!ctx.livingOccupancy?.(f.x,f.z));
+    const phases=new Float32Array(tufts.length);
+    for(let i=0;i<activeTufts.length;i++){
+      const t=activeTufts[i];
+      _p.set(t.x,.02,t.z);_e.set(0,t.yaw,0);_q.setFromEuler(_e);_s.setScalar(t.sc);
+      _m.compose(_p,_q,_s);tuftMesh.setMatrixAt(i,_m);
+      phases[i]=t.x*.09+t.z*.05+t.ph;
+    }
+    tuftCross.setAttribute('aWindPhase',new THREE.InstancedBufferAttribute(phases,1));
+    tuftMesh.count=activeTufts.length;tuftMesh.instanceMatrix.needsUpdate=true;
+    tuftMesh.computeBoundingSphere();tuftMesh.boundingSphere.radius+=.4;tuftMesh.frustumCulled=true;
+    for(let i=0;i<activeFlowers.length;i++){
+      const f=activeFlowers[i];
+      _p.set(f.x,.02,f.z);_e.set(0,f.yaw,0);_q.setFromEuler(_e);_s.setScalar(f.sc);
+      _m.compose(_p,_q,_s);flMesh.setMatrixAt(i,_m);
+    }
+    flMesh.count=activeFlowers.length;flMesh.instanceMatrix.needsUpdate=true;
+    flMesh.computeBoundingSphere();flMesh.frustumCulled=true;
+    return meadowStats={tuftsBefore:tufts.length,tuftsDrawn:activeTufts.length,flowersBefore:flowers.length,flowersDrawn:activeFlowers.length,perFrameMatrixWrites:0};
   }
-  flMesh.instanceMatrix.needsUpdate = true;
-
-  function update(dt, t) {
-    if(ctx.livingOccupancy && !flMesh.userData.livingMasked){
-      for(let i=0;i<flowers.length;i++){const f=flowers[i];if(ctx.livingOccupancy(f.x,f.z)){
-        _m.makeScale(0,0,0);flMesh.setMatrixAt(i,_m);
-      }}flMesh.instanceMatrix.needsUpdate=true;flMesh.userData.livingMasked=true;
-    }
-    // grass sway: cheap wind — a lean rotation rippling across the map in bands
-    for (let i = 0; i < tufts.length; i++) {
-      const tu = tufts[i];
-      if(ctx.livingOccupancy?.(tu.x,tu.z)){_m.makeScale(0,0,0);tuftMesh.setMatrixAt(i,_m);continue;}
-      const wind = Math.sin(t * 1.1 + tu.x * 0.09 + tu.z * 0.05 + tu.ph) * 0.16;
-      _p.set(tu.x, 0.02, tu.z);
-      _e.set(0, tu.yaw, wind);
-      _q.setFromEuler(_e);
-      _s.set(tu.sc, tu.sc, tu.sc);
-      _m.compose(_p, _q, _s);
-      tuftMesh.setMatrixAt(i, _m);
-    }
-    tuftMesh.instanceMatrix.needsUpdate = true;
-
+  function update(dt,t){
+    if(!finalized)finalize();
+    windTime.value=t;
     for (const b of butterflies) {
       const a = t * b.spd + b.ph;
       b.g.position.set(b.cx + Math.cos(a) * b.r, b.h + Math.sin(t * 1.7 + b.ph) * 0.35, b.cz + Math.sin(a) * b.r * 0.8);
@@ -201,5 +204,5 @@ export function buildMeadowZone(H, rect, folk, ctx) {
     }
   }
 
-  return { update, pieces };
+  return { update, pieces, finalize };
 }
