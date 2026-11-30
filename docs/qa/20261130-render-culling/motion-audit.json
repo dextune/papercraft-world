@@ -1,0 +1,273 @@
+{
+  "identicalPlan": true,
+  "shots": [
+    {
+      "shot": "overview",
+      "time": 7.999999999999988,
+      "baselineActorMatrices": 253,
+      "visibleActorMatrices": 253,
+      "matchedActorMatrices": 242,
+      "maxMatrixError": 0,
+      "baselineInvalidBatches": [
+        "birds:seabird:5"
+      ],
+      "motion": {
+        "animals": 174,
+        "birds": 79,
+        "animalWrites": 174,
+        "birdWrites": 79,
+        "externalAnimals": 1,
+        "batches": 39,
+        "activeBatches": 39
+      },
+      "surf": {
+        "instances": 379,
+        "writes": 379,
+        "chunks": 18,
+        "activeChunks": 18
+      },
+      "firs": {
+        "instances": 158,
+        "writes": 158
+      },
+      "population": {
+        "legacy": 299,
+        "residents": 555,
+        "chunks": 14,
+        "activeChunks": 14,
+        "updatedResidents": 555,
+        "skippedResidents": 0
+      }
+    },
+    {
+      "shot": "port",
+      "time": 8.499999999999986,
+      "baselineActorMatrices": 253,
+      "visibleActorMatrices": 186,
+      "matchedActorMatrices": 175,
+      "maxMatrixError": 0,
+      "baselineInvalidBatches": [
+        "birds:seabird:5"
+      ],
+      "motion": {
+        "animals": 174,
+        "birds": 79,
+        "animalWrites": 140,
+        "birdWrites": 46,
+        "externalAnimals": 1,
+        "batches": 39,
+        "activeBatches": 24
+      },
+      "surf": {
+        "instances": 379,
+        "writes": 154,
+        "chunks": 18,
+        "activeChunks": 5
+      },
+      "firs": {
+        "instances": 158,
+        "writes": 158
+      },
+      "population": {
+        "legacy": 299,
+        "residents": 555,
+        "chunks": 14,
+        "activeChunks": 11,
+        "updatedResidents": 437,
+        "skippedResidents": 118
+      }
+    },
+    {
+      "shot": "west",
+      "time": 8.999999999999984,
+      "baselineActorMatrices": 253,
+      "visibleActorMatrices": 131,
+      "matchedActorMatrices": 131,
+      "maxMatrixError": 0,
+      "baselineInvalidBatches": [
+        "birds:seabird:5"
+      ],
+      "motion": {
+        "animals": 174,
+        "birds": 79,
+        "animalWrites": 97,
+        "birdWrites": 34,
+        "externalAnimals": 1,
+        "batches": 39,
+        "activeBatches": 12
+      },
+      "surf": {
+        "instances": 379,
+        "writes": 99,
+        "chunks": 18,
+        "activeChunks": 2
+      },
+      "firs": {
+        "instances": 158,
+        "writes": 158
+      },
+      "population": {
+        "legacy": 299,
+        "residents": 555,
+        "chunks": 14,
+        "activeChunks": 4,
+        "updatedResidents": 268,
+        "skippedResidents": 287
+      }
+    },
+    {
+      "shot": "coast",
+      "time": 9.499999999999982,
+      "baselineActorMatrices": 253,
+      "visibleActorMatrices": 130,
+      "matchedActorMatrices": 119,
+      "maxMatrixError": 0,
+      "baselineInvalidBatches": [
+        "birds:seabird:5"
+      ],
+      "motion": {
+        "animals": 174,
+        "birds": 79,
+        "animalWrites": 95,
+        "birdWrites": 35,
+        "externalAnimals": 1,
+        "batches": 39,
+        "activeBatches": 14
+      },
+      "surf": {
+        "instances": 379,
+        "writes": 155,
+        "chunks": 18,
+        "activeChunks": 5
+      },
+      "firs": {
+        "instances": 158,
+        "writes": 158
+      },
+      "population": {
+        "legacy": 299,
+        "residents": 555,
+        "chunks": 14,
+        "activeChunks": 7,
+        "updatedResidents": 331,
+        "skippedResidents": 224
+      }
+    },
+    {
+      "shot": "taiga",
+      "time": 9.99999999999998,
+      "baselineActorMatrices": 253,
+      "visibleActorMatrices": 98,
+      "matchedActorMatrices": 98,
+      "maxMatrixError": 0,
+      "baselineInvalidBatches": [
+        "birds:seabird:5"
+      ],
+      "motion": {
+        "animals": 174,
+        "birds": 79,
+        "animalWrites": 73,
+        "birdWrites": 25,
+        "externalAnimals": 1,
+        "batches": 39,
+        "activeBatches": 12
+      },
+      "surf": {
+        "instances": 379,
+        "writes": 0,
+        "chunks": 18,
+        "activeChunks": 0
+      },
+      "firs": {
+        "instances": 158,
+        "writes": 158
+      },
+      "population": {
+        "legacy": 299,
+        "residents": 555,
+        "chunks": 14,
+        "activeChunks": 5,
+        "updatedResidents": 335,
+        "skippedResidents": 220
+      }
+    },
+    {
+      "shot": "port-return",
+      "time": 10.499999999999979,
+      "baselineActorMatrices": 253,
+      "visibleActorMatrices": 186,
+      "matchedActorMatrices": 175,
+      "maxMatrixError": 0,
+      "baselineInvalidBatches": [
+        "birds:seabird:5"
+      ],
+      "motion": {
+        "animals": 174,
+        "birds": 79,
+        "animalWrites": 140,
+        "birdWrites": 46,
+        "externalAnimals": 1,
+        "batches": 39,
+        "activeBatches": 24
+      },
+      "surf": {
+        "instances": 379,
+        "writes": 154,
+        "chunks": 18,
+        "activeChunks": 5
+      },
+      "firs": {
+        "instances": 158,
+        "writes": 158
+      },
+      "population": {
+        "legacy": 299,
+        "residents": 555,
+        "chunks": 14,
+        "activeChunks": 11,
+        "updatedResidents": 437,
+        "skippedResidents": 118
+      }
+    },
+    {
+      "shot": "tour-cut",
+      "time": 17.999999999999986,
+      "baselineActorMatrices": 253,
+      "visibleActorMatrices": 98,
+      "matchedActorMatrices": 98,
+      "maxMatrixError": 0,
+      "baselineInvalidBatches": [
+        "birds:seabird:5"
+      ],
+      "motion": {
+        "animals": 174,
+        "birds": 79,
+        "animalWrites": 73,
+        "birdWrites": 25,
+        "externalAnimals": 1,
+        "batches": 39,
+        "activeBatches": 12
+      },
+      "surf": {
+        "instances": 379,
+        "writes": 28,
+        "chunks": 18,
+        "activeChunks": 2
+      },
+      "firs": {
+        "instances": 158,
+        "writes": 158
+      },
+      "population": {
+        "legacy": 299,
+        "residents": 555,
+        "chunks": 14,
+        "activeChunks": 6,
+        "updatedResidents": 339,
+        "skippedResidents": 216
+      }
+    }
+  ],
+  "errors": [],
+  "failed": []
+}

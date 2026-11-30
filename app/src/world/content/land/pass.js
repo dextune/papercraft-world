@@ -211,7 +211,7 @@ export function buildPassZone(H, rect, folk, ctx) {
     if (poleGeos.length) {
       const poles = new THREE.Mesh(mergeGeoms(poleGeos), new THREE.MeshStandardMaterial({ color: '#4a3826', roughness: 1 }));
       poles.castShadow = false;
-      poles.frustumCulled = false;
+      poles.frustumCulled = true;
       scene.add(poles);
     }
   }

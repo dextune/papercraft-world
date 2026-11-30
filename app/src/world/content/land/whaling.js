@@ -26,7 +26,7 @@ function instancedCross(pts, mats, count, scene) {
   const g1 = one.geometry.clone();
   const g2 = one.geometry.clone(); g2.rotateY(PI / 2);
   const mesh = new THREE.InstancedMesh(mergeGeoms([g1, g2]), one.material, count);
-  mesh.frustumCulled = false;
+  mesh.frustumCulled = true;
   scene.add(mesh);
   return mesh;
 }

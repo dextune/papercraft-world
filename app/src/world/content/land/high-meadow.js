@@ -256,7 +256,7 @@ export function buildHighmeadowZone(H, rect, folk, ctx) {
     }
   }
   const rockMesh = new THREE.InstancedMesh(rockGeo, rockMat, rocks.length);
-  rockMesh.frustumCulled = false; rockMesh.castShadow = true;
+  rockMesh.frustumCulled = true; rockMesh.castShadow = true;
   scene.add(rockMesh);
   {
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), s = new THREE.Vector3(), p = new THREE.Vector3();

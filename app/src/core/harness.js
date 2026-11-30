@@ -15,6 +15,7 @@
 import * as THREE from 'three';
 import * as P2 from 'papercraft/lib/paperkit-2d.js';
 import { paperTextures, paperMaterial, makeCard, crossCard, WalkField, fitShadow, hinge, paperLights, enableSoftShadows, PaperPost, PAPER_LIGHT, setPrintScale, cardClips } from 'papercraft/lib/paperkit-3d.js';
+import { createRenderVisibility } from '../shared/rendering/render-visibility.js';
 import { createFrameBudget } from '../shared/rendering/frame-budget.js';
 import { PaperSound, FLAP, hashSeed, renderOffline, encodeWav16 } from 'papercraft/lib/paper-sound.js';
 import { windSway } from 'papercraft/lib/paper-motion.js';
@@ -57,7 +58,7 @@ export const MOODS = {
  * full slotted cross turns its main plane from facing the overview camera: 24 deg for a fixed or following camera, the
  * front print reads in full; ~40 for a camera that orbits more than ~20 deg, so neither plane comes near edge-on),
  * flapVoicing (a FLAP_PRESETS entry for this world's paper sound).
- * H.onRender(fn): fn(time, lights, refreshShadow) once before rendering, after camera updates.
+ * H.onRender(fn): fn(time, lights, refreshShadow, visibility) once before rendering, after camera updates.
  * H.onStep(fn): fn(time, dt) every fixed step (fireflies, flicker, a turning wheel): animate on the harness clock.
  * H.onRestart(fn): fn() on restart(), so seeded extras replay too (paper-life: H.onRestart(() => life.reset(H.target))).
  * H.setCameraController(fn): fn(time, dt, { camera, target, post, lights, fitShadow, view, frame, shadowAt, setFocus })
@@ -842,6 +843,7 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
     }
     let focusAt = null;            // look() focuses the lens on a point; otherwise it follows the hero or target
     let focusBlend = 1; const focusFrom = new THREE.Vector3(), _fg = new THREE.Vector3();
+    const visibility=createRenderVisibility(camera);
     function render() {
       // During a manual capture always render the current pose. Live mode
       // reuses the last shadow map between updates; camera cuts force refresh.
@@ -859,7 +861,9 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
           post.focus.copy(target);
         }
       }
-      for(const fn of H.renderHooks)fn(time,lights,renderer.shadowMap.enabled&&(renderer.shadowMap.autoUpdate||renderer.shadowMap.needsUpdate));
+      const refreshShadow=renderer.shadowMap.enabled&&(renderer.shadowMap.autoUpdate||renderer.shadowMap.needsUpdate);
+      visibility.begin(lights,refreshShadow);
+      for(const fn of H.renderHooks)fn(time,lights,refreshShadow,visibility);
       post.render(time);
     }
     // ?safe=: a vertical platform's UI-safe area (buttons, caption) and the feed crops (4:5, 3:4, 1:1) over a 9:16

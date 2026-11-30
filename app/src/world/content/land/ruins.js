@@ -19,7 +19,7 @@ function instancedCross(pts, mats, count, scene) {
   const g1 = one.geometry.clone();
   const g2 = one.geometry.clone(); g2.rotateY(PI / 2);
   const mesh = new THREE.InstancedMesh(mergeGeoms([g1, g2]), one.material, count);
-  mesh.frustumCulled = false;
+  mesh.frustumCulled = true;
   scene.add(mesh);
   return mesh;
 }
@@ -134,7 +134,7 @@ export function buildRuinsZone(H, rect, folk, ctx) {
                   makeCard(WALL_PTS, { materials: WALL_MATS, holes: [ARCH1, ARCH2] }).geometry.clone().rotateY(PI / 2)]),
       (Array.isArray(WALL_MATS) ? WALL_MATS : [WALL_MATS]),
       spots.length);
-  mesh.frustumCulled = false;
+  mesh.frustumCulled = true;
     scene.add(mesh);
     spots.forEach(([wx, wz, wyaw, hs], i) => {
       _v3.set(wx, 0, wz); _eu.set(0, wyaw, 0); _qt.setFromEuler(_eu); _sc.set(1, hs, 1);
@@ -216,7 +216,7 @@ export function buildRuinsZone(H, rect, folk, ctx) {
     const tuftGeo = new THREE.PlaneGeometry(0.24, 0.34);
     tuftGeo.translate(0, 0.17, 0);
     const tufts = new THREE.InstancedMesh(tuftGeo, herbM, 7);
-    tufts.frustumCulled = false;
+    tufts.frustumCulled = true;
     scene.add(tufts);
     for (let i = 0; i < 7; i++) {
       const hx = AX - 0.4 + (rnd2() - 0.5) * 3.0, hz = AZ + 0.4 + (rnd2() - 0.5) * 2.2;

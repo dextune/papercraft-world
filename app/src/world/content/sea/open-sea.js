@@ -266,7 +266,7 @@ export function buildOpenseaZone(H, rect, folk, ctx) {
       c.g.rotation.y = -Math.atan2(B[1] - A[1], B[0] - A[0]) + PI / 2;
       c.g.rotation.z = Math.sin(t * 0.6 + c.ph) * 0.03;
     }
-    birds.update(dt);
+    birds.update(dt, t);
   }
   function smoothstepJs(x, a, b) {
     const k = Math.min(1, Math.max(0, (x - a) / (b - a)));

@@ -388,7 +388,7 @@ export function buildTrainZone(H, zone, folk, ctx) {
     mat.side = THREE.DoubleSide;
     mat.map.wrapS = mat.map.wrapT = THREE.RepeatWrapping;
     const mesh = new THREE.Mesh(geo, mat);
-    mesh.receiveShadow = true; mesh.castShadow = false; mesh.frustumCulled = false; mesh.name = 'trackbed';
+    mesh.receiveShadow = true; mesh.castShadow = false; mesh.frustumCulled = true; mesh.name = 'trackbed';
     H.scene.add(mesh);
   }
 

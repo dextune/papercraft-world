@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import * as P2 from 'papercraft/lib/paperkit-2d.js';
+import { setSweptBounds, originRadius } from '../../shared/rendering/render-visibility.js';
+import { faunaBounds, flockBounds } from '../../shared/rendering/motion-bounds.js';
 import { mergeCrossPlanes as mergeGeomsLocal } from '../../shared/geometry/merge.js';
 
 function quadShape({ wl = 0.34, belly = 0.3, back = 0.62, headX = 0.42, headY = 0.72, headW = 0.2, muzzle = 0.5, horn = null, tail = true } = {}) {
@@ -117,7 +119,18 @@ function paintAnimal(P, kind) {
 }
 
 // makeFauna: instanced cross-card animals, one InstancedMesh per kind used. Herds wander looping mini-paths.
-export function makeFauna(H) {
+// Each factory owns its authored motion state; the shared render counters are
+// reset once per frame. Hidden animals still advance the exact path integrator.
+function motionCounters(H){
+ if(!H.motionRenderStats){
+   const stats=H.motionRenderStats={animals:0,birds:0,animalWrites:0,birdWrites:0,externalAnimals:0,batches:0,activeBatches:0};
+   H.onRender(()=>{stats.animalWrites=0;stats.birdWrites=0;stats.activeBatches=0;});
+ }
+ return H.motionRenderStats;
+}
+
+export function makeFauna(H,{externallyDriven=false}={}) {
+  const stats=motionCounters(H);
   const byKind = new Map();   // kind -> [{ x, z, y, yaw, scale, path, phase, graze }]
   function add(kind, cx, cz, { n = 6, radius = 10, speed = 0.45, y = 0, seed = 1, grazeRatio = 0.3 } = {}) {
     const rng = P2.rng(seed * 7919 + 13);
@@ -155,7 +168,12 @@ export function makeFauna(H) {
       const mat = Array.isArray(printedMats) ? printedMats[0] : printedMats;
       mat.side = THREE.DoubleSide;
       const mesh = new THREE.InstancedMesh(geo, mat, items.length);
-      mesh.castShadow = true; mesh.frustumCulled = false; mesh.name = 'fauna:' + kind;
+      mesh.castShadow = true; mesh.name = 'fauna:' + kind;
+      const {min,max,maxScale}=faunaBounds(items);
+      if(externallyDriven){mesh.frustumCulled=false;stats.externalAnimals+=items.length;}
+      else setSweptBounds(mesh,min,max,originRadius(geo)*maxScale);
+      mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      stats.animals+=items.length;stats.batches++;
       const tint = new THREE.Color();
       items.forEach((it, i) => {
         tint.setHSL(0, 0, 0.92 + (it.phase - 0.5) * 0.16);
@@ -167,9 +185,10 @@ export function makeFauna(H) {
     }
   }
   const _m = new THREE.Matrix4(), _p = new THREE.Vector3(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _e = new THREE.Euler();
-  function update(dt, t) {
-    for (const { items, mesh } of meshes) {
-      items.forEach((it, i) => {
+  let clock=0;
+  function update(dt,t){
+    clock=t;
+    for(const {items} of meshes)for(const it of items){
         if (it.path) {
           const p = it.path;
           if (p.wait > 0) p.wait -= dt;
@@ -187,6 +206,11 @@ export function makeFauna(H) {
             it.yaw = Math.atan2(b2[0] - a2[0], b2[1] - a2[1]) - Math.PI / 2;
           }
         }
+    }
+    if(externallyDriven)for(const {items,mesh} of meshes)writeBatch(items,mesh,t);
+  }
+  function writeBatch(items,mesh,t){
+    items.forEach((it,i)=>{
         const grazeTilt = it.graze ? 0.22 + Math.sin(t * 0.9 + it.phase * 20) * 0.05 : 0;
         const bob = it.path && it.path.wait <= 0 ? Math.abs(Math.sin(t * 6 + it.phase * 20)) * 0.02 : 0;
         _p.set(it.x, it.y + bob, it.z);
@@ -195,10 +219,19 @@ export function makeFauna(H) {
         _s.set(it.scale, it.scale, it.scale);
         _m.compose(_p, _q, _s);
         mesh.setMatrixAt(i, _m);
-      });
-      mesh.instanceMatrix.needsUpdate = true;
-    }
+    });
+    mesh.instanceMatrix.needsUpdate=true;
   }
+  H.onRender((_t,_lights,_shadow,visibility)=>{
+    for(const {items,mesh} of meshes){
+      if(!externallyDriven&&!visibility.intersects(mesh))continue;
+      stats.activeBatches++;stats.animalWrites+=items.length;
+      // A separate controller owns the final matrix (e.g. a wagon horse).
+      // Its step-time overwrite must not be replaced at render time.
+      if(!externallyDriven)writeBatch(items,mesh,clock);
+    }
+  });
+  H.onRestart(()=>{clock=0;});
   return { add, finish, update };
 }
 
@@ -208,6 +241,7 @@ export function makeFauna(H) {
 // formation 'v': a V skein following a big closed loop; 'cloud': individuals circling a centre (gulls);
 // 'pairs': fast erratic zig-zags (swallows). Wingbeats are papery: the whole card rocks, no morphing.
 export function makeBirds(H) {
+  const stats=motionCounters(H);
   const flocks = [];
   function flock({ kind = 'seabird', n = 8, center = [0, 0], radius = 30, alt = [8, 12], speed = 6, seed = 1, formation = 'cloud', stretch = 1.6 } = {}) {
     const rng = P2.rng(seed * 7919 + 31);
@@ -240,15 +274,26 @@ export function makeBirds(H) {
       mat.side = THREE.DoubleSide;
       const total = fs.reduce((a, f) => a + f.birds.length, 0);
       const mesh = new THREE.InstancedMesh(geo, mat, total);
-      mesh.castShadow = false; mesh.frustumCulled = false; mesh.name = 'birds:' + kind;
+      mesh.castShadow = false; mesh.name = 'birds:' + kind;
+      const {min,max}=flockBounds(fs);
+      setSweptBounds(mesh,min,max,originRadius(geo));
+      mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      stats.birds+=total;stats.batches++;
       H.scene.add(mesh);
       let off = 0;
       for (const f of fs) { built.push({ f, mesh, off }); off += f.birds.length; }
     }
   }
   const _m = new THREE.Matrix4(), _p = new THREE.Vector3(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(1, 1, 1), _e = new THREE.Euler();
-  function update(dt, t) {
+  let clock=0;
+  function update(dt,t){if(Number.isFinite(t))clock=t;else clock+=dt;}
+  H.onRender((_t,_lights,_shadow,visibility)=>{
+    const t=clock;
+    let previous=null,active=false;
     for (const { f, mesh, off } of built) {
+      if(mesh!==previous){previous=mesh;active=visibility.intersects(mesh);if(active)stats.activeBatches++;}
+      if(!active)continue;
+      stats.birdWrites+=f.birds.length;
       const T = (2 * Math.PI * f.radius * f.stretch) / Math.max(0.1, f.speed);   // loop seconds approx
       f.birds.forEach((b, i) => {
         let x, y, z, yaw;
@@ -283,6 +328,7 @@ export function makeBirds(H) {
       });
       mesh.instanceMatrix.needsUpdate = true;
     }
-  }
+  });
+  H.onRestart(()=>{clock=0;});
   return { flock, finish, update };
 }

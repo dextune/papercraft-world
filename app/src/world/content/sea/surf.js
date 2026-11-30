@@ -2,6 +2,8 @@
 // over the open sea, and long faint swell lines so the water never reads as flat print.
 import * as THREE from 'three';
 import * as P2 from 'papercraft/lib/paperkit-2d.js';
+import { setSweptBounds, originRadius } from '../../../shared/rendering/render-visibility.js';
+import { chunkByPosition, positionBounds } from '../../../shared/rendering/motion-bounds.js';
 import { coastAt } from '../../map.js';
 
 const PI = Math.PI, TAU = PI * 2;
@@ -56,6 +58,20 @@ export function buildSurfZone(H, rect, folk, ctx) {
   const rng = P2.rng(777);
   let pieces = 0;
 
+  const stats=H.surfRenderStats={instances:0,writes:0,chunks:0,activeChunks:0};
+  const makeChunks=(name,geo,mat,items,y,extent)=>{
+    const chunks=[];
+    for(const [key,group] of chunkByPosition(items)){
+      const mesh=new THREE.InstancedMesh(geo,mat,group.length);
+      mesh.name=name+':'+key;mesh.castShadow=false;
+      mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      const {min,max}=positionBounds(group,y);
+      setSweptBounds(mesh,min,max,extent);
+      scene.add(mesh);chunks.push({mesh,items:group});
+      stats.chunks++;stats.instances+=group.length;
+    }
+    return chunks;
+  };
   // ---- coast rows: surf strips hugging the shoreline (skip the canal mouth and the inlet interior)
   const rows = [];
   for (let x = -138; x < 138; x += 4.6) {
@@ -97,9 +113,8 @@ export function buildSurfZone(H, rect, folk, ctx) {
     for (let i = 0; i < pos.count; i++) uv.setXY(i, pos.getX(i), pos.getY(i));
   }
   stripGeo.rotateX(PI / 2);
-  const surf = new THREE.InstancedMesh(stripGeo, stripMat, rows.length);
-  surf.frustumCulled = false; surf.castShadow = false;
-  scene.add(surf);
+  // Max scale: 1.3*1.3, plus up to 1.7u shoreward and .68u lateral drift.
+  const surfChunks=makeChunks("surf:strip",stripGeo,stripMat,rows,.05,originRadius(stripGeo)*1.7+1.84);
   pieces += rows.length;
 
   // ---- whitecap flecks over the open sea
@@ -124,9 +139,7 @@ export function buildSurfZone(H, rect, folk, ctx) {
     const pos = capGeo.getAttribute('position'), uv = capGeo.getAttribute('uv');
     for (let i = 0; i < pos.count; i++) uv.setXY(i, pos.getX(i), pos.getY(i));
   }
-  const capMesh = new THREE.InstancedMesh(capGeo, capMat, caps.length);
-  capMesh.frustumCulled = false; capMesh.castShadow = false;
-  scene.add(capMesh);
+  const capChunks=makeChunks("surf:cap",capGeo,capMat,caps,.04,originRadius(capGeo)+1);
   pieces += caps.length;
 
   // ---- long faint swell lines crossing the south sea diagonally
@@ -155,10 +168,17 @@ export function buildSurfZone(H, rect, folk, ctx) {
 
   // ---- update: surf strips roll shoreward in a staggered cycle, caps twinkle, swells drift
   const _m = new THREE.Matrix4(), _p = new THREE.Vector3(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _e = new THREE.Euler();
-  function update(dt, t) {
+  let clock=0;
+  function update(dt,t){clock=t;}
+  H.onRestart(()=>{clock=0;});
+  H.onRender((_t,_lights,_shadow,visibility)=>{
+    const t=clock;stats.writes=0;stats.activeChunks=0;
     // surf: cycle length ~5.5s; u 0→1 = born offshore → broken flat on the sand, then resets
-    for (let i = 0; i < rows.length; i++) {
-      const r = rows[i];
+    for(const {mesh:surf,items} of surfChunks){
+      if(!visibility.intersects(surf))continue;
+      stats.activeChunks++;stats.writes+=items.length;
+      for (let i = 0; i < items.length; i++) {
+      const r = items[i];
       const u = ((t / 5.5 + r.ph) % 1);
       // rows alternate phase so the two rows interleave
       const uu = (u + r.row * 0.5) % 1;
@@ -177,9 +197,13 @@ export function buildSurfZone(H, rect, folk, ctx) {
       surf.setMatrixAt(i, _m);
     }
     surf.instanceMatrix.needsUpdate = true;
+    }
 
-    for (let i = 0; i < caps.length; i++) {
-      const c = caps[i];
+    for(const {mesh:capMesh,items} of capChunks){
+      if(!visibility.intersects(capMesh))continue;
+      stats.activeChunks++;stats.writes+=items.length;
+      for (let i = 0; i < items.length; i++) {
+      const c = items[i];
       const tw = 0.55 + 0.45 * Math.sin(t * c.spd * 2 + c.ph);
       const drift = Math.sin(t * 0.2 + c.ph) * 0.8;
       _p.set(c.x + drift, 0.04, c.z + Math.cos(t * 0.15 + c.ph) * 0.5);
@@ -190,6 +214,7 @@ export function buildSurfZone(H, rect, folk, ctx) {
       capMesh.setMatrixAt(i, _m);
     }
     capMesh.instanceMatrix.needsUpdate = true;
+    }
 
     for (let i = 0; i < swells.length; i++) {
       const w = swells[i];
@@ -203,8 +228,8 @@ export function buildSurfZone(H, rect, folk, ctx) {
       _m.compose(_p, _q, _s);
       swellMesh.setMatrixAt(i, _m);
     }
-    swellMesh.instanceMatrix.needsUpdate = true;
-  }
+    if(swells.length)swellMesh.instanceMatrix.needsUpdate = true;
+  });
 
   return { update, pieces };
 }

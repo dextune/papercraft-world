@@ -1,3 +1,5 @@
+import { setSweptBounds, originRadius } from '../../../shared/rendering/render-visibility.js';
+import { positionBounds } from '../../../shared/rendering/motion-bounds.js';
 // fill_taiga.js — WEST pack B + A-서: the cold western taiga plain and the mountain west slope. A conifer forest
 // thickening toward the ice-shelf edge with a working logging camp (log piles, roofless saw shed, lumberjacks,
 // a sled and puller on a short loop, stumps), a wandering reindeer herd, two lavvu huts with a smoke wisp —
@@ -305,6 +307,10 @@ export function buildTaigaZone(H, rect, folk, ctx) {
   // ---- instanced statics: every fir, log pile, lavvu and stump baked into one draw call per material ---------------------
   const firMesh = instancedCross(FIR_PTS, FIR_MATS, firs.length);
   firMesh.castShadow = true;   // the trees are the forest silhouette: they keep their shadows
+  const firBounds=positionBounds(firs);
+  setSweptBounds(firMesh,firBounds.min,firBounds.max,originRadius(firMesh.geometry)*Math.max(0,...firs.map(f=>Math.abs(f.sc))));
+  firMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  const firStats=H.firRenderStats={instances:firs.length,writes:0};
   const logMesh = instancedCross(LOG_PTS, LOG_MATS, logs.length);
   const lavvuMesh = instancedCross(LAVVU_PTS, LAVVU_MATS, lavvus.length);
   const stumpMesh = new THREE.InstancedMesh(stumpG, stumpM, stumps.length);
@@ -335,10 +341,16 @@ export function buildTaigaZone(H, rect, folk, ctx) {
       _m.compose(_p, _q, _s); stumpMesh.setMatrixAt(i, _m);
     });
     stumpMesh.instanceMatrix.needsUpdate = true;
+    for(const mesh of [logMesh,lavvuMesh,stumpMesh]){mesh.computeBoundingSphere();mesh.frustumCulled=true;}
   }
 
+  let firClock=0;
+  H.onRender((_t,_lights,_shadow,visibility)=>{
+    firStats.writes=0;if(visibility.intersects(firMesh)){writeInstances(firClock);firStats.writes=firs.length;}
+  });
+  H.onRestart(()=>{firClock=0;});
   function update(dt, t) {
-    writeInstances(t);
+    firClock=t;
     fauna.update(dt, t);
     for (const s of smokes) s.update(dt, t);
     // the sled walk — same ping-pong stepper as folk, phase-locked to its puller

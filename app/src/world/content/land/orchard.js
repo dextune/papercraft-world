@@ -243,7 +243,7 @@ export function buildOrchardZone(H, rect, folk, ctx) {
   const cart = makeCart(H, { x: A[0], z: A[1], yaw: segYaw, hay: true, scale: 1 });
   pieces += 2;
   // the horse: one fauna horse we drive by hand along the same line, a length ahead of the cart
-  const wagonFauna = makeFauna(H);
+  const wagonFauna = makeFauna(H,{externallyDriven:true});
   wagonFauna.add('horse', A[0], A[1], { n: 1, radius: 0.5, speed: 0.01, seed: 91, grazeRatio: 1 });
   wagonFauna.finish();
   pieces++;

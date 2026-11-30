@@ -181,22 +181,11 @@ export function makeFolk(H) {
     for (const m of legacyMeshes) m.instanceMatrix.needsUpdate = true;
   }
 
-  const cameraFrustum=new THREE.Frustum(),projectionView=new THREE.Matrix4();
-  function prepareRender(t,lights,refreshShadow){
+  function prepareRender(t,lights,refreshShadow,visibility){
     if(!routeChunks.length)return;
-    // The current view is final at render time, after camera controls/shot cuts.
-    H.camera.updateMatrixWorld();
-    cameraFrustum.setFromProjectionMatrix(projectionView.multiplyMatrices(H.camera.projectionMatrix,H.camera.matrixWorldInverse),H.camera.coordinateSystem);
-    let shadowFrustum=null;
-    if(refreshShadow&&lights.key.castShadow){
-      // Never alter a cached shadow map's matrix on a frame that reuses it.
-      lights.key.updateMatrixWorld();lights.key.target.updateMatrixWorld();
-      lights.key.shadow.updateMatrices(lights.key);
-      shadowFrustum=lights.key.shadow.getFrustum();
-    }
     stats.activeChunks=0;stats.updatedResidents=0;
     for(const {mesh,group} of routeChunks){
-      if(!cameraFrustum.intersectsSphere(mesh.boundingSphere)&&!shadowFrustum?.intersectsSphere(mesh.boundingSphere))continue;
+      if(!visibility.intersects(mesh))continue;
       stats.activeChunks++;stats.updatedResidents+=group.length;
       for(const it of group){it.schedule.sampleInto(t,it);writeMat(it,it.slot,t);}
       mesh.instanceMatrix.needsUpdate=true;

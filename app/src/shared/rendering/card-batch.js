@@ -86,7 +86,7 @@ export function batchCrosses(pts, mats, items, H, { shadow = false } = {}) {
   const mesh = new THREE.Mesh(mergeIndexed(geos), mats);
   mesh.castShadow = shadow;
   mesh.receiveShadow = true;
-  mesh.frustumCulled = false;
+  mesh.frustumCulled = true;
   H.scene.add(mesh);
   return mesh;
 }
@@ -106,7 +106,7 @@ export function batchFlats(pts, mats, items, H) {
   const mesh = new THREE.Mesh(mergeIndexed(geos), mats);
   mesh.castShadow = false;   // batched small props stay out of the shadow pass (the draw-call budget)
   mesh.receiveShadow = true;
-  mesh.frustumCulled = false;
+  mesh.frustumCulled = true;
   H.scene.add(mesh);
   return mesh;
 }

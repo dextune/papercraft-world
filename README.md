@@ -83,6 +83,8 @@ The static publishing directory is `app/`. No build step is required. Runtime mo
 
 ## Performance notes
 
+- Shared camera/shadow frustums defer hidden actor matrix uploads; shoreline effects are spatially chunked. [Rendering culling verification](docs/qa/20261130-render-culling/readme.md).
+
 - Opaque indexed material groups are compacted per geometry; zero-radius blur skips its full-screen pass.
 - Live preview automatically scales internal resolution under sustained load (65–100%); fixed-size, supersampled and capture modes are protected. Shadow refresh is capped at 15 simulation Hz during live preview, with immediate invalidation on camera cuts and lighting changes.
 - Meadow instances are compacted once against occupied land, and GPU wind uses a single clock uniform instead of per-frame instance-matrix uploads.

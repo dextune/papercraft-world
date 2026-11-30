@@ -409,7 +409,7 @@ export function buildPastureZone(H, rect, folk, ctx) {
     const mesh = new THREE.Mesh(mergeGeoms(geos), mat);
     mesh.castShadow = false;
     mesh.receiveShadow = true;
-    mesh.frustumCulled = false;
+    mesh.frustumCulled = true;
     scene.add(mesh);
   };
   addMerged(postGeos, postMat);

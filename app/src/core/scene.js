@@ -132,7 +132,10 @@ ctx.livingOccupancy=living?.occupied;
 folk.finish();
 const renderOptimization = compactDrawGroups(H.scene);
 renderOptimization.population=folk.stats;
-H.onRender((t,lights,refreshShadow)=>folk.prepareRender(t,lights,refreshShadow));
+H.onRender((t,lights,refreshShadow,visibility)=>folk.prepareRender(t,lights,refreshShadow,visibility));
+renderOptimization.motion=H.motionRenderStats;
+renderOptimization.surf=H.surfRenderStats;
+renderOptimization.firs=H.firRenderStats;
 for(const z of zones)if(z.finalize){const stats=z.finalize();if(stats)renderOptimization.meadow=stats;}
 
 // perf: small loose meshes never cast readable shadows at tour distance but cost a full extra draw each —
