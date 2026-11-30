@@ -1,0 +1,16 @@
+{
+  "buildingsPreserved": 255,
+  "originalFarmsPreserved": 50,
+  "originalFreightPreserved": 30,
+  "addedFarms": 10,
+  "addedCultivationArea": 68,
+  "extendedCultivationArea": 53,
+  "uniqueWorkers": 60,
+  "changedResidentJobs": 10,
+  "unchangedResidentRoutes": 545,
+  "oldRouteSamples": 79313,
+  "oldRouteCollisions": [],
+  "fixedDenominator": 13984,
+  "occupiedBefore": 9444,
+  "occupiedAfter": 9565
+}

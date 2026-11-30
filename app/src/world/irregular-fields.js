@@ -10,10 +10,10 @@ function neighbors(g,i){
  const x=i%g.w,z=Math.floor(i/g.w);
  return DIR.map(([dx,dz])=>[x+dx,z+dz]).filter(([a,b])=>a>=0&&a<g.w&&b>=0&&b<g.h).map(([a,b])=>b*g.w+a);
 }
-export function planIrregularFields(grid,plan,{limit=14,maxCells=18,minCells=8,maxAccess=18}={}){
+export function planIrregularFields(grid,plan,{limit=14,maxCells=18,minCells=8,maxAccess=18,blocked=null}={}){
  if(grid.step!==1)throw new Error('Irregular fields require 1u cells');
  const added=[],counts={};
- const free=i=>grid.safe[i]&&grid.cells[i]===CELL.FREE;
+ const free=i=>grid.safe[i]&&grid.cells[i]===CELL.FREE&&!blocked?.has(i);
  // All placement steps only consume free cells. Cache initial adjacent pairs,
  // district ownership and immutable four-neighbour topology once per invocation.
  const adjacent=new Array(grid.cells.length),near=i=>adjacent[i]??(adjacent[i]=neighbors(grid,i));

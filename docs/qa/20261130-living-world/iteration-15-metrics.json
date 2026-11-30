@@ -1,0 +1,1617 @@
+{
+  "baselineCommit": "c163333a0c5a928b3229e268a11d7700c5557786",
+  "order": [
+    "baseline",
+    "candidate",
+    "candidate2",
+    "baseline2"
+  ],
+  "summary": {
+    "overview": {
+      "before": {
+        "medianMs": 86.25,
+        "maxMs": 105.19999980926514,
+        "medianDrawCalls": 8515.0,
+        "medianTriangles": 1652310.0
+      },
+      "after": {
+        "medianMs": 92.84999990463257,
+        "maxMs": 104.7999997138977,
+        "medianDrawCalls": 8517.0,
+        "medianTriangles": 1652922.0
+      }
+    },
+    "port": {
+      "before": {
+        "medianMs": 42.40000009536743,
+        "maxMs": 57.30000019073486,
+        "medianDrawCalls": 3572.0,
+        "medianTriangles": 1010272.0
+      },
+      "after": {
+        "medianMs": 46.299999952316284,
+        "maxMs": 55.5,
+        "medianDrawCalls": 3573.0,
+        "medianTriangles": 1010788.0
+      }
+    },
+    "west": {
+      "before": {
+        "medianMs": 28.850000143051147,
+        "maxMs": 39.19999980926514,
+        "medianDrawCalls": 1105.0,
+        "medianTriangles": 912246.0
+      },
+      "after": {
+        "medianMs": 31.049999952316284,
+        "maxMs": 34.90000009536743,
+        "medianDrawCalls": 1105.0,
+        "medianTriangles": 912858.0
+      }
+    },
+    "buildMs": {
+      "before": 13070.0,
+      "after": 15585.5
+    }
+  },
+  "runs": {
+    "baseline": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "groups": {
+        "meshes": 3276,
+        "opaqueGroupDraws": 8454,
+        "allGroups": 8466,
+        "multiMeshes": 2823,
+        "maxGroups": 9,
+        "casters": 1309
+      },
+      "build": {
+        "buildMs": 13045,
+        "prints": 1486,
+        "printMs": 5196,
+        "mpx": 8.8,
+        "top": []
+      },
+      "perf": {
+        "geometries": 30,
+        "groupsBefore": 2781,
+        "groupsAfter": 105,
+        "meshGroupsSaved": 2778,
+        "population": {
+          "legacy": 299,
+          "residents": 555,
+          "chunks": 13,
+          "activeChunks": 13,
+          "updatedResidents": 555,
+          "skippedResidents": 0
+        },
+        "meadow": {
+          "tuftsBefore": 850,
+          "tuftsDrawn": 514,
+          "flowersBefore": 330,
+          "flowersDrawn": 193,
+          "perFrameMatrixWrites": 0
+        }
+      },
+      "samples": {
+        "overview": [
+          {
+            "ms": 67.59999990463257,
+            "submitMs": 67.59999990463257,
+            "draws": 8519,
+            "triangles": 1652318,
+            "passes": 2
+          },
+          {
+            "ms": 84,
+            "submitMs": 83.90000009536743,
+            "draws": 8515,
+            "triangles": 1652310,
+            "passes": 2
+          },
+          {
+            "ms": 88.5,
+            "submitMs": 88.40000009536743,
+            "draws": 8515,
+            "triangles": 1652310,
+            "passes": 2
+          }
+        ],
+        "port": [
+          {
+            "ms": 32,
+            "submitMs": 32,
+            "draws": 3309,
+            "triangles": 1008620,
+            "passes": 2
+          },
+          {
+            "ms": 57.30000019073486,
+            "submitMs": 57.200000286102295,
+            "draws": 3572,
+            "triangles": 1010272,
+            "passes": 2
+          },
+          {
+            "ms": 42,
+            "submitMs": 41.799999713897705,
+            "draws": 3572,
+            "triangles": 1010272,
+            "passes": 2
+          }
+        ],
+        "west": [
+          {
+            "ms": 20.100000381469727,
+            "submitMs": 20.100000381469727,
+            "draws": 1105,
+            "triangles": 912246,
+            "passes": 2
+          },
+          {
+            "ms": 27.100000381469727,
+            "submitMs": 27.100000381469727,
+            "draws": 1105,
+            "triangles": 912246,
+            "passes": 2
+          },
+          {
+            "ms": 28.300000190734863,
+            "submitMs": 28.300000190734863,
+            "draws": 1105,
+            "triangles": 912246,
+            "passes": 2
+          }
+        ]
+      },
+      "errors": [],
+      "failed": [],
+      "warnings": [
+        "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently",
+        "papercraft fromDrawing (2.9 x 2.42): 2 separate parts; 7 % of the filled area was dropped, the largest part kept (overlap the parts, or cut them as separate cards)",
+        "papercraft fromDrawing (2.9 x 2.42): 2 separate parts; 7 % of the filled area was dropped, the largest part kept (overlap the parts, or cut them as separate cards)",
+        "papercraft: the build took 13.0 s, 1486 prints 5.2 s (8.8 Mpx). Slowest: finish folk.js:102 2x 1103 ms; cardM card-cache.js:9 464x 849 ms; buildDesertZone desert.js:72 48x 362 ms; buildArcticZone arctic.js:202 32x 235 ms. __papercraft.printStats(); trims: references/three-js.md section 9"
+      ],
+      "world": {
+        "districts": 14,
+        "houses": 185,
+        "facilities": 70,
+        "residents": 555,
+        "farms": 50,
+        "farmWorkers": 50,
+        "render": {
+          "meshCount": 25,
+          "vertices": 19398,
+          "atlasTiles": 84,
+          "batched": 255,
+          "facilityArchetypes": 17
+        },
+        "freightRender": {
+          "meshCount": 2,
+          "batched": 30
+        },
+        "freight": {
+          "vehicles": 30,
+          "eligibleFarms": 44,
+          "unservedFarms": 20,
+          "receivers": 14,
+          "routeDistance": 639,
+          "period": 160,
+          "sampleStep": 0.5,
+          "skipped": [
+            "pilgrim-market-garden-2",
+            "irregular-field-3",
+            "pilgrim-market-garden-1",
+            "south-farm-2",
+            "central-farm-4",
+            "desert-gate-farm-1",
+            "west-farm-3",
+            "irregular-field-11",
+            "irregular-field-12",
+            "west-market-garden-6",
+            "west-market-garden-3",
+            "west-farm-10",
+            "west-market-garden-4",
+            "central-market-garden-4"
+          ]
+        },
+        "connectivity": {
+          "before": {
+            "components": 5,
+            "servedComponents": 5,
+            "largestServedBuildings": 124,
+            "largestServedHubs": 8,
+            "totalHubs": 14,
+            "splitHubs": 4,
+            "unservedHubs": 0,
+            "largestWholeHubs": 5,
+            "disconnectedBuildings": 0,
+            "disconnectedFarms": 0,
+            "largest": [
+              {
+                "id": 1,
+                "cells": 1516,
+                "buildings": 124,
+                "farms": 27,
+                "hubs": 8,
+                "wholeHubs": 5
+              },
+              {
+                "id": 3,
+                "cells": 725,
+                "buildings": 63,
+                "farms": 3,
+                "hubs": 5,
+                "wholeHubs": 4
+              },
+              {
+                "id": 0,
+                "cells": 293,
+                "buildings": 26,
+                "farms": 5,
+                "hubs": 3,
+                "wholeHubs": 1
+              },
+              {
+                "id": 2,
+                "cells": 175,
+                "buildings": 4,
+                "farms": 0,
+                "hubs": 1,
+                "wholeHubs": 0
+              },
+              {
+                "id": 4,
+                "cells": 130,
+                "buildings": 4,
+                "farms": 1,
+                "hubs": 1,
+                "wholeHubs": 0
+              }
+            ]
+          },
+          "after": {
+            "components": 5,
+            "servedComponents": 5,
+            "largestServedBuildings": 124,
+            "largestServedHubs": 8,
+            "totalHubs": 14,
+            "splitHubs": 4,
+            "unservedHubs": 0,
+            "largestWholeHubs": 5,
+            "disconnectedBuildings": 0,
+            "disconnectedFarms": 0,
+            "largest": [
+              {
+                "id": 1,
+                "cells": 1516,
+                "buildings": 124,
+                "farms": 27,
+                "hubs": 8,
+                "wholeHubs": 5
+              },
+              {
+                "id": 3,
+                "cells": 725,
+                "buildings": 63,
+                "farms": 3,
+                "hubs": 5,
+                "wholeHubs": 4
+              },
+              {
+                "id": 0,
+                "cells": 293,
+                "buildings": 26,
+                "farms": 5,
+                "hubs": 3,
+                "wholeHubs": 1
+              },
+              {
+                "id": 2,
+                "cells": 175,
+                "buildings": 4,
+                "farms": 0,
+                "hubs": 1,
+                "wholeHubs": 0
+              },
+              {
+                "id": 4,
+                "cells": 130,
+                "buildings": 4,
+                "farms": 1,
+                "hubs": 1,
+                "wholeHubs": 0
+              }
+            ]
+          },
+          "links": 0,
+          "newRoadCells": 0,
+          "remainingSafeGap": null,
+          "final": {
+            "components": 5,
+            "servedComponents": 5,
+            "largestServedBuildings": 141,
+            "largestServedHubs": 8,
+            "totalHubs": 14,
+            "splitHubs": 4,
+            "unservedHubs": 0,
+            "largestWholeHubs": 5,
+            "disconnectedBuildings": 0,
+            "disconnectedFarms": 0,
+            "largest": [
+              {
+                "id": 1,
+                "cells": 1521,
+                "buildings": 141,
+                "farms": 32,
+                "hubs": 8,
+                "wholeHubs": 5
+              },
+              {
+                "id": 3,
+                "cells": 731,
+                "buildings": 75,
+                "farms": 8,
+                "hubs": 5,
+                "wholeHubs": 4
+              },
+              {
+                "id": 0,
+                "cells": 298,
+                "buildings": 30,
+                "farms": 8,
+                "hubs": 3,
+                "wholeHubs": 1
+              },
+              {
+                "id": 4,
+                "cells": 130,
+                "buildings": 5,
+                "farms": 2,
+                "hubs": 1,
+                "wholeHubs": 0
+              },
+              {
+                "id": 2,
+                "cells": 175,
+                "buildings": 4,
+                "farms": 0,
+                "hubs": 1,
+                "wholeHubs": 0
+              }
+            ]
+          }
+        },
+        "after": {
+          "counts": {
+            "free": 3749,
+            "water": 17700,
+            "protected": 13824,
+            "legacy": 5596,
+            "road": 2883,
+            "field": 1208,
+            "building": 2262,
+            "plaza": 0,
+            "garden": 378
+          },
+          "cellArea": 1,
+          "developableArea": 13984,
+          "occupiedArea": 9444,
+          "newRoadArea": 791,
+          "provisionalCoverage": 0.6753432494279176
+        },
+        "stageMs": {
+          "grid": 234,
+          "legacyInventory": 129,
+          "frontierAccess": 18,
+          "settlements": 64,
+          "agriculture": 55,
+          "infill": 103,
+          "compactFields": 31,
+          "compactParcels": 95,
+          "marketGardens": 51,
+          "frontierParcels": 207,
+          "frontierGardens": 34,
+          "roadConnectivity": 15,
+          "connectorGardens": 37,
+          "connectorParcels": 200,
+          "irregularFields": 222,
+          "farmWorkers": 10,
+          "freight": 42,
+          "vacancyReport": 28,
+          "renderAndPrint": 87,
+          "population": 6
+        }
+      }
+    },
+    "candidate": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "groups": {
+        "meshes": 3277,
+        "opaqueGroupDraws": 8454,
+        "allGroups": 8466,
+        "multiMeshes": 2823,
+        "maxGroups": 9,
+        "casters": 1310
+      },
+      "build": {
+        "buildMs": 18258,
+        "prints": 1486,
+        "printMs": 6460,
+        "mpx": 8.8,
+        "top": []
+      },
+      "perf": {
+        "geometries": 30,
+        "groupsBefore": 2781,
+        "groupsAfter": 105,
+        "meshGroupsSaved": 2778,
+        "population": {
+          "legacy": 299,
+          "residents": 555,
+          "chunks": 14,
+          "activeChunks": 14,
+          "updatedResidents": 555,
+          "skippedResidents": 0
+        },
+        "meadow": {
+          "tuftsBefore": 850,
+          "tuftsDrawn": 507,
+          "flowersBefore": 330,
+          "flowersDrawn": 189,
+          "perFrameMatrixWrites": 0
+        }
+      },
+      "samples": {
+        "overview": [
+          {
+            "ms": 73.7999997138977,
+            "submitMs": 73.7999997138977,
+            "draws": 8521,
+            "triangles": 1652930,
+            "passes": 2
+          },
+          {
+            "ms": 81.80000019073486,
+            "submitMs": 81.80000019073486,
+            "draws": 8517,
+            "triangles": 1652922,
+            "passes": 2
+          },
+          {
+            "ms": 92.39999961853027,
+            "submitMs": 92.2999997138977,
+            "draws": 8517,
+            "triangles": 1652922,
+            "passes": 2
+          }
+        ],
+        "port": [
+          {
+            "ms": 31.59999990463257,
+            "submitMs": 31.59999990463257,
+            "draws": 3310,
+            "triangles": 1009136,
+            "passes": 2
+          },
+          {
+            "ms": 55.5,
+            "submitMs": 55.5,
+            "draws": 3573,
+            "triangles": 1010788,
+            "passes": 2
+          },
+          {
+            "ms": 44.19999980926514,
+            "submitMs": 44.09999990463257,
+            "draws": 3573,
+            "triangles": 1010788,
+            "passes": 2
+          }
+        ],
+        "west": [
+          {
+            "ms": 22.40000009536743,
+            "submitMs": 22.300000190734863,
+            "draws": 1105,
+            "triangles": 912858,
+            "passes": 2
+          },
+          {
+            "ms": 33.299999713897705,
+            "submitMs": 32.39999961853027,
+            "draws": 1105,
+            "triangles": 912858,
+            "passes": 2
+          },
+          {
+            "ms": 34,
+            "submitMs": 33.90000009536743,
+            "draws": 1105,
+            "triangles": 912858,
+            "passes": 2
+          }
+        ]
+      },
+      "errors": [],
+      "failed": [],
+      "warnings": [
+        "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently",
+        "papercraft fromDrawing (2.9 x 2.42): 2 separate parts; 7 % of the filled area was dropped, the largest part kept (overlap the parts, or cut them as separate cards)",
+        "papercraft fromDrawing (2.9 x 2.42): 2 separate parts; 7 % of the filled area was dropped, the largest part kept (overlap the parts, or cut them as separate cards)",
+        "papercraft: the build took 18.3 s, 1486 prints 6.5 s (8.8 Mpx). Slowest: cardM card-cache.js:9 464x 1213 ms; finish folk.js:102 2x 1194 ms; buildDesertZone desert.js:72 48x 377 ms; buildWhalesZone whale-sea.js:104 2x 338 ms. __papercraft.printStats(); trims: references/three-js.md section 9"
+      ],
+      "world": {
+        "districts": 14,
+        "houses": 185,
+        "facilities": 70,
+        "residents": 555,
+        "farms": 60,
+        "farmWorkers": 60,
+        "render": {
+          "meshCount": 25,
+          "vertices": 19398,
+          "atlasTiles": 84,
+          "batched": 255,
+          "facilityArchetypes": 17
+        },
+        "freightRender": {
+          "meshCount": 2,
+          "batched": 33
+        },
+        "freight": {
+          "vehicles": 33,
+          "eligibleFarms": 52,
+          "unservedFarms": 27,
+          "receivers": 16,
+          "routeDistance": 697,
+          "period": 160,
+          "sampleStep": 0.5,
+          "skipped": [
+            "pilgrim-market-garden-2",
+            "irregular-field-3",
+            "irregular-field-18",
+            "pilgrim-market-garden-1",
+            "south-farm-2",
+            "central-farm-4",
+            "irregular-field-16",
+            "irregular-field-19",
+            "irregular-field-21",
+            "irregular-field-24",
+            "desert-gate-farm-1",
+            "west-farm-3",
+            "irregular-field-11",
+            "irregular-field-12",
+            "west-market-garden-6",
+            "west-market-garden-3",
+            "west-farm-10",
+            "west-market-garden-4",
+            "central-market-garden-4"
+          ]
+        },
+        "connectivity": {
+          "before": {
+            "components": 5,
+            "servedComponents": 5,
+            "largestServedBuildings": 124,
+            "largestServedHubs": 8,
+            "totalHubs": 14,
+            "splitHubs": 4,
+            "unservedHubs": 0,
+            "largestWholeHubs": 5,
+            "disconnectedBuildings": 0,
+            "disconnectedFarms": 0,
+            "largest": [
+              {
+                "id": 1,
+                "cells": 1516,
+                "buildings": 124,
+                "farms": 27,
+                "hubs": 8,
+                "wholeHubs": 5
+              },
+              {
+                "id": 3,
+                "cells": 725,
+                "buildings": 63,
+                "farms": 3,
+                "hubs": 5,
+                "wholeHubs": 4
+              },
+              {
+                "id": 0,
+                "cells": 293,
+                "buildings": 26,
+                "farms": 5,
+                "hubs": 3,
+                "wholeHubs": 1
+              },
+              {
+                "id": 2,
+                "cells": 175,
+                "buildings": 4,
+                "farms": 0,
+                "hubs": 1,
+                "wholeHubs": 0
+              },
+              {
+                "id": 4,
+                "cells": 130,
+                "buildings": 4,
+                "farms": 1,
+                "hubs": 1,
+                "wholeHubs": 0
+              }
+            ]
+          },
+          "after": {
+            "components": 5,
+            "servedComponents": 5,
+            "largestServedBuildings": 124,
+            "largestServedHubs": 8,
+            "totalHubs": 14,
+            "splitHubs": 4,
+            "unservedHubs": 0,
+            "largestWholeHubs": 5,
+            "disconnectedBuildings": 0,
+            "disconnectedFarms": 0,
+            "largest": [
+              {
+                "id": 1,
+                "cells": 1516,
+                "buildings": 124,
+                "farms": 27,
+                "hubs": 8,
+                "wholeHubs": 5
+              },
+              {
+                "id": 3,
+                "cells": 725,
+                "buildings": 63,
+                "farms": 3,
+                "hubs": 5,
+                "wholeHubs": 4
+              },
+              {
+                "id": 0,
+                "cells": 293,
+                "buildings": 26,
+                "farms": 5,
+                "hubs": 3,
+                "wholeHubs": 1
+              },
+              {
+                "id": 2,
+                "cells": 175,
+                "buildings": 4,
+                "farms": 0,
+                "hubs": 1,
+                "wholeHubs": 0
+              },
+              {
+                "id": 4,
+                "cells": 130,
+                "buildings": 4,
+                "farms": 1,
+                "hubs": 1,
+                "wholeHubs": 0
+              }
+            ]
+          },
+          "links": 0,
+          "newRoadCells": 0,
+          "remainingSafeGap": null,
+          "final": {
+            "components": 5,
+            "servedComponents": 5,
+            "largestServedBuildings": 141,
+            "largestServedHubs": 8,
+            "totalHubs": 14,
+            "splitHubs": 4,
+            "unservedHubs": 0,
+            "largestWholeHubs": 5,
+            "disconnectedBuildings": 0,
+            "disconnectedFarms": 0,
+            "largest": [
+              {
+                "id": 1,
+                "cells": 1521,
+                "buildings": 141,
+                "farms": 40,
+                "hubs": 8,
+                "wholeHubs": 5
+              },
+              {
+                "id": 3,
+                "cells": 731,
+                "buildings": 75,
+                "farms": 9,
+                "hubs": 5,
+                "wholeHubs": 4
+              },
+              {
+                "id": 0,
+                "cells": 298,
+                "buildings": 30,
+                "farms": 9,
+                "hubs": 3,
+                "wholeHubs": 1
+              },
+              {
+                "id": 4,
+                "cells": 130,
+                "buildings": 5,
+                "farms": 2,
+                "hubs": 1,
+                "wholeHubs": 0
+              },
+              {
+                "id": 2,
+                "cells": 175,
+                "buildings": 4,
+                "farms": 0,
+                "hubs": 1,
+                "wholeHubs": 0
+              }
+            ]
+          }
+        },
+        "after": {
+          "counts": {
+            "free": 3628,
+            "water": 17700,
+            "protected": 13824,
+            "legacy": 5596,
+            "road": 2883,
+            "field": 1329,
+            "building": 2262,
+            "plaza": 0,
+            "garden": 378
+          },
+          "cellArea": 1,
+          "developableArea": 13984,
+          "occupiedArea": 9565,
+          "newRoadArea": 791,
+          "provisionalCoverage": 0.683995995423341
+        },
+        "stageMs": {
+          "grid": 268,
+          "legacyInventory": 143,
+          "frontierAccess": 21,
+          "settlements": 59,
+          "agriculture": 45,
+          "infill": 111,
+          "compactFields": 24,
+          "compactParcels": 92,
+          "marketGardens": 47,
+          "frontierParcels": 220,
+          "frontierGardens": 34,
+          "roadConnectivity": 19,
+          "connectorGardens": 42,
+          "connectorParcels": 198,
+          "irregularFields": 211,
+          "farmWorkers": 10,
+          "freight": 60,
+          "supplementalFields": 178,
+          "fieldExpansion": 9,
+          "vacancyReport": 35,
+          "renderAndPrint": 77,
+          "population": 4
+        },
+        "supplementalFields": {
+          "count": 10,
+          "area": 68,
+          "regionCounts": {
+            "pilgrim": 1,
+            "central": 3,
+            "south": 1,
+            "north": 2,
+            "west": 2,
+            "desert-gate": 1
+          }
+        },
+        "fieldExpansion": {
+          "count": 4,
+          "area": 53,
+          "extensions": [
+            {
+              "id": "south-farm-2",
+              "area": 16
+            },
+            {
+              "id": "west-farm-7",
+              "area": 17
+            },
+            {
+              "id": "west-farm-8",
+              "area": 16
+            },
+            {
+              "id": "central-market-garden-4",
+              "area": 4
+            }
+          ]
+        }
+      }
+    },
+    "candidate2": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "groups": {
+        "meshes": 3277,
+        "opaqueGroupDraws": 8454,
+        "allGroups": 8466,
+        "multiMeshes": 2823,
+        "maxGroups": 9,
+        "casters": 1310
+      },
+      "build": {
+        "buildMs": 12913,
+        "prints": 1486,
+        "printMs": 4895,
+        "mpx": 8.8,
+        "top": []
+      },
+      "perf": {
+        "geometries": 30,
+        "groupsBefore": 2781,
+        "groupsAfter": 105,
+        "meshGroupsSaved": 2778,
+        "population": {
+          "legacy": 299,
+          "residents": 555,
+          "chunks": 14,
+          "activeChunks": 14,
+          "updatedResidents": 555,
+          "skippedResidents": 0
+        },
+        "meadow": {
+          "tuftsBefore": 850,
+          "tuftsDrawn": 507,
+          "flowersBefore": 330,
+          "flowersDrawn": 189,
+          "perFrameMatrixWrites": 0
+        }
+      },
+      "samples": {
+        "overview": [
+          {
+            "ms": 93.30000019073486,
+            "submitMs": 93.30000019073486,
+            "draws": 8521,
+            "triangles": 1652930,
+            "passes": 2
+          },
+          {
+            "ms": 104.7999997138977,
+            "submitMs": 104.7999997138977,
+            "draws": 8517,
+            "triangles": 1652922,
+            "passes": 2
+          },
+          {
+            "ms": 104.7999997138977,
+            "submitMs": 104.7999997138977,
+            "draws": 8517,
+            "triangles": 1652922,
+            "passes": 2
+          }
+        ],
+        "port": [
+          {
+            "ms": 37.30000019073486,
+            "submitMs": 37.30000019073486,
+            "draws": 3310,
+            "triangles": 1009136,
+            "passes": 2
+          },
+          {
+            "ms": 55.10000038146973,
+            "submitMs": 55.10000038146973,
+            "draws": 3573,
+            "triangles": 1010788,
+            "passes": 2
+          },
+          {
+            "ms": 48.40000009536743,
+            "submitMs": 48.30000019073486,
+            "draws": 3573,
+            "triangles": 1010788,
+            "passes": 2
+          }
+        ],
+        "west": [
+          {
+            "ms": 17.90000009536743,
+            "submitMs": 17.90000009536743,
+            "draws": 1105,
+            "triangles": 912858,
+            "passes": 2
+          },
+          {
+            "ms": 28.800000190734863,
+            "submitMs": 28.800000190734863,
+            "draws": 1105,
+            "triangles": 912858,
+            "passes": 2
+          },
+          {
+            "ms": 34.90000009536743,
+            "submitMs": 32.700000286102295,
+            "draws": 1105,
+            "triangles": 912858,
+            "passes": 2
+          }
+        ]
+      },
+      "errors": [],
+      "failed": [],
+      "warnings": [
+        "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently",
+        "papercraft fromDrawing (2.9 x 2.42): 2 separate parts; 7 % of the filled area was dropped, the largest part kept (overlap the parts, or cut them as separate cards)",
+        "papercraft fromDrawing (2.9 x 2.42): 2 separate parts; 7 % of the filled area was dropped, the largest part kept (overlap the parts, or cut them as separate cards)",
+        "papercraft: the build took 12.9 s, 1486 prints 4.9 s (8.8 Mpx). Slowest: finish folk.js:102 2x 956 ms; cardM card-cache.js:9 464x 820 ms; buildDesertZone desert.js:72 48x 367 ms; buildArcticZone arctic.js:202 32x 253 ms. __papercraft.printStats(); trims: references/three-js.md section 9"
+      ],
+      "world": {
+        "districts": 14,
+        "houses": 185,
+        "facilities": 70,
+        "residents": 555,
+        "farms": 60,
+        "farmWorkers": 60,
+        "render": {
+          "meshCount": 25,
+          "vertices": 19398,
+          "atlasTiles": 84,
+          "batched": 255,
+          "facilityArchetypes": 17
+        },
+        "freightRender": {
+          "meshCount": 2,
+          "batched": 33
+        },
+        "freight": {
+          "vehicles": 33,
+          "eligibleFarms": 52,
+          "unservedFarms": 27,
+          "receivers": 16,
+          "routeDistance": 697,
+          "period": 160,
+          "sampleStep": 0.5,
+          "skipped": [
+            "pilgrim-market-garden-2",
+            "irregular-field-3",
+            "irregular-field-18",
+            "pilgrim-market-garden-1",
+            "south-farm-2",
+            "central-farm-4",
+            "irregular-field-16",
+            "irregular-field-19",
+            "irregular-field-21",
+            "irregular-field-24",
+            "desert-gate-farm-1",
+            "west-farm-3",
+            "irregular-field-11",
+            "irregular-field-12",
+            "west-market-garden-6",
+            "west-market-garden-3",
+            "west-farm-10",
+            "west-market-garden-4",
+            "central-market-garden-4"
+          ]
+        },
+        "connectivity": {
+          "before": {
+            "components": 5,
+            "servedComponents": 5,
+            "largestServedBuildings": 124,
+            "largestServedHubs": 8,
+            "totalHubs": 14,
+            "splitHubs": 4,
+            "unservedHubs": 0,
+            "largestWholeHubs": 5,
+            "disconnectedBuildings": 0,
+            "disconnectedFarms": 0,
+            "largest": [
+              {
+                "id": 1,
+                "cells": 1516,
+                "buildings": 124,
+                "farms": 27,
+                "hubs": 8,
+                "wholeHubs": 5
+              },
+              {
+                "id": 3,
+                "cells": 725,
+                "buildings": 63,
+                "farms": 3,
+                "hubs": 5,
+                "wholeHubs": 4
+              },
+              {
+                "id": 0,
+                "cells": 293,
+                "buildings": 26,
+                "farms": 5,
+                "hubs": 3,
+                "wholeHubs": 1
+              },
+              {
+                "id": 2,
+                "cells": 175,
+                "buildings": 4,
+                "farms": 0,
+                "hubs": 1,
+                "wholeHubs": 0
+              },
+              {
+                "id": 4,
+                "cells": 130,
+                "buildings": 4,
+                "farms": 1,
+                "hubs": 1,
+                "wholeHubs": 0
+              }
+            ]
+          },
+          "after": {
+            "components": 5,
+            "servedComponents": 5,
+            "largestServedBuildings": 124,
+            "largestServedHubs": 8,
+            "totalHubs": 14,
+            "splitHubs": 4,
+            "unservedHubs": 0,
+            "largestWholeHubs": 5,
+            "disconnectedBuildings": 0,
+            "disconnectedFarms": 0,
+            "largest": [
+              {
+                "id": 1,
+                "cells": 1516,
+                "buildings": 124,
+                "farms": 27,
+                "hubs": 8,
+                "wholeHubs": 5
+              },
+              {
+                "id": 3,
+                "cells": 725,
+                "buildings": 63,
+                "farms": 3,
+                "hubs": 5,
+                "wholeHubs": 4
+              },
+              {
+                "id": 0,
+                "cells": 293,
+                "buildings": 26,
+                "farms": 5,
+                "hubs": 3,
+                "wholeHubs": 1
+              },
+              {
+                "id": 2,
+                "cells": 175,
+                "buildings": 4,
+                "farms": 0,
+                "hubs": 1,
+                "wholeHubs": 0
+              },
+              {
+                "id": 4,
+                "cells": 130,
+                "buildings": 4,
+                "farms": 1,
+                "hubs": 1,
+                "wholeHubs": 0
+              }
+            ]
+          },
+          "links": 0,
+          "newRoadCells": 0,
+          "remainingSafeGap": null,
+          "final": {
+            "components": 5,
+            "servedComponents": 5,
+            "largestServedBuildings": 141,
+            "largestServedHubs": 8,
+            "totalHubs": 14,
+            "splitHubs": 4,
+            "unservedHubs": 0,
+            "largestWholeHubs": 5,
+            "disconnectedBuildings": 0,
+            "disconnectedFarms": 0,
+            "largest": [
+              {
+                "id": 1,
+                "cells": 1521,
+                "buildings": 141,
+                "farms": 40,
+                "hubs": 8,
+                "wholeHubs": 5
+              },
+              {
+                "id": 3,
+                "cells": 731,
+                "buildings": 75,
+                "farms": 9,
+                "hubs": 5,
+                "wholeHubs": 4
+              },
+              {
+                "id": 0,
+                "cells": 298,
+                "buildings": 30,
+                "farms": 9,
+                "hubs": 3,
+                "wholeHubs": 1
+              },
+              {
+                "id": 4,
+                "cells": 130,
+                "buildings": 5,
+                "farms": 2,
+                "hubs": 1,
+                "wholeHubs": 0
+              },
+              {
+                "id": 2,
+                "cells": 175,
+                "buildings": 4,
+                "farms": 0,
+                "hubs": 1,
+                "wholeHubs": 0
+              }
+            ]
+          }
+        },
+        "after": {
+          "counts": {
+            "free": 3628,
+            "water": 17700,
+            "protected": 13824,
+            "legacy": 5596,
+            "road": 2883,
+            "field": 1329,
+            "building": 2262,
+            "plaza": 0,
+            "garden": 378
+          },
+          "cellArea": 1,
+          "developableArea": 13984,
+          "occupiedArea": 9565,
+          "newRoadArea": 791,
+          "provisionalCoverage": 0.683995995423341
+        },
+        "stageMs": {
+          "grid": 230,
+          "legacyInventory": 122,
+          "frontierAccess": 17,
+          "settlements": 63,
+          "agriculture": 56,
+          "infill": 99,
+          "compactFields": 33,
+          "compactParcels": 105,
+          "marketGardens": 54,
+          "frontierParcels": 202,
+          "frontierGardens": 34,
+          "roadConnectivity": 16,
+          "connectorGardens": 32,
+          "connectorParcels": 194,
+          "irregularFields": 211,
+          "farmWorkers": 10,
+          "freight": 40,
+          "supplementalFields": 112,
+          "fieldExpansion": 13,
+          "vacancyReport": 29,
+          "renderAndPrint": 71,
+          "population": 3
+        },
+        "supplementalFields": {
+          "count": 10,
+          "area": 68,
+          "regionCounts": {
+            "pilgrim": 1,
+            "central": 3,
+            "south": 1,
+            "north": 2,
+            "west": 2,
+            "desert-gate": 1
+          }
+        },
+        "fieldExpansion": {
+          "count": 4,
+          "area": 53,
+          "extensions": [
+            {
+              "id": "south-farm-2",
+              "area": 16
+            },
+            {
+              "id": "west-farm-7",
+              "area": 17
+            },
+            {
+              "id": "west-farm-8",
+              "area": 16
+            },
+            {
+              "id": "central-market-garden-4",
+              "area": 4
+            }
+          ]
+        }
+      }
+    },
+    "baseline2": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "groups": {
+        "meshes": 3276,
+        "opaqueGroupDraws": 8454,
+        "allGroups": 8466,
+        "multiMeshes": 2823,
+        "maxGroups": 9,
+        "casters": 1309
+      },
+      "build": {
+        "buildMs": 13095,
+        "prints": 1486,
+        "printMs": 5413,
+        "mpx": 8.8,
+        "top": []
+      },
+      "perf": {
+        "geometries": 30,
+        "groupsBefore": 2781,
+        "groupsAfter": 105,
+        "meshGroupsSaved": 2778,
+        "population": {
+          "legacy": 299,
+          "residents": 555,
+          "chunks": 13,
+          "activeChunks": 13,
+          "updatedResidents": 555,
+          "skippedResidents": 0
+        },
+        "meadow": {
+          "tuftsBefore": 850,
+          "tuftsDrawn": 514,
+          "flowersBefore": 330,
+          "flowersDrawn": 193,
+          "perFrameMatrixWrites": 0
+        }
+      },
+      "samples": {
+        "overview": [
+          {
+            "ms": 67.90000009536743,
+            "submitMs": 67.90000009536743,
+            "draws": 8519,
+            "triangles": 1652318,
+            "passes": 2
+          },
+          {
+            "ms": 105.19999980926514,
+            "submitMs": 105.09999990463257,
+            "draws": 8515,
+            "triangles": 1652310,
+            "passes": 2
+          },
+          {
+            "ms": 89.40000009536743,
+            "submitMs": 89.40000009536743,
+            "draws": 8515,
+            "triangles": 1652310,
+            "passes": 2
+          }
+        ],
+        "port": [
+          {
+            "ms": 31,
+            "submitMs": 31,
+            "draws": 3309,
+            "triangles": 1008620,
+            "passes": 2
+          },
+          {
+            "ms": 56.19999980926514,
+            "submitMs": 56.09999990463257,
+            "draws": 3572,
+            "triangles": 1010272,
+            "passes": 2
+          },
+          {
+            "ms": 42.80000019073486,
+            "submitMs": 42.700000286102295,
+            "draws": 3572,
+            "triangles": 1010272,
+            "passes": 2
+          }
+        ],
+        "west": [
+          {
+            "ms": 29.40000009536743,
+            "submitMs": 29.40000009536743,
+            "draws": 1105,
+            "triangles": 912246,
+            "passes": 2
+          },
+          {
+            "ms": 38.59999990463257,
+            "submitMs": 38.59999990463257,
+            "draws": 1105,
+            "triangles": 912246,
+            "passes": 2
+          },
+          {
+            "ms": 39.19999980926514,
+            "submitMs": 39.19999980926514,
+            "draws": 1105,
+            "triangles": 912246,
+            "passes": 2
+          }
+        ]
+      },
+      "errors": [],
+      "failed": [],
+      "warnings": [
+        "Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently",
+        "papercraft fromDrawing (2.9 x 2.42): 2 separate parts; 7 % of the filled area was dropped, the largest part kept (overlap the parts, or cut them as separate cards)",
+        "papercraft fromDrawing (2.9 x 2.42): 2 separate parts; 7 % of the filled area was dropped, the largest part kept (overlap the parts, or cut them as separate cards)",
+        "papercraft: the build took 13.1 s, 1486 prints 5.4 s (8.8 Mpx). Slowest: finish folk.js:102 2x 1398 ms; cardM card-cache.js:9 464x 836 ms; buildDesertZone desert.js:72 48x 347 ms; buildArcticZone arctic.js:202 32x 251 ms. __papercraft.printStats(); trims: references/three-js.md section 9"
+      ],
+      "world": {
+        "districts": 14,
+        "houses": 185,
+        "facilities": 70,
+        "residents": 555,
+        "farms": 50,
+        "farmWorkers": 50,
+        "render": {
+          "meshCount": 25,
+          "vertices": 19398,
+          "atlasTiles": 84,
+          "batched": 255,
+          "facilityArchetypes": 17
+        },
+        "freightRender": {
+          "meshCount": 2,
+          "batched": 30
+        },
+        "freight": {
+          "vehicles": 30,
+          "eligibleFarms": 44,
+          "unservedFarms": 20,
+          "receivers": 14,
+          "routeDistance": 639,
+          "period": 160,
+          "sampleStep": 0.5,
+          "skipped": [
+            "pilgrim-market-garden-2",
+            "irregular-field-3",
+            "pilgrim-market-garden-1",
+            "south-farm-2",
+            "central-farm-4",
+            "desert-gate-farm-1",
+            "west-farm-3",
+            "irregular-field-11",
+            "irregular-field-12",
+            "west-market-garden-6",
+            "west-market-garden-3",
+            "west-farm-10",
+            "west-market-garden-4",
+            "central-market-garden-4"
+          ]
+        },
+        "connectivity": {
+          "before": {
+            "components": 5,
+            "servedComponents": 5,
+            "largestServedBuildings": 124,
+            "largestServedHubs": 8,
+            "totalHubs": 14,
+            "splitHubs": 4,
+            "unservedHubs": 0,
+            "largestWholeHubs": 5,
+            "disconnectedBuildings": 0,
+            "disconnectedFarms": 0,
+            "largest": [
+              {
+                "id": 1,
+                "cells": 1516,
+                "buildings": 124,
+                "farms": 27,
+                "hubs": 8,
+                "wholeHubs": 5
+              },
+              {
+                "id": 3,
+                "cells": 725,
+                "buildings": 63,
+                "farms": 3,
+                "hubs": 5,
+                "wholeHubs": 4
+              },
+              {
+                "id": 0,
+                "cells": 293,
+                "buildings": 26,
+                "farms": 5,
+                "hubs": 3,
+                "wholeHubs": 1
+              },
+              {
+                "id": 2,
+                "cells": 175,
+                "buildings": 4,
+                "farms": 0,
+                "hubs": 1,
+                "wholeHubs": 0
+              },
+              {
+                "id": 4,
+                "cells": 130,
+                "buildings": 4,
+                "farms": 1,
+                "hubs": 1,
+                "wholeHubs": 0
+              }
+            ]
+          },
+          "after": {
+            "components": 5,
+            "servedComponents": 5,
+            "largestServedBuildings": 124,
+            "largestServedHubs": 8,
+            "totalHubs": 14,
+            "splitHubs": 4,
+            "unservedHubs": 0,
+            "largestWholeHubs": 5,
+            "disconnectedBuildings": 0,
+            "disconnectedFarms": 0,
+            "largest": [
+              {
+                "id": 1,
+                "cells": 1516,
+                "buildings": 124,
+                "farms": 27,
+                "hubs": 8,
+                "wholeHubs": 5
+              },
+              {
+                "id": 3,
+                "cells": 725,
+                "buildings": 63,
+                "farms": 3,
+                "hubs": 5,
+                "wholeHubs": 4
+              },
+              {
+                "id": 0,
+                "cells": 293,
+                "buildings": 26,
+                "farms": 5,
+                "hubs": 3,
+                "wholeHubs": 1
+              },
+              {
+                "id": 2,
+                "cells": 175,
+                "buildings": 4,
+                "farms": 0,
+                "hubs": 1,
+                "wholeHubs": 0
+              },
+              {
+                "id": 4,
+                "cells": 130,
+                "buildings": 4,
+                "farms": 1,
+                "hubs": 1,
+                "wholeHubs": 0
+              }
+            ]
+          },
+          "links": 0,
+          "newRoadCells": 0,
+          "remainingSafeGap": null,
+          "final": {
+            "components": 5,
+            "servedComponents": 5,
+            "largestServedBuildings": 141,
+            "largestServedHubs": 8,
+            "totalHubs": 14,
+            "splitHubs": 4,
+            "unservedHubs": 0,
+            "largestWholeHubs": 5,
+            "disconnectedBuildings": 0,
+            "disconnectedFarms": 0,
+            "largest": [
+              {
+                "id": 1,
+                "cells": 1521,
+                "buildings": 141,
+                "farms": 32,
+                "hubs": 8,
+                "wholeHubs": 5
+              },
+              {
+                "id": 3,
+                "cells": 731,
+                "buildings": 75,
+                "farms": 8,
+                "hubs": 5,
+                "wholeHubs": 4
+              },
+              {
+                "id": 0,
+                "cells": 298,
+                "buildings": 30,
+                "farms": 8,
+                "hubs": 3,
+                "wholeHubs": 1
+              },
+              {
+                "id": 4,
+                "cells": 130,
+                "buildings": 5,
+                "farms": 2,
+                "hubs": 1,
+                "wholeHubs": 0
+              },
+              {
+                "id": 2,
+                "cells": 175,
+                "buildings": 4,
+                "farms": 0,
+                "hubs": 1,
+                "wholeHubs": 0
+              }
+            ]
+          }
+        },
+        "after": {
+          "counts": {
+            "free": 3749,
+            "water": 17700,
+            "protected": 13824,
+            "legacy": 5596,
+            "road": 2883,
+            "field": 1208,
+            "building": 2262,
+            "plaza": 0,
+            "garden": 378
+          },
+          "cellArea": 1,
+          "developableArea": 13984,
+          "occupiedArea": 9444,
+          "newRoadArea": 791,
+          "provisionalCoverage": 0.6753432494279176
+        },
+        "stageMs": {
+          "grid": 227,
+          "legacyInventory": 125,
+          "frontierAccess": 16,
+          "settlements": 68,
+          "agriculture": 55,
+          "infill": 97,
+          "compactFields": 36,
+          "compactParcels": 103,
+          "marketGardens": 58,
+          "frontierParcels": 191,
+          "frontierGardens": 33,
+          "roadConnectivity": 13,
+          "connectorGardens": 34,
+          "connectorParcels": 239,
+          "irregularFields": 412,
+          "farmWorkers": 10,
+          "freight": 43,
+          "vacancyReport": 28,
+          "renderAndPrint": 69,
+          "population": 4
+        }
+      }
+    }
+  }
+}

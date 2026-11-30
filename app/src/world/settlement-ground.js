@@ -1,4 +1,5 @@
 import { PAGE } from './map-data.js';
+import {cultivatedCells} from './field-expansion.js';
 // Print planned streets, yards and footpaths directly onto the existing cardstock.
 // No additional plane, texture, or geometry per parcel is needed.
 export function printSettlements(sheet,plan){
@@ -19,14 +20,15 @@ export function printSettlements(sheet,plan){
  const cropColors={wheat:['#b7a66a','#d0bd7c'],barley:['#a99d66','#c1b47e'],vegetables:['#68834c','#92a65e'],cabbage:['#75955b','#a5b576'],potatoes:['#967e52','#ab955c'],olive:['#889463','#a7af78'],vineyard:['#758a58','#9aa36b']};
  for(const f of plan.farms||[]){
    const [base,row]=cropColors[f.crop]||cropColors.wheat;
-   if(f.cells){
+   const cells=cultivatedCells(f);
+   if(cells){
      // Fill the true connected footprint, with continuous row alignment and only exterior boundary strokes.
-     const occupied=new Set(f.cells.map(([x,z])=>x+':'+z));
-     g.fillStyle=base;for(const [x,z] of f.cells)g.fillRect(x-.5,z-.5,1,1);
+     const occupied=new Set(cells.map(([x,z])=>x+':'+z));
+     g.fillStyle=base;for(const [x,z] of cells)g.fillRect(x-.5,z-.5,1,1);
      g.strokeStyle=row;g.lineWidth=.18;g.beginPath();
-     for(const [x,z] of f.cells)for(const dz of [-.24,.24]){g.moveTo(x-.46,z+dz);g.lineTo(x+.46,z+dz);}
+     for(const [x,z] of cells)for(const dz of [-.24,.24]){g.moveTo(x-.46,z+dz);g.lineTo(x+.46,z+dz);}
      g.stroke();g.strokeStyle='#776d49';g.lineWidth=.11;g.beginPath();
-     for(const [x,z] of f.cells){
+     for(const [x,z] of cells){
        for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]])if(!occupied.has((x+dx)+':'+(z+dz))){
          const a=x+dx*.5,b=z+dz*.5;g.moveTo(a-dz*.5,b-dx*.5);g.lineTo(a+dz*.5,b+dx*.5);
        }

@@ -110,11 +110,13 @@ export function planRoadsideInfill(grid,plan,{maxAdditional=125}={}){
 
 // Allocate a real household member to the nearest reachable crop plot.
 // Residents keep their home IDs; fields become actual workplaces, not decorative extras.
-export function assignFarmWorkers(grid,plan){
+export function assignFarmWorkers(grid,plan,{preserve=false}={}){
+ const assigned=preserve?new Set(plan.farms.map(f=>f.workerId).filter(Boolean)):new Set();
  const adults=new Map();
- for(const r of plan.residents)if(r.kind!=='child'){if(!adults.has(r.homeId))adults.set(r.homeId,[]);adults.get(r.homeId).push(r);}
- let homes=plan.buildings.filter(b=>b.type==='house'&&adults.has(b.id)),field=destinationField(grid,homes),workers=0;
+ for(const r of plan.residents)if(r.kind!=='child'&&!assigned.has(r.id)){if(!adults.has(r.homeId))adults.set(r.homeId,[]);adults.get(r.homeId).push(r);}
+ let homes=plan.buildings.filter(b=>b.type==='house'&&adults.has(b.id)),field=destinationField(grid,homes),workers=assigned.size;
  for(const farm of plan.farms||[]){
+   if(preserve&&farm.workerId)continue;
    const found=field.find(farm.gate);if(!found)continue;
    const r=adults.get(found.target.id)?.shift();
    if(!r)continue;

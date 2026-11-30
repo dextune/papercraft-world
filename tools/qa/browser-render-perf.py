@@ -24,9 +24,11 @@ with sync_playwright() as p:
  h.restart();h.step(8,10);gl.finish();
  return {renderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),groups,build:h.printStats(0),living:window.__world.living,perf:window.__world.renderOptimization||null};}""")
  print('META',json.dumps({k:v for k,v in result.items() if k!='living'}),flush=True)
+ (out/'plan.json').write_text(json.dumps({'plan':page.evaluate('window.__world.livingPlan')}))
  result['samples']={}
- for shot in ['overview','port']:
+ for shot in (['overview','port','west'] if '--west' in sys.argv[3:] else ['overview','port']):
   if shot=='port':page.evaluate("()=>{const h=window.__papercraft;h.look(52,-6,95,1.5);h.step(0,1);h.post.renderer.getContext().finish();}")
+  if shot=='west':page.evaluate("()=>{const h=window.__papercraft;h.look(-125,-32,65,1.5);h.step(0,1);h.post.renderer.getContext().finish();}")
   page.screenshot(path=str(out/(shot+'.jpg')),type='jpeg',quality=88,timeout=90000)
   for i in range(3):
    v=page.evaluate("""()=>{const h=window.__papercraft,r=h.post.renderer,gl=r.getContext();gl.finish();r.info.autoReset=false;r.info.reset();let calls=0;const fn=r.render; r.render=function(...args){calls++;return fn.apply(this,args)};const start=performance.now();h.step(1/30,30);const submitted=performance.now()-start;gl.finish();const elapsed=performance.now()-start;r.render=fn;const m={ms:elapsed,submitMs:submitted,draws:r.info.render.calls,triangles:r.info.render.triangles,passes:calls};r.info.autoReset=true;return m;}""")

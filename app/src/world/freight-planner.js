@@ -10,7 +10,7 @@ function receiverRank(farm,b){
 }
 // Safe, orthogonal road centers only; no turns across a building parcel or water.
 // The source and destination are loading points on their registered access roads.
-export function planFreight(grid,plan,{limit=40,maxDistance=64,minDistance=4}={}){
+export function planFreight(grid,plan,{limit=40,maxDistance=64,minDistance=4,existing=[]}={}){
  const targets=plan.buildings.filter(b=>RECEIVERS.has(b.type));
  const fields=targets.map(b=>destinationField(grid,[b]));
  const candidates=[];
@@ -27,9 +27,12 @@ export function planFreight(grid,plan,{limit=40,maxDistance=64,minDistance=4}={}
  }
  // Serve the constrained farms first, with deterministic ties.
  candidates.sort((a,b)=>a.options.length-b.options.length||a.options[0].score-b.options[0].score||a.farm.id.localeCompare(b.farm.id));
- const deliveries=[],tracks=[],reserved=new Set(),skipped=[];
+ // Optional additive pass: retain previously verified deliveries and phases.
+ const deliveries=existing.slice(),tracks=existing.map(d=>{const track=freightTrack(d.route);return {track,offset:freightPhaseOffset(track,d.phase)};});
+ const reserved=new Set(existing.map(d=>d.route[0].join(':'))),served=new Set(existing.map(d=>d.originId)),skipped=[];
  for(const {farm,options} of candidates){
    if(deliveries.length>=limit)break;
+   if(served.has(farm.id))continue;
    let accepted=false;
    for(const o of options){
      const first=o.route[0].join(':');

@@ -1,18 +1,32 @@
 // Audit the actual browser-generated plan, not an independently regenerated fixture.
 // Usage: node tools/qa/audit-living-plan.mjs /path/to/browser-result.json
 import {readFileSync} from 'node:fs';
+import {originalFieldCells,cultivatedCells} from '../../app/src/world/field-expansion.js';
 import {landClass} from '../../app/src/world/development-mask.js';
 const input=JSON.parse(readFileSync(process.argv[2],'utf8'));
 const plan=input.plan??input;
 const {buildings,farms,residents}=plan;
 const parcels=[...buildings.map(b=>({id:b.id,...b.parcel})),...farms];
-const pieces=parcels.flatMap(p=>p.cells?p.cells.map(([x,z])=>({id:p.id,x,z,w:1,d:1})): [p]);
+const pieces=parcels.flatMap(p=>{const cells=cultivatedCells(p);return cells?cells.map(([x,z])=>({id:p.id,x,z,w:1,d:1})): [p];});
 const invalidFieldShapes=[];
 for(const f of farms.filter(f=>f.cells)){
  const set=new Set(f.cells.map(p=>p.join(':'))),seen=new Set(),q=[f.cells[0]];
  for(let i=0;i<q.length;i++){const [x,z]=q[i],k=x+':'+z;if(seen.has(k))continue;seen.add(k);
  for(const [a,b] of [[x+1,z],[x-1,z],[x,z+1],[x,z-1]])if(set.has(a+':'+b)&&!seen.has(a+':'+b))q.push([a,b]);}
  if(set.size!==f.cells.length||seen.size!==set.size||f.area!==set.size||set.size<6||!set.has(f.workPoint?.join(':'))||Math.abs(f.gate[0]-f.workPoint[0])+Math.abs(f.gate[1]-f.workPoint[1])!==1)invalidFieldShapes.push(f.id);
+}
+const invalidFieldExtensions=[];
+for(const f of farms.filter(f=>f.extensionCells?.length)){
+ const original=originalFieldCells(f),combined=cultivatedCells(f);
+ if(!original||!combined||!f.workerId){invalidFieldExtensions.push(f.id);continue;}
+ const keys=new Set(combined.map(p=>p.join(':'))),seen=new Set(),q=[original[0]];
+ for(let i=0;i<q.length;i++){
+   const [x,z]=q[i],k=x+':'+z;if(seen.has(k))continue;seen.add(k);
+   for(const [a,b] of [[x+1,z],[x-1,z],[x,z+1],[x,z-1]])if(keys.has(a+':'+b)&&!seen.has(a+':'+b))q.push([a,b]);
+ }
+ if(keys.size!==combined.length||seen.size!==keys.size||f.extensionCells.length>Math.min(32,original.length)||
+    f.extensionCells.some(([x,z])=>!Number.isInteger(x-.5)||!Number.isInteger(z-.5)||Math.min(...original.map(([a,b])=>Math.abs(x-a)+Math.abs(z-b)))>5))
+   invalidFieldExtensions.push(f.id);
 }
 const footprints=buildings.map(b=>({...b,w:Math.abs(Math.sin(b.yaw))>.5?b.d:b.w,d:Math.abs(Math.sin(b.yaw))>.5?b.w:b.d}));
 const houses=new Set(buildings.filter(b=>b.type==='house').map(b=>b.id));
@@ -39,6 +53,6 @@ for(const r of residents){
    }
  }
 }
-const result={parcels:parcels.length,residents:residents.length,terrainViolations:terrain,parcelOverlaps:overlaps,invalidFieldShapes,invalidResidentReferences:references,sampledOtherNewBuildingCrossings:crossings};
+const result={parcels:parcels.length,residents:residents.length,terrainViolations:terrain,parcelOverlaps:overlaps,invalidFieldShapes,invalidFieldExtensions,invalidResidentReferences:references,sampledOtherNewBuildingCrossings:crossings};
 console.log(JSON.stringify(result,null,2));
-if(invalidFieldShapes.length||terrain.length||overlaps.length||references.length||crossings.length)process.exitCode=1;
+if(invalidFieldShapes.length||invalidFieldExtensions.length||terrain.length||overlaps.length||references.length||crossings.length)process.exitCode=1;
