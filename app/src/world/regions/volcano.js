@@ -1,3 +1,4 @@
+import { ISLAND_TYPES, chooseRuralType, islandFootprint } from '../../assets/buildings/rural-home-types.js';
 // zone_volcano.js — the volcanic island E: the layered cone with a glowing crater, uv-scrolled lava
 // ribbons running down to the sea, ember bursts and a smoke column on a continuous eruption loop,
 // a lit-window village at the shore and sailing ships fleeing offshore. Idioms copied from
@@ -261,21 +262,28 @@ export function buildVolcanoZone(H, zone, folk, ctx) {
   }
 
   // ---- the village on the east shore: lit-window houses clustered at the water's edge
-  const houses = [];
+  const houses = [], homeTypes=[];
   const spots = [[0, 0], [2.6, 1.2], [-2.4, 1.4], [1.2, 2.8], [-1.4, 3.2], [3.4, 3.0], [-3.2, -0.8]];
   spots.forEach(([ox, oz], i) => {
     const hx = VILLAGE.x + ox, hz = VILLAGE.z + oz;
     if (hx > zone.cx + zone.w / 2 - 7.5) return;
     const w = 1.5 + rng() * 0.5, d = 1.2 + rng() * 0.4, hh = 1.1 + rng() * 0.5;
-    const fp = [[-w / 2, 0], [w / 2, 0], [w / 2, -d], [-w / 2, -d]];
+    const type=chooseRuralType(homeTypes,ISLAND_TYPES,hx,hz), r=ISLAND_TYPES[type];
+    homeTypes.push({x:hx,z:hz,type});
+    const fp = islandFootprint(w*r.w,d*r.d,r.cut);
+    const facade=P=>{wallPaint(P);if(r.floors===2){
+      const {box}=P;
+      P.layer(q=>{for(const x of [.15,.63])q.fillRect(box.x0+box.w*x,box.y0+box.h*.72,box.w*.22,box.h*.14);},C.ink,{lip:.3,shadow:.3});
+    }};
     const node = prismFold(fp, {
-      h: hh, roof: 'gable', paper: H.paper, seed: seed(), thickness: 0.08, edgeWidth: 0.06,
-      paints: { wall: wallPaint, roof: roofHousePaint },
+      h: hh*r.wall, roof: r.roof, roofH: r.roofH??0, paper: H.paper, seed: seed(), thickness: 0.08, edgeWidth: 0.06,
+      paints: { wall: facade, roof: roofHousePaint },
       print: { ...H.cardOpts(hx, hz), pxPerUnit: 34, effects: 0 },
     });
     node.userData.follow(1);
     const handle = H.popup(null, null, { node, x: hx, z: hz, yaw: (rng() - 0.5) * 0.5, height: hh + 0.7, level: true, sway: 0 });
     H.glowing(handle.group);
+    node.name='legacy-volcano-home:'+type;node.userData.homeAnchor=[hx,hz];
     houses.push({ h: handle, node, x: hx, z: hz });
   });
 
