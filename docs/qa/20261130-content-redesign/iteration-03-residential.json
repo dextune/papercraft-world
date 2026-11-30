@@ -1,0 +1,98 @@
+{
+  "homes": 185,
+  "regional": {
+    "central": {
+      "homes": 33,
+      "shapes": {
+        "guild-gable": 16,
+        "courtyard-ell": 17
+      },
+      "nearestRepeat": 2,
+      "nearestPairs": 33,
+      "dominantShare": 0.5151515151515151,
+      "repeatRate": 0.06060606060606061
+    },
+    "port": {
+      "homes": 18,
+      "shapes": {
+        "canal-stepped": 10,
+        "merchant-tower": 8
+      },
+      "nearestRepeat": 3,
+      "nearestPairs": 18,
+      "dominantShare": 0.5555555555555556,
+      "repeatRate": 0.16666666666666666
+    },
+    "west": {
+      "homes": 60,
+      "shapes": {
+        "woodcutters-saltbox": 33,
+        "forest-longhouse": 27
+      },
+      "nearestRepeat": 3,
+      "nearestPairs": 60,
+      "dominantShare": 0.55,
+      "repeatRate": 0.05
+    },
+    "desert-gate": {
+      "homes": 15,
+      "shapes": {
+        "oasis-terrace": 6,
+        "windcatcher-house": 9
+      },
+      "nearestRepeat": 1,
+      "nearestPairs": 15,
+      "dominantShare": 0.6,
+      "repeatRate": 0.06666666666666667
+    },
+    "southeast": {
+      "homes": 24,
+      "shapes": {
+        "fisher-shed": 12,
+        "harbor-bay-house": 12
+      },
+      "nearestRepeat": 1,
+      "nearestPairs": 24,
+      "dominantShare": 0.5,
+      "repeatRate": 0.041666666666666664
+    },
+    "north": {
+      "homes": 14,
+      "shapes": {
+        "alpine-chalet": 6,
+        "station-cottage": 8
+      },
+      "nearestRepeat": 1,
+      "nearestPairs": 14,
+      "dominantShare": 0.5714285714285714,
+      "repeatRate": 0.07142857142857142
+    },
+    "south": {
+      "homes": 10,
+      "shapes": {
+        "farm-lantern": 5,
+        "farmstead-lean-to": 5
+      },
+      "nearestRepeat": 3,
+      "nearestPairs": 10,
+      "dominantShare": 0.5,
+      "repeatRate": 0.3
+    },
+    "pilgrim": {
+      "homes": 11,
+      "shapes": {
+        "pilgrim-turret": 5,
+        "cloister-house": 6
+      },
+      "nearestRepeat": 1,
+      "nearestPairs": 11,
+      "dominantShare": 0.5454545454545454,
+      "repeatRate": 0.09090909090909091
+    }
+  },
+  "nearestRepeat": 15,
+  "nearestPairs": 185,
+  "baselinePrimaryRoof": "gable",
+  "baselinePrimaryRoofRepeat": 1,
+  "repeatRate": 0.08108108108108109
+}

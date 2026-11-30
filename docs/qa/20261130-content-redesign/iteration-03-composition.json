@@ -1,0 +1,147 @@
+{
+  "settings": {
+    "neighborRadius": 12,
+    "rowTolerance": 0.15
+  },
+  "regions": {
+    "central": {
+      "buildings": 46,
+      "homes": 33,
+      "facilities": 13,
+      "facilityTypes": [
+        "bakery",
+        "clinic",
+        "market",
+        "school",
+        "town-hall",
+        "workshop"
+      ],
+      "axisAligned": 46,
+      "nearestPairs": 46,
+      "parallelPairs": 36,
+      "alignedPairs": 14,
+      "medianNeighborDistance": 5,
+      "homesWithLocalFacility": 33,
+      "medianLocalFacilityDistance": 8.86
+    },
+    "port": {
+      "buildings": 25,
+      "homes": 18,
+      "facilities": 7,
+      "facilityTypes": [
+        "market",
+        "shipwright",
+        "warehouse",
+        "workshop"
+      ],
+      "axisAligned": 25,
+      "nearestPairs": 24,
+      "parallelPairs": 13,
+      "alignedPairs": 6,
+      "medianNeighborDistance": 3.21,
+      "homesWithLocalFacility": 18,
+      "medianLocalFacilityDistance": 9.137
+    },
+    "west": {
+      "buildings": 82,
+      "homes": 60,
+      "facilities": 22,
+      "facilityTypes": [
+        "inn",
+        "sawmill",
+        "warehouse",
+        "workshop"
+      ],
+      "axisAligned": 82,
+      "nearestPairs": 82,
+      "parallelPairs": 58,
+      "alignedPairs": 27,
+      "medianNeighborDistance": 3.77,
+      "homesWithLocalFacility": 60,
+      "medianLocalFacilityDistance": 5
+    },
+    "desert-gate": {
+      "buildings": 21,
+      "homes": 15,
+      "facilities": 6,
+      "facilityTypes": [
+        "caravanserai",
+        "well-house",
+        "workshop"
+      ],
+      "axisAligned": 21,
+      "nearestPairs": 21,
+      "parallelPairs": 16,
+      "alignedPairs": 8,
+      "medianNeighborDistance": 4,
+      "homesWithLocalFacility": 15,
+      "medianLocalFacilityDistance": 5
+    },
+    "southeast": {
+      "buildings": 33,
+      "homes": 24,
+      "facilities": 9,
+      "facilityTypes": [
+        "fish-market",
+        "inn",
+        "shipwright",
+        "warehouse"
+      ],
+      "axisAligned": 33,
+      "nearestPairs": 33,
+      "parallelPairs": 19,
+      "alignedPairs": 8,
+      "medianNeighborDistance": 3.501,
+      "homesWithLocalFacility": 24,
+      "medianLocalFacilityDistance": 4.69
+    },
+    "north": {
+      "buildings": 18,
+      "homes": 14,
+      "facilities": 4,
+      "facilityTypes": [
+        "school",
+        "station"
+      ],
+      "axisAligned": 18,
+      "nearestPairs": 18,
+      "parallelPairs": 12,
+      "alignedPairs": 2,
+      "medianNeighborDistance": 3.195,
+      "homesWithLocalFacility": 14,
+      "medianLocalFacilityDistance": 6.823
+    },
+    "south": {
+      "buildings": 15,
+      "homes": 10,
+      "facilities": 5,
+      "facilityTypes": [
+        "barn",
+        "mill",
+        "workshop"
+      ],
+      "axisAligned": 15,
+      "nearestPairs": 15,
+      "parallelPairs": 11,
+      "alignedPairs": 4,
+      "medianNeighborDistance": 3.64,
+      "homesWithLocalFacility": 10,
+      "medianLocalFacilityDistance": 6.023
+    },
+    "pilgrim": {
+      "buildings": 15,
+      "homes": 11,
+      "facilities": 4,
+      "facilityTypes": [
+        "chapel"
+      ],
+      "axisAligned": 15,
+      "nearestPairs": 14,
+      "parallelPairs": 8,
+      "alignedPairs": 2,
+      "medianNeighborDistance": 3.162,
+      "homesWithLocalFacility": 11,
+      "medianLocalFacilityDistance": 10.77
+    }
+  }
+}

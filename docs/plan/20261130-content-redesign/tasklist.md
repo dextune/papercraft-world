@@ -14,3 +14,5 @@
 - R1 candidate implemented and static/unit/independent plan tests passed; performance acceptance and full visual verification pending. See [iteration 01](../../qa/20261130-content-redesign/iteration-01.md). Candidate branch content-redesign-r1; do not start from scratch. No task checked complete until gates are verified.
 
 - R1 follow-up: [iteration 02](../../qa/20261130-content-redesign/iteration-02.md) indexed the planar cards; preliminary matched pair only, no performance or visual gate acceptance. Continue from candidate e87024357ab715892bcbc2e9aa0ec3e30660dd32.
+
+- R1 follow-up: [iteration 03](../../qa/20261130-content-redesign/iteration-03.md) completes the reverse-order comparison and adds actual-plan composition diagnostics. Full hard gates remain open; candidate world code is not promoted.
