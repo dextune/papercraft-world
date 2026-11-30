@@ -1,0 +1,463 @@
+{
+  "baseline": "7bf111e35923a27cc4e4c4964df60ebed6420e86",
+  "candidate": "9e023f86feb6c9c8bf04ee74d7b76b424d3bcb47",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "viewport": [
+    960,
+    540
+  ],
+  "seed": 12345,
+  "planIdentical": true,
+  "planSHA256": "269d5496ef1abe5a1f29697d25092f14c2228e8cb2e6c0bb01a385b5a943f089",
+  "status": "candidate-not-accepted-performance-unverified",
+  "baselineMetrics": {
+    "build": {
+      "buildMs": 12611,
+      "prints": 1486,
+      "printMs": 4783,
+      "mpx": 8.8,
+      "top": []
+    },
+    "samples": {
+      "overview": [
+        {
+          "ms": 70.5,
+          "submitMs": 70.5,
+          "draws": 8532,
+          "triangles": 1651814,
+          "passes": 2
+        },
+        {
+          "ms": 81.90000009536743,
+          "submitMs": 81.90000009536743,
+          "draws": 8528,
+          "triangles": 1651806,
+          "passes": 2
+        },
+        {
+          "ms": 87.90000009536743,
+          "submitMs": 87.80000019073486,
+          "draws": 8528,
+          "triangles": 1651806,
+          "passes": 2
+        }
+      ],
+      "port": [
+        {
+          "ms": 32.09999990463257,
+          "submitMs": 32.09999990463257,
+          "draws": 3223,
+          "triangles": 944932,
+          "passes": 2
+        },
+        {
+          "ms": 58.90000009536743,
+          "submitMs": 58.90000009536743,
+          "draws": 3486,
+          "triangles": 946584,
+          "passes": 2
+        },
+        {
+          "ms": 40.69999980926514,
+          "submitMs": 40.5,
+          "draws": 3486,
+          "triangles": 946584,
+          "passes": 2
+        }
+      ],
+      "west": [
+        {
+          "ms": 19,
+          "submitMs": 19,
+          "draws": 958,
+          "triangles": 514068,
+          "passes": 2
+        },
+        {
+          "ms": 23.799999713897705,
+          "submitMs": 23.799999713897705,
+          "draws": 958,
+          "triangles": 514068,
+          "passes": 2
+        },
+        {
+          "ms": 30.40000009536743,
+          "submitMs": 28.100000381469727,
+          "draws": 958,
+          "triangles": 514068,
+          "passes": 2
+        }
+      ]
+    },
+    "errors": [],
+    "failed": []
+  },
+  "candidateMetrics": {
+    "build": {
+      "buildMs": 16653,
+      "prints": 1486,
+      "printMs": 6528,
+      "mpx": 8.8,
+      "top": []
+    },
+    "samples": {
+      "overview": [
+        {
+          "ms": 90.30000019073486,
+          "submitMs": 90.30000019073486,
+          "draws": 8532,
+          "triangles": 1655874,
+          "passes": 2
+        },
+        {
+          "ms": 87.90000009536743,
+          "submitMs": 87.90000009536743,
+          "draws": 8528,
+          "triangles": 1655866,
+          "passes": 2
+        },
+        {
+          "ms": 90.2999997138977,
+          "submitMs": 90.19999980926514,
+          "draws": 8528,
+          "triangles": 1655866,
+          "passes": 2
+        }
+      ],
+      "port": [
+        {
+          "ms": 36.59999990463257,
+          "submitMs": 36.59999990463257,
+          "draws": 3222,
+          "triangles": 947282,
+          "passes": 2
+        },
+        {
+          "ms": 54.19999980926514,
+          "submitMs": 54.09999990463257,
+          "draws": 3485,
+          "triangles": 948934,
+          "passes": 2
+        },
+        {
+          "ms": 45.09999990463257,
+          "submitMs": 45.09999990463257,
+          "draws": 3485,
+          "triangles": 948934,
+          "passes": 2
+        }
+      ],
+      "west": [
+        {
+          "ms": 18,
+          "submitMs": 17.899999618530273,
+          "draws": 958,
+          "triangles": 515362,
+          "passes": 2
+        },
+        {
+          "ms": 26.800000190734863,
+          "submitMs": 26.700000286102295,
+          "draws": 958,
+          "triangles": 515362,
+          "passes": 2
+        },
+        {
+          "ms": 29.5,
+          "submitMs": 26.90000009536743,
+          "draws": 958,
+          "triangles": 515362,
+          "passes": 2
+        }
+      ]
+    },
+    "errors": [],
+    "failed": []
+  },
+  "baselineRender": {
+    "meshCount": 25,
+    "vertices": 19398,
+    "atlasTiles": 84,
+    "batched": 255,
+    "facilityArchetypes": 17
+  },
+  "candidateRender": {
+    "meshCount": 25,
+    "vertices": 26538,
+    "atlasTiles": 84,
+    "batched": 255,
+    "residentialArchetypes": 16,
+    "residentialCounts": {
+      "guild-gable": 16,
+      "courtyard-ell": 17,
+      "oasis-terrace": 6,
+      "windcatcher-house": 9,
+      "alpine-chalet": 6,
+      "station-cottage": 8,
+      "pilgrim-turret": 5,
+      "cloister-house": 6,
+      "canal-stepped": 10,
+      "merchant-tower": 8,
+      "farm-lantern": 5,
+      "farmstead-lean-to": 5,
+      "fisher-shed": 12,
+      "harbor-bay-house": 12,
+      "forest-longhouse": 27,
+      "woodcutters-saltbox": 33
+    },
+    "facilityArchetypes": 17
+  },
+  "baselineRetest": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "build": {
+      "buildMs": 12559,
+      "prints": 1486,
+      "printMs": 4882,
+      "mpx": 8.8,
+      "top": []
+    },
+    "render": {
+      "meshCount": 25,
+      "vertices": 19398,
+      "atlasTiles": 84,
+      "batched": 255,
+      "facilityArchetypes": 17
+    },
+    "shots": {
+      "overview": [
+        {
+          "ms": 113.90000009536743,
+          "draws": 8530,
+          "triangles": 1651810
+        },
+        {
+          "ms": 118.39999961853027,
+          "draws": 8528,
+          "triangles": 1651784
+        },
+        {
+          "ms": 127.2999997138977,
+          "draws": 8528,
+          "triangles": 1651784
+        },
+        {
+          "ms": 136.5,
+          "draws": 8528,
+          "triangles": 1651784
+        },
+        {
+          "ms": 98.10000038146973,
+          "draws": 8525,
+          "triangles": 1651624
+        },
+        {
+          "ms": 119.7999997138977,
+          "draws": 8522,
+          "triangles": 1651612
+        },
+        {
+          "ms": 127.7000002861023,
+          "draws": 8522,
+          "triangles": 1651612
+        },
+        {
+          "ms": 117.2999997138977,
+          "draws": 8564,
+          "triangles": 1654167
+        },
+        {
+          "ms": 110.2000002861023,
+          "draws": 8567,
+          "triangles": 1654327
+        },
+        {
+          "ms": 109.5,
+          "draws": 8567,
+          "triangles": 1654327
+        },
+        {
+          "ms": 101,
+          "draws": 8569,
+          "triangles": 1654353
+        },
+        {
+          "ms": 109.7999997138977,
+          "draws": 8569,
+          "triangles": 1654353
+        },
+        {
+          "ms": 104.2000002861023,
+          "draws": 8569,
+          "triangles": 1654353
+        },
+        {
+          "ms": 113.7999997138977,
+          "draws": 8569,
+          "triangles": 1654353
+        },
+        {
+          "ms": 108.69999980926514,
+          "draws": 8605,
+          "triangles": 1654545
+        }
+      ],
+      "port": [
+        {
+          "ms": 39.19999980926514,
+          "draws": 3468,
+          "triangles": 946534
+        },
+        {
+          "ms": 41.80000019073486,
+          "draws": 3468,
+          "triangles": 946534
+        },
+        {
+          "ms": 37.5,
+          "draws": 3468,
+          "triangles": 946534
+        },
+        {
+          "ms": 39.69999980926514,
+          "draws": 3468,
+          "triangles": 946534
+        },
+        {
+          "ms": 36,
+          "draws": 3465,
+          "triangles": 946374
+        },
+        {
+          "ms": 43.09999990463257,
+          "draws": 3465,
+          "triangles": 946374
+        },
+        {
+          "ms": 5220.5,
+          "draws": 3465,
+          "triangles": 946374
+        },
+        {
+          "ms": 44.40000009536743,
+          "draws": 3465,
+          "triangles": 946374
+        },
+        {
+          "ms": 803,
+          "draws": 3468,
+          "triangles": 946534
+        },
+        {
+          "ms": 2525.0999999046326,
+          "draws": 3468,
+          "triangles": 946534
+        },
+        {
+          "ms": 246.2000002861023,
+          "draws": 3468,
+          "triangles": 946534
+        },
+        {
+          "ms": 49.299999713897705,
+          "draws": 3468,
+          "triangles": 946534
+        },
+        {
+          "ms": 3310.4000000953674,
+          "draws": 3468,
+          "triangles": 946534
+        },
+        {
+          "ms": 141.2000002861023,
+          "draws": 3468,
+          "triangles": 946534
+        },
+        {
+          "ms": 40.799999713897705,
+          "draws": 3468,
+          "triangles": 946534
+        }
+      ],
+      "west": [
+        {
+          "ms": 19.800000190734863,
+          "draws": 958,
+          "triangles": 514090
+        },
+        {
+          "ms": 17.199999809265137,
+          "draws": 958,
+          "triangles": 514090
+        },
+        {
+          "ms": 25.200000286102295,
+          "draws": 958,
+          "triangles": 514090
+        },
+        {
+          "ms": 22.399999618530273,
+          "draws": 958,
+          "triangles": 514090
+        },
+        {
+          "ms": 20.800000190734863,
+          "draws": 955,
+          "triangles": 513908
+        },
+        {
+          "ms": 22.199999809265137,
+          "draws": 955,
+          "triangles": 513908
+        },
+        {
+          "ms": 3114.7000002861023,
+          "draws": 955,
+          "triangles": 513908
+        },
+        {
+          "ms": 28.5,
+          "draws": 955,
+          "triangles": 513908
+        },
+        {
+          "ms": 2425.199999809265,
+          "draws": 958,
+          "triangles": 514068
+        },
+        {
+          "ms": 1189.2000002861023,
+          "draws": 958,
+          "triangles": 514068
+        },
+        {
+          "ms": 3615.199999809265,
+          "draws": 958,
+          "triangles": 514090
+        },
+        {
+          "ms": 3758.699999809265,
+          "draws": 958,
+          "triangles": 514090
+        },
+        {
+          "ms": 3468.2000002861023,
+          "draws": 958,
+          "triangles": 514090
+        },
+        {
+          "ms": 3655,
+          "draws": 955,
+          "triangles": 511670
+        },
+        {
+          "ms": 3412.4000000953674,
+          "draws": 955,
+          "triangles": 511670
+        }
+      ]
+    },
+    "errors": [],
+    "failed": []
+  },
+  "retestStatus": "aborted after baseline stalls up to 5220ms; candidate retest interrupted, no paired conclusion"
+}

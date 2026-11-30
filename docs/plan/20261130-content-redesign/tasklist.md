@@ -8,3 +8,7 @@
 - [ ] R6: regional industry/life and prop sets, independently validate routes and collisions.
 - [ ] R7: full visual and performance gates; independent evaluation of four dimensions (each >=9).
 - [ ] R8: fix remaining failures and repeat. No completion based on quantities alone.
+
+## Resume
+- R0 partially complete: matched overview/port/west evidence and prior plan audit; full legacy/landmark inventory, all eight close shots and independent scoring pending.
+- R1 candidate implemented and static/unit/independent plan tests passed; performance acceptance and full visual verification pending. See [iteration 01](../../qa/20261130-content-redesign/iteration-01.md). Candidate branch content-redesign-r1; do not start from scratch. No task checked complete until gates are verified.
