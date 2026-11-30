@@ -26,3 +26,5 @@
 - R1 follow-up: [iteration 07](../../qa/20261130-content-redesign/iteration-07.md), candidate 00fc70208c40db8fce717aa76a5e305a36be746f on content-redesign-r7, port-house unfolded shadow batching. No new structural type count or main world-code promotion.
 
 - R1 follow-up: [iteration 08](../../qa/20261130-content-redesign/iteration-08.md), independent candidate 7bc97776f971f2e8e49c2fdef4677fb56494eee0 on content-redesign-r8: central hamlet and volcanic island home diversity. No world-code promotion; full hard gates remain open.
+
+- R1 follow-up: [iteration 09](../../qa/20261130-content-redesign/iteration-09.md), candidate ae62c3b39c4794274e4de11924567fa67a5368b8: 38 settlement recipes and three mass-dependent facade grammars. Full gates remain open; no main world-code promotion.

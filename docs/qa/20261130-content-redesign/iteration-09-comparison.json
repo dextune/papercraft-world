@@ -1,0 +1,250 @@
+{
+  "baseline": "13c35bd6ed5b2f75a9ebc85d413852be7787c817",
+  "candidate": "ae62c3b39c4794274e4de11924567fa67a5368b8",
+  "measurements": {
+    "overview": {
+      "baseline": {
+        "P50": 169.39999985694885,
+        "P95": 196,
+        "draws": 8529.0,
+        "triangles": 1651808.0
+      },
+      "candidate": {
+        "P50": 111.69999980926514,
+        "P95": 157.7000002861023,
+        "draws": 8529.0,
+        "triangles": 1655538.0
+      }
+    },
+    "heartland": {
+      "baseline": {
+        "P50": 38.69999980926514,
+        "P95": 70.09999990463257,
+        "draws": 2479.0,
+        "triangles": 676565.0
+      },
+      "candidate": {
+        "P50": 38.25,
+        "P95": 63.69999980926514,
+        "draws": 2479.0,
+        "triangles": 678491.0
+      }
+    },
+    "west": {
+      "baseline": {
+        "P50": 32.49999976158142,
+        "P95": 37.90000009536743,
+        "draws": 850.0,
+        "triangles": 456627.0
+      },
+      "candidate": {
+        "P50": 29.100000143051147,
+        "P95": 33.5,
+        "draws": 850.0,
+        "triangles": 457599.0
+      }
+    },
+    "port-homes": {
+      "baseline": {
+        "P50": 39.25,
+        "P95": 51.30000019073486,
+        "draws": 2001.0,
+        "triangles": 535448.0
+      },
+      "candidate": {
+        "P50": 30.34999990463257,
+        "P95": 39.09999990463257,
+        "draws": 2001.0,
+        "triangles": 537378.0
+      }
+    }
+  },
+  "planIdentical": true,
+  "baseErrors": [],
+  "candidateErrors": [],
+  "baselineRender": {
+    "meshCount": 25,
+    "vertices": 19398,
+    "atlasTiles": 84,
+    "batched": 255,
+    "facilityArchetypes": 17
+  },
+  "candidateRender": {
+    "meshCount": 25,
+    "vertices": 18448,
+    "atlasTiles": 82,
+    "batched": 255,
+    "residentialArchetypes": 38,
+    "residentialCounts": {
+      "guild-gable": 5,
+      "courtyard-ell": 6,
+      "guild-jettied": 6,
+      "market-mansard": 5,
+      "guild-corner-turret": 5,
+      "guild-split-level": 6,
+      "oasis-terrace": 4,
+      "windcatcher-house": 3,
+      "oasis-domed": 4,
+      "desert-court-towers": 4,
+      "alpine-chalet": 3,
+      "station-cottage": 3,
+      "snow-saltbox": 4,
+      "railway-villa": 4,
+      "pilgrim-turret": 3,
+      "cloister-house": 2,
+      "pilgrim-buttress": 3,
+      "hill-vault-house": 3,
+      "canal-stepped": 4,
+      "merchant-tower": 5,
+      "canal-bell-gable": 4,
+      "quayside-arcade": 5,
+      "farm-lantern": 2,
+      "farmstead-lean-to": 3,
+      "thatch-cottage": 3,
+      "farm-courtyard-wing": 2,
+      "fisher-shed": 6,
+      "harbor-bay-house": 6,
+      "fishermans-boathouse": 6,
+      "coastal-watch-house": 6,
+      "forest-longhouse": 8,
+      "woodcutters-saltbox": 7,
+      "forest-a-frame": 7,
+      "foresters-crosswing": 7,
+      "logging-bunkhouse": 7,
+      "woodland-lookout": 8,
+      "forest-croft": 8,
+      "forest-step-house": 8
+    },
+    "facilityArchetypes": 17
+  },
+  "assignment": {
+    "homes": 185,
+    "regional": {
+      "central": {
+        "homes": 33,
+        "shapes": {
+          "courtyard-ell": 6,
+          "guild-corner-turret": 5,
+          "guild-jettied": 6,
+          "guild-gable": 5,
+          "guild-split-level": 6,
+          "market-mansard": 5
+        },
+        "nearestRepeat": 0,
+        "nearestPairs": 33,
+        "dominantShare": 0.18181818181818182,
+        "repeatRate": 0
+      },
+      "port": {
+        "homes": 18,
+        "shapes": {
+          "merchant-tower": 5,
+          "quayside-arcade": 5,
+          "canal-stepped": 4,
+          "canal-bell-gable": 4
+        },
+        "nearestRepeat": 0,
+        "nearestPairs": 18,
+        "dominantShare": 0.2777777777777778,
+        "repeatRate": 0
+      },
+      "west": {
+        "homes": 60,
+        "shapes": {
+          "forest-longhouse": 8,
+          "woodland-lookout": 8,
+          "foresters-crosswing": 7,
+          "forest-croft": 8,
+          "woodcutters-saltbox": 7,
+          "forest-a-frame": 7,
+          "forest-step-house": 8,
+          "logging-bunkhouse": 7
+        },
+        "nearestRepeat": 0,
+        "nearestPairs": 60,
+        "dominantShare": 0.13333333333333333,
+        "repeatRate": 0
+      },
+      "desert-gate": {
+        "homes": 15,
+        "shapes": {
+          "windcatcher-house": 3,
+          "desert-court-towers": 4,
+          "oasis-terrace": 4,
+          "oasis-domed": 4
+        },
+        "nearestRepeat": 0,
+        "nearestPairs": 15,
+        "dominantShare": 0.26666666666666666,
+        "repeatRate": 0
+      },
+      "southeast": {
+        "homes": 24,
+        "shapes": {
+          "coastal-watch-house": 6,
+          "fishermans-boathouse": 6,
+          "fisher-shed": 6,
+          "harbor-bay-house": 6
+        },
+        "nearestRepeat": 0,
+        "nearestPairs": 24,
+        "dominantShare": 0.25,
+        "repeatRate": 0
+      },
+      "north": {
+        "homes": 14,
+        "shapes": {
+          "snow-saltbox": 4,
+          "alpine-chalet": 3,
+          "railway-villa": 4,
+          "station-cottage": 3
+        },
+        "nearestRepeat": 0,
+        "nearestPairs": 14,
+        "dominantShare": 0.2857142857142857,
+        "repeatRate": 0
+      },
+      "south": {
+        "homes": 10,
+        "shapes": {
+          "farmstead-lean-to": 3,
+          "thatch-cottage": 3,
+          "farm-lantern": 2,
+          "farm-courtyard-wing": 2
+        },
+        "nearestRepeat": 0,
+        "nearestPairs": 10,
+        "dominantShare": 0.3,
+        "repeatRate": 0
+      },
+      "pilgrim": {
+        "homes": 11,
+        "shapes": {
+          "pilgrim-turret": 3,
+          "cloister-house": 2,
+          "pilgrim-buttress": 3,
+          "hill-vault-house": 3
+        },
+        "nearestRepeat": 0,
+        "nearestPairs": 11,
+        "dominantShare": 0.2727272727272727,
+        "repeatRate": 0
+      }
+    },
+    "nearestRepeat": 0,
+    "nearestPairs": 185,
+    "baselinePrimaryRoof": "gable",
+    "baselinePrimaryRoofRepeat": 1,
+    "repeatRate": 0
+  },
+  "audit": {
+    "parcels": 315,
+    "residents": 555,
+    "terrainViolations": [],
+    "parcelOverlaps": [],
+    "invalidFieldShapes": [],
+    "invalidFieldExtensions": [],
+    "invalidResidentReferences": [],
+    "sampledOtherNewBuildingCrossings": []
+  }
+}
