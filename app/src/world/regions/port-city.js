@@ -1,3 +1,4 @@
+import { batchUnfoldedShadows } from '../../shared/rendering/folded-shadow-batch.js';
 import { PORT_HOME_TYPES, portHomeMasses } from '../../assets/buildings/legacy-home-masses.js';
 import { assignLegacyRoofs } from '../../assets/buildings/legacy-roof-profiles.js';
 import { createCardFactory } from '../../shared/materials/card-cache.js';
@@ -634,8 +635,9 @@ export function buildPortZone(H, zone, folk, ctx) {
   HOUSE_SPOTS.forEach(([hx, hz, hyaw, k], i) => {
     const node = houseNodes[k](roofTypes[i]);
     node.name = 'legacy-port-home:'+roofTypes[i];
-    H.popup(null, null, { node, x: hx, z: hz, yaw: hyaw, height: 4.2, level: true });
+    const homeH = H.popup(null, null, { node, x: hx, z: hz, yaw: hyaw, height: 4.2, level: true });
     H.glowing(node);
+    batchUnfoldedShadows(H,node,homeH);
   });
 
   // warehouses along the waterfront north edge of the bay, gable ends to the water
