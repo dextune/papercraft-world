@@ -1,3 +1,6 @@
+import { batchUnfoldedShadows } from '../../shared/rendering/folded-shadow-batch.js';
+import { PORT_HOME_TYPES, portHomeMasses } from '../../assets/buildings/legacy-home-masses.js';
+import { assignLegacyRoofs } from '../../assets/buildings/legacy-roof-profiles.js';
 import { createCardFactory } from '../../shared/materials/card-cache.js';
 import { createFoldedBox } from '../../assets/buildings/folded-box.js';
 // zone_port.js — the port city, heart of the wide world: the stepped canal locks with their narrowboat descending
@@ -242,6 +245,38 @@ const housePaint = (tone, litShare) => (P) => {
   P.marks('dab', { color: '#2a1e16', alpha: 0.22, size: 0.06, density: 0.6 });
   P.innerShade('#241a12', { alpha: 0.26, blurPx: 6 });
 };
+// Story layout, entrance and shutters are authored independently of roof/colour.
+function portResidencePaint(kind,floors,tone) { return P=>{
+  const {box}=P, x=box.x0,y=box.y0,w=box.w,h=box.h;
+  const plaster=kind==='cottage'||kind==='terrace';
+  P.gradient(plaster?'#cbb999':P2.mix('#a07859',tone,.5),plaster?'#93816a':'#654636',.12);
+  P.felt(.5);
+  P.marks(plaster?'dab':'brick',{color:'#554032',alpha:.24,size:.06,width:1,density:.9});
+  const door=(q)=>q.fillRect(x+w*(kind==='merchant'?.42:.09),y+h*.04,w*.20,h/floors*.70);
+  const windows=(q)=>{
+    for(let f=0;f<floors;f++){
+      const bottom=y+h*(f+.24)/floors;
+      const cols=kind==='merchant'?2:kind==='terrace'?3:2;
+      for(let i=0;i<cols;i++){
+        if(f===0&&((kind==='merchant'&&i===0)||(kind!=='merchant'&&i===0)))continue;
+        const cx=x+w*(i+.5)/cols,ww=w*(kind==='shop'&&f===0?.34:.16);
+        q.fillRect(cx-ww/2,bottom,ww,h/floors*.38);
+      }
+    }
+  };
+  P.layer(door,'#50382a',{lip:.3,shadow:.4});
+  P.layer(windows,'#e5c798',{lip:.3,shadow:.4});
+  P.glow(windows);
+  P.draw(q=>{
+    q.fillStyle='#594737';
+    for(let f=1;f<floors;f++)q.fillRect(x,y+h*f/floors,w,h*.026);
+    if(kind==='terrace'||kind==='cottage'){
+      q.fillRect(x+w*.02,y,w*.055,h);q.fillRect(x+w*.925,y,w*.055,h);
+    }
+    if(kind==='shop')q.fillRect(x+w*.05,y+h*.84/floors,w*.9,h*.045);
+  });
+  P.innerShade('#302418',{alpha:.24,blurPx:5});
+};}
 function paintGable(P) {
   const { box } = P;
   P.gradient('#6a4c3e', '#46322a', 0.1); P.felt(0.5);
@@ -574,11 +609,22 @@ export function buildPortZone(H, zone, folk, ctx) {
     { ck: 'hB', w: 3.9, d: 3.1, wallH: 3.0, roofH: 1.5, lit: 0.4, tone: '#6a5a46' },
     { ck: 'hC', w: 2.9, d: 2.4, wallH: 2.2, roofH: 1.1, lit: 0.65, tone: '#7c4438' },
   ];
-  const houseNodes = houseClasses.map((hc, i) => () => boxShared({
-    w: hc.w, d: hc.d, wallH: hc.wallH, roofH: hc.roofH, paper: H.paper, seed: seed(),
-    paints: { front: housePaint(hc.tone, hc.lit), gable: paintGable, roof: paintRoof },
-    print: { ...H.cardOpts(52, -6), pxPerUnit: 26 }, cacheKey: hc.ck,
-  }));
+  // Individual mass and storey layouts; materials are cached by class/recipe/part.
+  const houseNodes = houseClasses.map(hc => kind => {
+    const group = new THREE.Group(), parts = portHomeMasses(kind,hc), houseSeed=seed();
+    parts.forEach((p,i)=>{
+      const child=boxShared({
+        ...p, roofProfile:p.profile, paper:H.paper, seed:houseSeed+i*101,
+        paints:{front:portResidencePaint(p.facade,p.floors,hc.tone),gable:paintGable,roof:paintRoof},
+        print:{...H.cardOpts(52,-6),pxPerUnit:26},cacheKey:hc.ck+':'+kind+':'+i,
+      });
+      child.position.set(p.x,0,-p.z);group.add(child);
+    });
+    const foldingParts=group.children.slice();
+    group.userData.follow=p=>{for(const child of foldingParts)child.userData.follow(p);};
+    group.userData.follow(1);
+    return group;
+  });
   // [x, z, yaw, class] — east cluster around the church, north row behind the quay, west bank row
   const HOUSE_SPOTS = [
     [57, -16, 0.1, 0], [61.5, -15, -0.06, 1], [65.5, -14.5, 0.08, 2], [69.5, -13.5, -0.1, 0],
@@ -586,10 +632,14 @@ export function buildPortZone(H, zone, folk, ctx) {
     [55, -23, 0.2, 1], [60, -24, 0, 2], [66, -23, -0.08, 0], [71, -21, 0.12, 1],
     [37.5, -12, PI - 0.1, 1], [36, -17, PI + 0.12, 2], [37.8, -22, PI - 0.05, 0], [34.5, -8, PI + 0.06, 2],
   ];
+  const roofTypes = assignLegacyRoofs(HOUSE_SPOTS,Object.keys(PORT_HOME_TYPES));
   HOUSE_SPOTS.forEach(([hx, hz, hyaw, k], i) => {
-    const node = houseNodes[k]();
-    H.popup(null, null, { node, x: hx, z: hz, yaw: hyaw, height: 4.2, level: true });
+    const node = houseNodes[k](roofTypes[i]);
+    node.name = 'legacy-port-home:'+roofTypes[i];
+    node.userData.homeAnchor=[hx,hz];
+    const homeH = H.popup(null, null, { node, x: hx, z: hz, yaw: hyaw, height: 4.2, level: true });
     H.glowing(node);
+    batchUnfoldedShadows(H,node,homeH);
   });
 
   // warehouses along the waterfront north edge of the bay, gable ends to the water

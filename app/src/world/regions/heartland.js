@@ -1,3 +1,4 @@
+import { RURAL_TYPES, chooseRuralType } from '../../assets/buildings/rural-home-types.js';
 import { createCardFactory } from '../../shared/materials/card-cache.js';
 import { createFoldedBox } from '../../assets/buildings/folded-box.js';
 // village.js — the settled heartland: one continuous countryside strung along the cart-track roads printed into
@@ -20,7 +21,7 @@ const boxShared = createFoldedBox(cardM);
 // -----------------------------------------------------------------------------------------------------------------
 // paints: cottage walls (lit warm windows), thatch and turf roofs, the tree, the haystack, the windmill
 // -----------------------------------------------------------------------------------------------------------------
-const cotPaint = (tone, litShare) => (P) => {
+const cotPaint = (tone, litShare, floors=1) => (P) => {
   const { box } = P;
   P.gradient(P2.mix('#8a7258', tone, 0.3), P2.mix('#5e4c3a', tone, 0.3), 0.1); P.felt(0.5);
   P.marks('brick', { color: '#453826', alpha: 0.3, size: 0.07, width: 1.0, density: 0.9 });
@@ -39,6 +40,9 @@ const cotPaint = (tone, litShare) => (P) => {
     P.layer((q) => { q.fillRect(box.x0 + box.w * 0.72, box.y0 + box.h * 0.3, box.w * 0.2, box.h * 0.3); }, '#ffd9a0', { lip: 0.3, shadow: 0.4 });
     P.glow((q) => { q.fillRect(box.x0 + box.w * 0.72, box.y0 + box.h * 0.3, box.w * 0.2, box.h * 0.3); });
   }
+  if(floors===2) P.layer(q=>{
+    for(const x of [.16,.64])q.fillRect(box.x0+box.w*x,box.y0+box.h*.72,box.w*.19,box.h*.18);
+  }, '#26323e', {lip:.3,shadow:.4});
   P.marks('dab', { color: '#2e2418', alpha: 0.2, size: 0.05, density: 0.6 });
   P.innerShade('#241c12', { alpha: 0.24, blurPx: 5 });
 };
@@ -196,6 +200,7 @@ export function buildVillageZone(H, rect, folk, ctx) {
   let pieces = treeSpots.length;
   const HAY_PTS = P2.shape.mound(P2.rng(33), { w: 1.6, h: 1.0, lobes: 5 });
   const HAY_MATS = H.printed(HAY_PTS, paintHay, { res: 0.7, cross: true });
+  const homes=[];
   for (const [hx, hz, n, tone] of HAMLETS) {
     for (let i = 0; i < n; i++) {
       const k = i % 2;
@@ -204,11 +209,16 @@ export function buildVillageZone(H, rect, folk, ctx) {
       const a = (i / n) * PI * 1.5 + rng() * 0.5;
       const x = hx + Math.cos(a) * (2.6 + rng() * 1.6), z = hz + Math.sin(a) * (1.8 + rng() * 1.4);
       if (blocked(x, z)) continue;
+      const type=chooseRuralType(homes,RURAL_TYPES,x,z), r=RURAL_TYPES[type];
+      homes.push({x,z,type});
       const node = boxShared({
-        w: cc.w, d: cc.d, wallH: cc.wallH, roofH: cc.roofH, paper: H.paper, seed: seed(),
-        paints: { front: cotPaint(tone, cc.lit), gable: paintCotGable, roof: paintThatch },
-        print: { ...H.cardOpts(x, z), pxPerUnit: 24 }, cacheKey: cc.ck,
+        w: cc.w*r.w, d: cc.d*r.d, wallH: cc.wallH*r.wall, roofH: cc.roofH*r.roof,
+        roofProfile:r.profile, paper: H.paper, seed: seed(),
+        paints: { front: cotPaint(tone, cc.lit,r.floors), gable: paintCotGable, roof: paintThatch },
+        print: { ...H.cardOpts(x, z), pxPerUnit: 24 }, cacheKey: cc.ck+':'+type,
       });
+      node.name='legacy-heartland-home:'+type;
+      node.userData.homeAnchor=[x,z];
       H.popup(null, null, { node, x, z, yaw: rng() * 0.8 - 0.4 + (rng() < 0.5 ? 0 : PI), height: cc.wallH + cc.roofH, level: true });
       H.glowing(node);
       pieces++;
