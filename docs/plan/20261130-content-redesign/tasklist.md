@@ -16,3 +16,5 @@
 - R1 follow-up: [iteration 02](../../qa/20261130-content-redesign/iteration-02.md) indexed the planar cards; preliminary matched pair only, no performance or visual gate acceptance. Continue from candidate e87024357ab715892bcbc2e9aa0ec3e30660dd32.
 
 - R1 follow-up: [iteration 03](../../qa/20261130-content-redesign/iteration-03.md) completes the reverse-order comparison and adds actual-plan composition diagnostics. Full hard gates remain open; candidate world code is not promoted.
+
+- R1 follow-up: [iteration 04](../../qa/20261130-content-redesign/iteration-04.md) prioritizes housing diversity: 34 recipe candidates across eight regions; nearest assigned same-type pairs 0/185 on prior plan. Continue candidate b9313c9e25c846c9b02d067194b0316b7f087789 (branch content-redesign-r4). Full hard gates and independent visual scoring remain open.
