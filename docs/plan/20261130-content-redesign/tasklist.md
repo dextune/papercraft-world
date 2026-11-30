@@ -24,3 +24,5 @@
 - R1 legacy follow-up: [iteration 06](../../qa/20261130-content-redesign/iteration-06.md), candidate 73030acbd0a45247aca2dd6518b2bba45fa8b774 on content-redesign-r6. Six assigned port residence mass/facade recipes, 0/16 nearest repetition. Hard gates remain pending, no main world-code promotion. Prioritize card draw reduction and wider legacy coverage.
 
 - R1 follow-up: [iteration 07](../../qa/20261130-content-redesign/iteration-07.md), candidate 00fc70208c40db8fce717aa76a5e305a36be746f on content-redesign-r7, port-house unfolded shadow batching. No new structural type count or main world-code promotion.
+
+- R1 follow-up: [iteration 08](../../qa/20261130-content-redesign/iteration-08.md), independent candidate 7bc97776f971f2e8e49c2fdef4677fb56494eee0 on content-redesign-r8: central hamlet and volcanic island home diversity. No world-code promotion; full hard gates remain open.

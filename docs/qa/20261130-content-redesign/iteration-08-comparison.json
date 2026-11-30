@@ -1,0 +1,84 @@
+{
+  "baseline": "0fab25bcacf96130dc08eb3e2d8466dcbb4be910",
+  "candidate": "7bc97776f971f2e8e49c2fdef4677fb56494eee0",
+  "measurements": {
+    "overview": {
+      "baseline": {
+        "P50": 106.14999985694885,
+        "P95": 130.69999980926514,
+        "draws": 8528.0,
+        "triangles": 1651795.0
+      },
+      "candidate": {
+        "P50": 113.25,
+        "P95": 169.19999980926514,
+        "draws": 8609.0,
+        "triangles": 1652475.0
+      }
+    },
+    "heartland": {
+      "baseline": {
+        "P50": 43.049999952316284,
+        "P95": 59.59999990463257,
+        "draws": 2490.0,
+        "triangles": 676937.0
+      },
+      "candidate": {
+        "P50": 34.65000009536743,
+        "P95": 63.40000009536743,
+        "draws": 2517.0,
+        "triangles": 677561.0
+      }
+    },
+    "volcano": {
+      "baseline": {
+        "P50": 28.200000047683716,
+        "P95": 41.40000009536743,
+        "draws": 923.0,
+        "triangles": 323505.0
+      },
+      "candidate": {
+        "P50": 34.950000047683716,
+        "P95": 43.90000009536743,
+        "draws": 974.0,
+        "triangles": 323981.0
+      }
+    }
+  },
+  "homes": {
+    "legacy-volcano-home": {
+      "instances": 6,
+      "types": {
+        "ash-court": 1,
+        "watch-house": 2,
+        "tiled-cottage": 1,
+        "clipped-stone-home": 1,
+        "beacon-home": 1
+      },
+      "nearestSame": 0
+    },
+    "legacy-heartland-home": {
+      "instances": 14,
+      "types": {
+        "long-thatch": 2,
+        "crooked-croft": 4,
+        "loom-house": 4,
+        "low-byre": 2,
+        "granary-home": 2
+      },
+      "nearestSame": 0
+    }
+  },
+  "changedPlanKeys": [
+    "after",
+    "before",
+    "buildings",
+    "districts",
+    "farms",
+    "freight",
+    "frontierParcels",
+    "residents"
+  ],
+  "baseErrors": [],
+  "candidateErrors": []
+}
