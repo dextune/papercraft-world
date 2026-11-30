@@ -1,0 +1,160 @@
+{
+  "base": "be5435ccce588468c71ee8002bbe142ccfd864bf",
+  "candidate": "d537a4641da4438f8f3e5cdde7cede94a687d744",
+  "maskCells": 47600,
+  "maskDifferences": 0,
+  "maskSha256": [
+    "4f9304e8364076d5fa2b3c9a73b04b6d29e206f75b8a91f0f824d5be3432bed9",
+    "4f9304e8364076d5fa2b3c9a73b04b6d29e206f75b8a91f0f824d5be3432bed9"
+  ],
+  "maskEqual": true,
+  "planEqual": true,
+  "sameR12Plan": true,
+  "samplesPerShot": 20,
+  "warmupPerShot": 3,
+  "order": [
+    "candidate",
+    "base"
+  ],
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "edgeBatchCount": 30,
+  "edgeRestoreOK": true,
+  "edgeOriginalGroups": 191,
+  "edgeBatchVertices": 5196,
+  "shots": {
+    "overview": {
+      "base": {
+        "p50": 107.3,
+        "p95": 117.9,
+        "draws": 8566,
+        "triangles": 1654247
+      },
+      "candidate": {
+        "p50": 117.6,
+        "p95": 147.9,
+        "draws": 8236,
+        "triangles": 1661621
+      },
+      "r12Historical": {
+        "p50": 115.8,
+        "p95": 181.7,
+        "draws": 8359,
+        "triangles": 1659169
+      },
+      "p50Ratio": 1.096,
+      "p95Ratio": 1.2545,
+      "r12HistoricalJpegPixelDiff": {
+        "pixels": 518400,
+        "anyChannelDifferent": 0,
+        "meanAbsoluteChannelError": 0.0,
+        "maxChannelError": 0
+      }
+    },
+    "heartland": {
+      "base": {
+        "p50": 34.4,
+        "p95": 57.1,
+        "draws": 2493,
+        "triangles": 677075
+      },
+      "candidate": {
+        "p50": 32.25,
+        "p95": 39.8,
+        "draws": 2120,
+        "triangles": 680063
+      },
+      "r12Historical": {
+        "p50": 36.95,
+        "p95": 85.7,
+        "draws": 2142,
+        "triangles": 679899
+      },
+      "p50Ratio": 0.9375,
+      "p95Ratio": 0.697,
+      "r12HistoricalJpegPixelDiff": {
+        "pixels": 518400,
+        "anyChannelDifferent": 95600,
+        "meanAbsoluteChannelError": 1.3294,
+        "maxChannelError": 218
+      }
+    },
+    "west": {
+      "base": {
+        "p50": 22.7,
+        "p95": 41.1,
+        "draws": 852,
+        "triangles": 457070
+      },
+      "candidate": {
+        "p50": 24.6,
+        "p95": 40.9,
+        "draws": 824,
+        "triangles": 458082
+      },
+      "r12Historical": {
+        "p50": 26.7,
+        "p95": 38.2,
+        "draws": 824,
+        "triangles": 457862
+      },
+      "p50Ratio": 1.0837,
+      "p95Ratio": 0.9951
+    },
+    "port-homes": {
+      "base": {
+        "p50": 39.7,
+        "p95": 52.8,
+        "draws": 2001,
+        "triangles": 535426
+      },
+      "candidate": {
+        "p50": 34.1,
+        "p95": 55,
+        "draws": 1625,
+        "triangles": 539048
+      },
+      "r12Historical": {
+        "p50": 34.85,
+        "p95": 53.5,
+        "draws": 1686,
+        "triangles": 539030
+      },
+      "p50Ratio": 0.8589,
+      "p95Ratio": 1.0417,
+      "r12HistoricalJpegPixelDiff": {
+        "pixels": 518400,
+        "anyChannelDifferent": 97068,
+        "meanAbsoluteChannelError": 1.1427,
+        "maxChannelError": 247
+      }
+    },
+    "volcano": {
+      "base": {
+        "p50": 33.6,
+        "p95": 44,
+        "draws": 923,
+        "triangles": 323505
+      },
+      "candidate": {
+        "p50": 22.2,
+        "p95": 30.2,
+        "draws": 878,
+        "triangles": 325235
+      },
+      "r12Historical": {
+        "p50": 26.05,
+        "p95": 33.9,
+        "draws": 872,
+        "triangles": 325219
+      },
+      "p50Ratio": 0.6607,
+      "p95Ratio": 0.6864,
+      "r12HistoricalJpegPixelDiff": {
+        "pixels": 518400,
+        "anyChannelDifferent": 47107,
+        "meanAbsoluteChannelError": 0.3526,
+        "maxChannelError": 186
+      }
+    }
+  }
+}
