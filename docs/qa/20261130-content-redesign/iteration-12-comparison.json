@@ -1,0 +1,131 @@
+{
+  "base": "fecb47179d5849b03dc8c0fa526731c9eb9495b8",
+  "candidate": "7d5a3e774c42ab741c36e6b0a0db8f05c623903d",
+  "maskCells": 47600,
+  "maskDifferences": 0,
+  "maskSha256": [
+    "4f9304e8364076d5fa2b3c9a73b04b6d29e206f75b8a91f0f824d5be3432bed9",
+    "4f9304e8364076d5fa2b3c9a73b04b6d29e206f75b8a91f0f824d5be3432bed9"
+  ],
+  "maskEqual": true,
+  "planEqual": true,
+  "sameR11Plan": true,
+  "samplesPerShot": 12,
+  "order": [
+    "candidate",
+    "base"
+  ],
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "shots": {
+    "overview": {
+      "base": {
+        "p50": 112.45,
+        "p95": 172.4,
+        "draws": 8528,
+        "triangles": 1651795
+      },
+      "candidate": {
+        "p50": 115.8,
+        "p95": 181.7,
+        "draws": 8359,
+        "triangles": 1659169
+      },
+      "r11Historical": {
+        "p50": 106.7,
+        "p95": 137.9,
+        "draws": 8359,
+        "triangles": 1659169
+      },
+      "p50Ratio": 1.0298,
+      "p95Ratio": 1.0539
+    },
+    "heartland": {
+      "base": {
+        "p50": 49.65,
+        "p95": 85.1,
+        "draws": 2490,
+        "triangles": 676937
+      },
+      "candidate": {
+        "p50": 36.95,
+        "p95": 85.7,
+        "draws": 2142,
+        "triangles": 679899
+      },
+      "r11Historical": {
+        "p50": 37.35,
+        "p95": 54.9,
+        "draws": 2142,
+        "triangles": 679899
+      },
+      "p50Ratio": 0.7442,
+      "p95Ratio": 1.0071
+    },
+    "west": {
+      "base": {
+        "p50": 29.05,
+        "p95": 46.7,
+        "draws": 852,
+        "triangles": 456850
+      },
+      "candidate": {
+        "p50": 26.7,
+        "p95": 38.2,
+        "draws": 824,
+        "triangles": 457862
+      },
+      "r11Historical": {
+        "p50": 30.75,
+        "p95": 58.3,
+        "draws": 824,
+        "triangles": 457862
+      },
+      "p50Ratio": 0.9191,
+      "p95Ratio": 0.818
+    },
+    "port-homes": {
+      "base": {
+        "p50": 28.6,
+        "p95": 58.1,
+        "draws": 1995,
+        "triangles": 535424
+      },
+      "candidate": {
+        "p50": 34.85,
+        "p95": 53.5,
+        "draws": 1686,
+        "triangles": 539030
+      },
+      "r11Historical": {
+        "p50": 32.35,
+        "p95": 52.2,
+        "draws": 1686,
+        "triangles": 539030
+      },
+      "p50Ratio": 1.2185,
+      "p95Ratio": 0.9208
+    },
+    "volcano": {
+      "base": {
+        "p50": 22.7,
+        "p95": 49.6,
+        "draws": 923,
+        "triangles": 323505
+      },
+      "candidate": {
+        "p50": 26.05,
+        "p95": 33.9,
+        "draws": 872,
+        "triangles": 325219
+      },
+      "r11Historical": {
+        "p50": 31.0,
+        "p95": 56.7,
+        "draws": 872,
+        "triangles": 325219
+      },
+      "p50Ratio": 1.1476,
+      "p95Ratio": 0.6835
+    }
+  }
+}
