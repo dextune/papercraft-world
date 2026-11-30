@@ -32,3 +32,5 @@
 - R1 integration: [iteration 10](../../qa/20261130-content-redesign/iteration-10.md), rendered candidate 89383a995a7624d766c4b9f02285c8855aeea076, content-redesign-r10. Settlement and legacy variants integrated; occupancy and timing gates fail, no world-code promotion.
 
 - R1 integration follow-up: [iteration 11](../../qa/20261130-content-redesign/iteration-11.md), candidate 12dcf6920ac3b460cd88149b758ddd61abeacd81, content-redesign-r11. Exact legacy cell mask and generated plan preserved for seed 12345; close-view timing gates still fail; no world-code promotion.
+
+- R1 follow-up: [iteration 12](../../qa/20261130-content-redesign/iteration-12.md), candidate 7d5a3e774c42ab741c36e6b0a0db8f05c623903d, content-redesign-r12. Recipe-specific roof material grammar, no structural count increase; hard gates open, no world-code promotion.
