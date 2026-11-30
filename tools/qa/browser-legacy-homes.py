@@ -38,6 +38,25 @@ with sync_playwright() as p:
    v=page.evaluate("""()=>{const h=window.__papercraft,r=h.post.renderer,gl=r.getContext();gl.finish();r.info.autoReset=false;r.info.reset();let calls=0;const fn=r.render; r.render=function(...args){calls++;return fn.apply(this,args)};const start=performance.now();h.step(1/30,30);const submitted=performance.now()-start;gl.finish();const elapsed=performance.now()-start;r.render=fn;const m={ms:elapsed,submitMs:submitted,draws:r.info.render.calls,triangles:r.info.render.triangles,passes:calls};r.info.autoReset=true;return m;}""")
    print('SAMPLE',shot,i,json.dumps(v),flush=True)
    result['samples'].setdefault(shot,[]).append(v)
+ # Validate actual open/closed shadow state after the matched timing samples.
+ if result.get('legacyHomes'):
+  result['foldedShadowAudit']=page.evaluate('''()=>{const h=window.__papercraft,roots=[];
+   h.scene.traverse(o=>{if(o.name.startsWith('legacy-port-home:'))roots.push(o)});
+   const read=()=>roots.map(root=>{root.updateWorldMatrix(true,true);
+    const originals=[],proxies=[];root.traverse(m=>{if(m.isMesh)(m.name==='unfolded-shadow-batch'?proxies:originals).push(m)});
+    const eligible=originals.filter(m=>m.geometry.boundingSphere?.radius>=1.2);
+    let expectedVertices=0,maxError=0,actualVertices=0;
+    if(proxies.length===1){const proxy=proxies[0],dst=proxy.geometry.attributes.position;
+      actualVertices=dst.count;
+      for(const m of eligible){const src=m.geometry.attributes.position,ix=m.geometry.index,count=ix?ix.count:src.count;
+        for(let j=0;j<count;j++){const i=ix?ix.getX(j):j,k=expectedVertices+j;
+          const x=src.getX(i),y=src.getY(i),z=src.getZ(i),a=m.matrixWorld.elements,b=proxy.matrixWorld.elements;
+          const X=dst.getX(k),Y=dst.getY(k),Z=dst.getZ(k);
+          maxError=Math.max(maxError,Math.abs(a[0]*x+a[4]*y+a[8]*z+a[12]-b[0]*X-b[4]*Y-b[8]*Z-b[12]),Math.abs(a[1]*x+a[5]*y+a[9]*z+a[13]-b[1]*X-b[5]*Y-b[9]*Z-b[13]),Math.abs(a[2]*x+a[6]*y+a[10]*z+a[14]-b[2]*X-b[6]*Y-b[10]*Z-b[14]));
+        }expectedVertices+=count;
+      }}
+    return {type:root.name,proxies:proxies.length,eligible:eligible.length,originalCasters:originals.filter(m=>m.castShadow).length,expectedVertices,actualVertices,maxError};});
+   const opened=read();h.restart();h.step(0,1);return {opened,closed:read()};}''')
  result.update(errors=errors,failed=failed,warnings=warnings)
  (out/'metrics.json').write_text(json.dumps(result,indent=2))
  print('RESULT',len(errors),len(failed),flush=True)

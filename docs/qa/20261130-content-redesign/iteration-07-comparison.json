@@ -1,0 +1,356 @@
+{
+  "base": "d51ad72dd5490a02d934ee2782fd603dc9b4288e",
+  "candidate": "00fc70208c40db8fce717aa76a5e305a36be746f",
+  "changedPlanKeys": [
+    "after",
+    "before"
+  ],
+  "r6RgbMeanAbsDifference": {
+    "overview": 0.0,
+    "port-homes": 0.0001716820987654321
+  },
+  "legacyHomeCounts": {
+    "quay-cottage": 2,
+    "merchant-tower": 3,
+    "artisan-house": 3,
+    "canal-terrace": 3,
+    "stepped-annex": 3,
+    "paired-wharf": 2
+  },
+  "foldedShadowAudit": {
+    "opened": [
+      {
+        "type": "legacy-port-home:quay-cottage",
+        "proxies": 1,
+        "eligible": 5,
+        "originalCasters": 0,
+        "expectedVertices": 204,
+        "actualVertices": 204,
+        "maxError": 7.933434886808755e-08
+      },
+      {
+        "type": "legacy-port-home:merchant-tower",
+        "proxies": 1,
+        "eligible": 7,
+        "originalCasters": 0,
+        "expectedVertices": 324,
+        "actualVertices": 324,
+        "maxError": 2.3822434729037223e-07
+      },
+      {
+        "type": "legacy-port-home:artisan-house",
+        "proxies": 1,
+        "eligible": 5,
+        "originalCasters": 0,
+        "expectedVertices": 204,
+        "actualVertices": 204,
+        "maxError": 1.1663897650504573e-07
+      },
+      {
+        "type": "legacy-port-home:canal-terrace",
+        "proxies": 1,
+        "eligible": 6,
+        "originalCasters": 0,
+        "expectedVertices": 264,
+        "actualVertices": 264,
+        "maxError": 1.1829496200654877e-07
+      },
+      {
+        "type": "legacy-port-home:stepped-annex",
+        "proxies": 1,
+        "eligible": 5,
+        "originalCasters": 0,
+        "expectedVertices": 204,
+        "actualVertices": 204,
+        "maxError": 8.985289565166532e-08
+      },
+      {
+        "type": "legacy-port-home:paired-wharf",
+        "proxies": 1,
+        "eligible": 6,
+        "originalCasters": 0,
+        "expectedVertices": 288,
+        "actualVertices": 288,
+        "maxError": 1.1378119324501057e-07
+      },
+      {
+        "type": "legacy-port-home:quay-cottage",
+        "proxies": 1,
+        "eligible": 5,
+        "originalCasters": 0,
+        "expectedVertices": 204,
+        "actualVertices": 204,
+        "maxError": 1.0656539599362969e-07
+      },
+      {
+        "type": "legacy-port-home:stepped-annex",
+        "proxies": 1,
+        "eligible": 5,
+        "originalCasters": 0,
+        "expectedVertices": 204,
+        "actualVertices": 204,
+        "maxError": 8.985289572105426e-08
+      },
+      {
+        "type": "legacy-port-home:canal-terrace",
+        "proxies": 1,
+        "eligible": 6,
+        "originalCasters": 0,
+        "expectedVertices": 264,
+        "actualVertices": 264,
+        "maxError": 1.1869211243020761e-07
+      },
+      {
+        "type": "legacy-port-home:artisan-house",
+        "proxies": 1,
+        "eligible": 5,
+        "originalCasters": 0,
+        "expectedVertices": 204,
+        "actualVertices": 204,
+        "maxError": 1.1663897646341237e-07
+      },
+      {
+        "type": "legacy-port-home:canal-terrace",
+        "proxies": 1,
+        "eligible": 6,
+        "originalCasters": 0,
+        "expectedVertices": 264,
+        "actualVertices": 264,
+        "maxError": 1.1829496197879319e-07
+      },
+      {
+        "type": "legacy-port-home:merchant-tower",
+        "proxies": 1,
+        "eligible": 7,
+        "originalCasters": 0,
+        "expectedVertices": 324,
+        "actualVertices": 324,
+        "maxError": 2.3822434690179417e-07
+      },
+      {
+        "type": "legacy-port-home:paired-wharf",
+        "proxies": 1,
+        "eligible": 9,
+        "originalCasters": 0,
+        "expectedVertices": 396,
+        "actualVertices": 396,
+        "maxError": 1.0943209716174351e-07
+      },
+      {
+        "type": "legacy-port-home:merchant-tower",
+        "proxies": 1,
+        "eligible": 7,
+        "originalCasters": 0,
+        "expectedVertices": 324,
+        "actualVertices": 324,
+        "maxError": 1.1751783832170126e-07
+      },
+      {
+        "type": "legacy-port-home:artisan-house",
+        "proxies": 1,
+        "eligible": 5,
+        "originalCasters": 0,
+        "expectedVertices": 204,
+        "actualVertices": 204,
+        "maxError": 9.419380422870383e-08
+      },
+      {
+        "type": "legacy-port-home:stepped-annex",
+        "proxies": 1,
+        "eligible": 5,
+        "originalCasters": 0,
+        "expectedVertices": 204,
+        "actualVertices": 204,
+        "maxError": 8.985289574880984e-08
+      }
+    ],
+    "closed": [
+      {
+        "type": "legacy-port-home:quay-cottage",
+        "proxies": 0,
+        "eligible": 5,
+        "originalCasters": 5,
+        "expectedVertices": 0,
+        "actualVertices": 0,
+        "maxError": 0
+      },
+      {
+        "type": "legacy-port-home:merchant-tower",
+        "proxies": 0,
+        "eligible": 7,
+        "originalCasters": 7,
+        "expectedVertices": 0,
+        "actualVertices": 0,
+        "maxError": 0
+      },
+      {
+        "type": "legacy-port-home:artisan-house",
+        "proxies": 0,
+        "eligible": 5,
+        "originalCasters": 5,
+        "expectedVertices": 0,
+        "actualVertices": 0,
+        "maxError": 0
+      },
+      {
+        "type": "legacy-port-home:canal-terrace",
+        "proxies": 0,
+        "eligible": 6,
+        "originalCasters": 6,
+        "expectedVertices": 0,
+        "actualVertices": 0,
+        "maxError": 0
+      },
+      {
+        "type": "legacy-port-home:stepped-annex",
+        "proxies": 0,
+        "eligible": 5,
+        "originalCasters": 5,
+        "expectedVertices": 0,
+        "actualVertices": 0,
+        "maxError": 0
+      },
+      {
+        "type": "legacy-port-home:paired-wharf",
+        "proxies": 0,
+        "eligible": 6,
+        "originalCasters": 6,
+        "expectedVertices": 0,
+        "actualVertices": 0,
+        "maxError": 0
+      },
+      {
+        "type": "legacy-port-home:quay-cottage",
+        "proxies": 0,
+        "eligible": 5,
+        "originalCasters": 5,
+        "expectedVertices": 0,
+        "actualVertices": 0,
+        "maxError": 0
+      },
+      {
+        "type": "legacy-port-home:stepped-annex",
+        "proxies": 0,
+        "eligible": 5,
+        "originalCasters": 5,
+        "expectedVertices": 0,
+        "actualVertices": 0,
+        "maxError": 0
+      },
+      {
+        "type": "legacy-port-home:canal-terrace",
+        "proxies": 0,
+        "eligible": 6,
+        "originalCasters": 6,
+        "expectedVertices": 0,
+        "actualVertices": 0,
+        "maxError": 0
+      },
+      {
+        "type": "legacy-port-home:artisan-house",
+        "proxies": 0,
+        "eligible": 5,
+        "originalCasters": 5,
+        "expectedVertices": 0,
+        "actualVertices": 0,
+        "maxError": 0
+      },
+      {
+        "type": "legacy-port-home:canal-terrace",
+        "proxies": 0,
+        "eligible": 6,
+        "originalCasters": 6,
+        "expectedVertices": 0,
+        "actualVertices": 0,
+        "maxError": 0
+      },
+      {
+        "type": "legacy-port-home:merchant-tower",
+        "proxies": 0,
+        "eligible": 7,
+        "originalCasters": 7,
+        "expectedVertices": 0,
+        "actualVertices": 0,
+        "maxError": 0
+      },
+      {
+        "type": "legacy-port-home:paired-wharf",
+        "proxies": 0,
+        "eligible": 9,
+        "originalCasters": 9,
+        "expectedVertices": 0,
+        "actualVertices": 0,
+        "maxError": 0
+      },
+      {
+        "type": "legacy-port-home:merchant-tower",
+        "proxies": 0,
+        "eligible": 7,
+        "originalCasters": 7,
+        "expectedVertices": 0,
+        "actualVertices": 0,
+        "maxError": 0
+      },
+      {
+        "type": "legacy-port-home:artisan-house",
+        "proxies": 0,
+        "eligible": 5,
+        "originalCasters": 5,
+        "expectedVertices": 0,
+        "actualVertices": 0,
+        "maxError": 0
+      },
+      {
+        "type": "legacy-port-home:stepped-annex",
+        "proxies": 0,
+        "eligible": 5,
+        "originalCasters": 5,
+        "expectedVertices": 0,
+        "actualVertices": 0,
+        "maxError": 0
+      }
+    ]
+  },
+  "oldR6Metrics": {
+    "overview": [
+      117.94999980926514,
+      8671.0,
+      1652582.0,
+      182
+    ],
+    "port-homes": [
+      27.34999990463257,
+      2106.0,
+      536044.0,
+      57.30000019073486
+    ]
+  },
+  "baseMetrics": {
+    "overview": [
+      116.54999995231628,
+      8530.0,
+      1651810.0,
+      138.7999997138977
+    ],
+    "port-homes": [
+      33.450000047683716,
+      2007.0,
+      535472.0,
+      54.59999990463257
+    ]
+  },
+  "candidateMetrics": {
+    "overview": [
+      110.80000019073486,
+      8421.0,
+      1653942.0,
+      157.90000009536743
+    ],
+    "port-homes": [
+      37.09999990463257,
+      1852.0,
+      537028.0,
+      63.299999713897705
+    ]
+  }
+}

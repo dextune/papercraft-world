@@ -22,3 +22,5 @@
 - R1 legacy follow-up: [iteration 05](../../qa/20261130-content-redesign/iteration-05.md), independent port-roof candidate 62c0ed408f154070c5941daba7b26166ac52ff7a. Five actual roof types across 16 legacy homes; facade/mass repetition still visible. No main world-code promotion; preserve r4 candidate separately.
 
 - R1 legacy follow-up: [iteration 06](../../qa/20261130-content-redesign/iteration-06.md), candidate 73030acbd0a45247aca2dd6518b2bba45fa8b774 on content-redesign-r6. Six assigned port residence mass/facade recipes, 0/16 nearest repetition. Hard gates remain pending, no main world-code promotion. Prioritize card draw reduction and wider legacy coverage.
+
+- R1 follow-up: [iteration 07](../../qa/20261130-content-redesign/iteration-07.md), candidate 00fc70208c40db8fce717aa76a5e305a36be746f on content-redesign-r7, port-house unfolded shadow batching. No new structural type count or main world-code promotion.
