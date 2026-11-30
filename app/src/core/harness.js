@@ -57,6 +57,7 @@ export const MOODS = {
  * full slotted cross turns its main plane from facing the overview camera: 24 deg for a fixed or following camera, the
  * front print reads in full; ~40 for a camera that orbits more than ~20 deg, so neither plane comes near edge-on),
  * flapVoicing (a FLAP_PRESETS entry for this world's paper sound).
+ * H.onRender(fn): fn(time, lights, refreshShadow) once before rendering, after camera updates.
  * H.onStep(fn): fn(time, dt) every fixed step (fireflies, flicker, a turning wheel): animate on the harness clock.
  * H.onRestart(fn): fn() on restart(), so seeded extras replay too (paper-life: H.onRestart(() => life.reset(H.target))).
  * H.setCameraController(fn): fn(time, dt, { camera, target, post, lights, fitShadow, view, frame, shadowAt, setFocus })
@@ -484,7 +485,7 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
   const glowing = (group) => { glowers.push(group); group.traverse((o) => o.userData.setGlow?.(0.35)); };
 
   const H = { THREE, P2, flags, renderer, scene, camera, paper, view, target, walk, hinges, spots, bounds, frame, heroHeight, groundAt, stack, dome,
-    printGround, popup, printed, cardOpts, inFrame, inReach, walkArea, sharpAt, lamp, glowing, hero: null, heroStride: null, stepHooks: [], onStep: (fn) => H.stepHooks.push(fn), restartHooks: [], onRestart: (fn) => H.restartHooks.push(fn), heroTurn: 'yaw',
+    printGround, popup, printed, cardOpts, inFrame, inReach, walkArea, sharpAt, lamp, glowing, hero: null, heroStride: null, stepHooks: [], onStep: (fn) => H.stepHooks.push(fn), renderHooks: [], onRender: (fn) => H.renderHooks.push(fn), restartHooks: [], onRestart: (fn) => H.restartHooks.push(fn), heroTurn: 'yaw',
     setHero: (h, { stride = null, turn = 'yaw', step = null, surface = null, steps = true } = {}) => { H.hero = h; H.heroStride = stride; H.heroTurn = turn; H.heroStep = step || heroHeight / 3; H.heroSurface = surface; H.heroSteps = steps; },
     cameraController: null, setCameraController: (fn) => { H.cameraController = fn; },
     musicRenderer: null, setMusicRenderer: (fn) => { H.musicRenderer = fn; },
@@ -858,6 +859,7 @@ export function createHarness({ bounds = { x0: -64, x1: 64, z0: -62, z1: 38 }, g
           post.focus.copy(target);
         }
       }
+      for(const fn of H.renderHooks)fn(time,lights,renderer.shadowMap.enabled&&(renderer.shadowMap.autoUpdate||renderer.shadowMap.needsUpdate));
       post.render(time);
     }
     // ?safe=: a vertical platform's UI-safe area (buttons, caption) and the feed crops (4:5, 3:4, 1:1) over a 9:16

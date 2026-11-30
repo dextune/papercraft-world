@@ -131,6 +131,8 @@ const living = new URLSearchParams(location.search).has('legacy') ? null : build
 ctx.livingOccupancy=living?.occupied;
 folk.finish();
 const renderOptimization = compactDrawGroups(H.scene);
+renderOptimization.population=folk.stats;
+H.onRender((t,lights,refreshShadow)=>folk.prepareRender(t,lights,refreshShadow));
 for(const z of zones)if(z.finalize){const stats=z.finalize();if(stats)renderOptimization.meadow=stats;}
 
 // perf: small loose meshes never cast readable shadows at tour distance but cost a full extra draw each —
@@ -221,7 +223,10 @@ H.setCameraController((t, dt, ctx2) => {
   ctx2.camera.position.set(...pos);
   ctx2.target.set(...tgt);
   ctx2.camera.lookAt(ctx2.target);
-  if (ctx2.shadowAt.distanceTo(ctx2.target) > 2) ctx2.fitShadow(ctx2.lights, ctx2.target);
+  if (ctx2.shadowAt.distanceTo(ctx2.target) > 2) {
+    ctx2.shadowAt.copy(ctx2.target);
+    ctx2.fitShadow(ctx2.lights, ctx2.shadowAt);
+  }
   ctx2.post.o.focusBand = 1.4; ctx2.post.o.maxBlur = 0; ctx2.post.o.ramp = 0.02;  // keep the frame-wide focus through the tour
 });
 

@@ -1,13 +1,15 @@
 import { mergeFolkGeometry as mergeGeoms } from '../../shared/geometry/merge.js';
-// folk.js — the paper people of the wide world. Small printed cross-cards instanced in one draw: townsfolk,
+import { routeChunkKey, sweptChunkBounds } from '../../shared/rendering/swept-chunks.js';
+// folk.js — the paper people of the wide world. Printed cross-cards in shared batches: townsfolk,
 // sailors, soldiers, cameleers. Zones place them with folk.add(...) during build; the scene calls folk.finish()
 // once before start(). Walkers follow looping waypoint paths with a paper bob; standers sway gently.
 // API:
 //   const folk = makeFolk(H);
 //   folk.add(x, z, { y, yaw, kind, path })   kind: 'town'|'sailor'|'soldier'|'robed'|'child'  (tint + cut)
 //     path: { pts: [[x,z],...], speed, pause } — the figure walks the loop forever (y auto from first y)
-//   folk.finish()  — bakes every added figure into one InstancedMesh (call once, after all zones built)
-//   folk.update(dt, t)  — call from H.onStep
+//   folk.finish()  — bakes figures into instanced silhouette and route-chunk batches (call once)
+//   folk.update(dt, t)  — legacy movement from H.onStep
+//   folk.prepareRender(t, lights, refreshShadow) — visible scheduled poses from H.onRender
 import * as THREE from 'three';
 import * as P2 from 'papercraft/lib/paperkit-2d.js';
 
@@ -60,9 +62,9 @@ function personShapePts(robed) {
 
 export function makeFolk(H) {
   const items = [];
-  let mesh = null;
   const walkers = [];
-  const scheduled = [];
+  const scheduled = [], legacyItems=[], legacyMeshes=[], routeChunks=[];
+  const stats={legacy:0,residents:0,chunks:0,activeChunks:0,updatedResidents:0,skippedResidents:0};
   const H_H = 1.55, H_W = 0.6;
 
   function add(x, z, { y = 0, yaw = null, kind = 'town', path = null, schedule = null } = {}) {
@@ -101,31 +103,51 @@ export function makeFolk(H) {
     const mat = Array.isArray(printedMats) ? printedMats[0] : printedMats;
     mat.side = THREE.DoubleSide;
     const col = new THREE.Color(), tintFor = { town: '#ffffff', sailor: '#b8ccee', soldier: '#b8ccae', robed: '#e8a898', child: '#f2d8b0', herder: '#e8d0a8', monk: '#c8c4bc', nomad: '#a8b8e8', whaler: '#a8ccd8', merchant: '#f0c0e0' };
-    // one instanced mesh per silhouette family: walkers/standers (legs) vs robed (bell skirt)
+    // Legacy folk may be moved externally (ship crews, caravans); keep their
+    // existing unrestricted batches. Only absolute-time scheduled residents
+    // with known complete paths are assigned conservative spatial chunks.
     const geoStd = buildShapeGeo(false), geoRobed = buildShapeGeo(true);
     for (const [robed, geo] of [[false, geoStd], [true, geoRobed]]) {
-      const group = items.filter((it) => ROBED_KINDS.has(it.kind) === robed);
-      if (!group.length) continue;
-      const m = new THREE.InstancedMesh(geo, mat, group.length);
-      m.castShadow = true; m.frustumCulled = false; m.name = 'folk' + (robed ? '-robed' : '');
-      group.forEach((it, gi) => {
-        it.mesh = m; it.slot = gi;
-        col.set(tintFor[it.kind] || '#ffffff');
-        m.setColorAt(gi, col);
-        writeMat(it, gi, 0);
-        if (it.path) walkers.push(it);
-        if (it.schedule) scheduled.push(it);
-      });
-      if (m.instanceColor) m.instanceColor.needsUpdate = true;
-      meshes.push(m);
-      H.scene.add(m);
+      const groups = new Map();
+      for(const it of items){
+        if(ROBED_KINDS.has(it.kind)!==robed)continue;
+        const route=it.schedule?.sampleInto && it.schedule.bounds;
+        const key=route?routeChunkKey(route):'legacy';
+        if(!groups.has(key))groups.set(key,[]);
+        groups.get(key).push(it);
+      }
+      for(const [key,group] of groups){
+        const legacy=key==='legacy',m=new THREE.InstancedMesh(geo,mat,group.length);
+        m.castShadow=true;m.frustumCulled=!legacy;
+        m.name='folk'+(robed?'-robed':'')+(legacy?'':':residents:'+key);
+        m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+        group.forEach((it,gi)=>{
+          it.mesh=m;it.slot=gi;col.set(tintFor[it.kind]||'#ffffff');m.setColorAt(gi,col);
+          writeMat(it,gi,0);
+          if(legacy){
+            legacyItems.push(it);
+            if(it.path)walkers.push(it);
+            if(it.schedule)scheduled.push(it);
+          }
+        });
+        if(m.instanceColor)m.instanceColor.needsUpdate=true;
+        if(legacy){legacyMeshes.push(m);stats.legacy+=group.length;}
+        else{
+          const {min,max}=sweptChunkBounds(group),box=new THREE.Box3(new THREE.Vector3(...min),new THREE.Vector3(...max));
+          // Immutable full-path bounds include all body/bob/rock offsets.
+          m.boundingBox=box;m.boundingSphere=box.getBoundingSphere(new THREE.Sphere());
+          routeChunks.push({mesh:m,group});stats.residents+=group.length;
+        }
+        meshes.push(m);H.scene.add(m);
+      }
     }
+    stats.chunks=routeChunks.length;
   }
 
   const _m = new THREE.Matrix4(), _p = new THREE.Vector3(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _e = new THREE.Euler();
   function writeMat(it, i, t) {
-    const bob = (it.path || it.moving) ? Math.abs(Math.sin(t * 7 + it.phase * 20)) * 0.05 : Math.sin(t * 1.7 + it.phase * 20) * 0.015;
-    const rock = (it.path || it.moving) ? Math.sin(t * 7 + it.phase * 20) * 0.06 : Math.sin(t * 1.7 + it.phase * 20) * 0.03;
+    const moving=it.path||it.moving, wave=Math.sin(t*(moving?7:1.7)+it.phase*20);
+    const bob=moving?Math.abs(wave)*.05:wave*.015,rock=wave*(moving?.06:.03);
     const sc = (KINDS[it.kind]?.scale || 1);
     _p.set(it.x, it.y + bob * sc, it.z);
     _e.set(0, it.yaw, rock);
@@ -155,9 +177,31 @@ export function makeFolk(H) {
       }
     }
     for (const it of scheduled) Object.assign(it,it.schedule(t));
-    for (const it of items) writeMat(it, it.slot, t);
-    for (const m of meshes) m.instanceMatrix.needsUpdate = true;
+    for (const it of legacyItems) writeMat(it, it.slot, t);
+    for (const m of legacyMeshes) m.instanceMatrix.needsUpdate = true;
   }
 
-  return { add, finish, update, get count() { return items.length; } };
+  const cameraFrustum=new THREE.Frustum(),projectionView=new THREE.Matrix4();
+  function prepareRender(t,lights,refreshShadow){
+    if(!routeChunks.length)return;
+    // The current view is final at render time, after camera controls/shot cuts.
+    H.camera.updateMatrixWorld();
+    cameraFrustum.setFromProjectionMatrix(projectionView.multiplyMatrices(H.camera.projectionMatrix,H.camera.matrixWorldInverse),H.camera.coordinateSystem);
+    let shadowFrustum=null;
+    if(refreshShadow&&lights.key.castShadow){
+      // Never alter a cached shadow map's matrix on a frame that reuses it.
+      lights.key.updateMatrixWorld();lights.key.target.updateMatrixWorld();
+      lights.key.shadow.updateMatrices(lights.key);
+      shadowFrustum=lights.key.shadow.getFrustum();
+    }
+    stats.activeChunks=0;stats.updatedResidents=0;
+    for(const {mesh,group} of routeChunks){
+      if(!cameraFrustum.intersectsSphere(mesh.boundingSphere)&&!shadowFrustum?.intersectsSphere(mesh.boundingSphere))continue;
+      stats.activeChunks++;stats.updatedResidents+=group.length;
+      for(const it of group){it.schedule.sampleInto(t,it);writeMat(it,it.slot,t);}
+      mesh.instanceMatrix.needsUpdate=true;
+    }
+    stats.skippedResidents=stats.residents-stats.updatedResidents;
+  }
+  return { add, finish, update, prepareRender, stats, get count() { return items.length; } };
 }

@@ -1,20 +1,34 @@
-// A deterministic home -> work/school -> home cycle with pauses and path-length based walking.
-// Time derives from the world clock, so seek/restart cannot desynchronize residents.
+// Absolute world time determines a resident's position; no integration state.
 export function residentSchedule(route,phase=0,speed=1.05){
   const pts=route.filter((p,i)=>!i||Math.hypot(p[0]-route[i-1][0],p[1]-route[i-1][1])>1e-6);
   if(pts.length<2)throw new Error('resident route requires two distinct points');
-  const lengths=pts.slice(1).map((p,i)=>Math.hypot(p[0]-pts[i][0],p[1]-pts[i][1]));
-  const distance=lengths.reduce((a,b)=>a+b,0),walk=distance/speed,home=5,work=8,cycle=2*walk+home+work;
-  function sample(s,dir){
-    let i=0;while(i<lengths.length-1&&s>lengths[i])s-=lengths[i++];
-    const a=pts[i],b=pts[i+1],u=Math.max(0,Math.min(1,s/lengths[i]));
-    return {x:a[0]+(b[0]-a[0])*u,z:a[1]+(b[1]-a[1])*u,yaw:Math.atan2((b[0]-a[0])*dir,(b[1]-a[1])*dir),moving:true};
+  const segments=[];let distance=0;
+  let minX=Infinity,minZ=Infinity,maxX=-Infinity,maxZ=-Infinity;
+  for(const [x,z] of pts){minX=Math.min(minX,x);minZ=Math.min(minZ,z);maxX=Math.max(maxX,x);maxZ=Math.max(maxZ,z);}
+  for(let i=0;i<pts.length-1;i++){
+    const [x,z]=pts[i],[bx,bz]=pts[i+1],dx=bx-x,dz=bz-z,length=Math.hypot(dx,dz);
+    segments.push({x,z,dx,dz,length,yaw:Math.atan2(dx,dz),reverseYaw:Math.atan2(-dx,-dz)});
+    distance+=length;
   }
-  return t=>{
-    let u=((t+phase*cycle)%cycle+cycle)%cycle;
-    if(u<home){const p=sample(0,1);return {...p,moving:false,state:'home'};}u-=home;
-    if(u<walk)return {...sample(u*speed,1),state:'commute'};u-=walk;
-    if(u<work){const p=sample(distance,1);return {...p,moving:false,state:'work'};}u-=work;
-    return {...sample(distance-u*speed,-1),state:'return'};
-  };
+  const walk=distance/speed,home=5,work=8,cycle=2*walk+home+work,offset=phase*cycle;
+  // Preserve the original sequential subtraction, including its tie behavior at
+  // corners. Lengths and headings are invariant and evaluated just once.
+  function sample(s,reverse,out){
+    let i=0;while(i<segments.length-1&&s>segments[i].length)s-=segments[i++].length;
+    const a=segments[i],u=Math.max(0,Math.min(1,s/a.length));
+    out.x=a.x+a.dx*u;out.z=a.z+a.dz*u;out.yaw=reverse?a.reverseYaw:a.yaw;
+  }
+  const homePose={},workPose={};
+  sample(0,false,homePose);sample(distance,false,workPose);
+  function sampleInto(t,out){
+    let u=((t+offset)%cycle+cycle)%cycle;
+    if(u<home){out.x=homePose.x;out.z=homePose.z;out.yaw=homePose.yaw;out.moving=false;out.state='home';return out;}u-=home;
+    if(u<walk){sample(u*speed,false,out);out.moving=true;out.state='commute';return out;}u-=walk;
+    if(u<work){out.x=workPose.x;out.z=workPose.z;out.yaw=workPose.yaw;out.moving=false;out.state='work';return out;}u-=work;
+    sample(distance-u*speed,true,out);out.moving=true;out.state='return';return out;
+  }
+  const schedule=t=>sampleInto(t,{});
+  schedule.sampleInto=sampleInto;
+  schedule.bounds=Object.freeze({minX,minZ,maxX,maxZ});
+  return schedule;
 }
