@@ -620,7 +620,8 @@ export function buildPortZone(H, zone, folk, ctx) {
       });
       child.position.set(p.x,0,-p.z);group.add(child);
     });
-    group.userData.follow=p=>{for(const child of group.children)child.userData.follow(p);};
+    const foldingParts=group.children.slice();
+    group.userData.follow=p=>{for(const child of foldingParts)child.userData.follow(p);};
     group.userData.follow(1);
     return group;
   });
