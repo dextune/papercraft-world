@@ -1,3 +1,4 @@
+import { assignLegacyRoofs } from '../../assets/buildings/legacy-roof-profiles.js';
 import { createCardFactory } from '../../shared/materials/card-cache.js';
 import { createFoldedBox } from '../../assets/buildings/folded-box.js';
 // zone_port.js — the port city, heart of the wide world: the stepped canal locks with their narrowboat descending
@@ -574,7 +575,8 @@ export function buildPortZone(H, zone, folk, ctx) {
     { ck: 'hB', w: 3.9, d: 3.1, wallH: 3.0, roofH: 1.5, lit: 0.4, tone: '#6a5a46' },
     { ck: 'hC', w: 2.9, d: 2.4, wallH: 2.2, roofH: 1.1, lit: 0.65, tone: '#7c4438' },
   ];
-  const houseNodes = houseClasses.map((hc, i) => () => boxShared({
+  const houseNodes = houseClasses.map((hc) => (roofProfile) => boxShared({
+    roofProfile,
     w: hc.w, d: hc.d, wallH: hc.wallH, roofH: hc.roofH, paper: H.paper, seed: seed(),
     paints: { front: housePaint(hc.tone, hc.lit), gable: paintGable, roof: paintRoof },
     print: { ...H.cardOpts(52, -6), pxPerUnit: 26 }, cacheKey: hc.ck,
@@ -586,8 +588,10 @@ export function buildPortZone(H, zone, folk, ctx) {
     [55, -23, 0.2, 1], [60, -24, 0, 2], [66, -23, -0.08, 0], [71, -21, 0.12, 1],
     [37.5, -12, PI - 0.1, 1], [36, -17, PI + 0.12, 2], [37.8, -22, PI - 0.05, 0], [34.5, -8, PI + 0.06, 2],
   ];
+  const roofTypes = assignLegacyRoofs(HOUSE_SPOTS);
   HOUSE_SPOTS.forEach(([hx, hz, hyaw, k], i) => {
-    const node = houseNodes[k]();
+    const node = houseNodes[k](roofTypes[i]);
+    node.name = 'legacy-port-home:'+roofTypes[i];
     H.popup(null, null, { node, x: hx, z: hz, yaw: hyaw, height: 4.2, level: true });
     H.glowing(node);
   });
